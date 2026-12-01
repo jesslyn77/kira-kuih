@@ -1,0 +1,77 @@
+# PROJECT BRIEF — Kira Kuih
+
+## 1. THE PRODUCT
+I am building a web app called "Kira Kuih" for my grandma ("Ah Ma"). She sells kuih at a pasar (morning market). Her stall is right beside "Aunty", who sells mee hun. Many customers buy from both stalls and pay ONE combined amount to whichever person is closer. Right now nothing records what each customer bought from which stall, who received the money, or what Ah Ma orders and spends. The app must make every sale, every kuih order, and the accounts (income, spending, profit or loss) clear. Ah Ma is the main user and is elderly and not technical; Aunty is the second user. They share ONE iPad placed between the two stalls. The app must be extremely simple: big buttons, very few steps.
+
+## 2. HOW WE WILL WORK (IMPORTANT)
+- This brief describes the whole product, but build ONLY the phase named in section 8. After finishing, STOP and wait for me.
+- FIRST, before any code: save this entire brief word for word as PROJECT_BRIEF.md in the project root. Also create AGENTS.md (3-5 lines: "Read PROJECT_BRIEF.md and PROGRESS.md before doing anything. Follow them. Build one phase at a time. All UI text in English or Malay.") and PROGRESS.md (done / not done / next step / how to run / known problems). Update PROGRESS.md at the end of every phase.
+- Use git: run git init and commit after each meaningful step with clear messages. When I give you my GitHub repository link, connect it and push. This is the repo link: https://github.com/jesslyn77/kira-kuih.git
+- Check that Node.js is installed. If not, tell me exactly how to install it and wait.
+- Ask me before installing anything unusual or running any command that deletes files. Never ask for or store passwords or API keys.
+- Keep dependencies minimal. Keep the code simple, readable and commented in plain English.
+
+## 3. TECH (do not change)
+- React + Vite + TypeScript. Plain CSS with CSS variables (no Tailwind, no UI kits). Icons: lucide-react or inline SVG.
+- No backend and no login. Save data in the browser's localStorage through ONE module (src/storage.ts) so it can be swapped for a cloud database later. Wrap reads and writes in try/catch and handle empty or corrupted data.
+- Must build to a static site that can be hosted on Vercel or Netlify (npm run build must pass with no errors).
+- Store money as whole sen (RM 12.50 = 1250), display as "RM 12.50". Never use floating-point maths for money.
+- Use Malaysia local time (Asia/Kuala_Lumpur). Save each record's local date (YYYY-MM-DD) and timestamp. "Today" means the local date.
+
+## 4. DESIGN RULES
+- LIGHT MODE ONLY. Set color-scheme: light. It must never turn dark, even if the iPad is in dark mode.
+- Palette (use only these plus lighter/darker tints for cards, shadows and borders), used consistently:
+  - #F3E5C2 (cream) = page background on EVERY page
+  - #1D120E = main text
+  - #462E24 = main buttons, headings, borders, selected tab (cream text on top)
+  - #A4BCD4 = soft blue: Aunty's side, highlights, secondary buttons (dark text on top)
+  - #490B0C = deep maroon: warnings, delete, void, and money going out (spending)
+  - Never rely on colour alone: always show + and - signs.
+- Cute style: rounded corners (16-24px), soft shadows, friendly rounded font (Nunito or Quicksand from Google Fonts, fallback ui-rounded, system-ui, sans-serif), a simple cute logo made with inline SVG, generous spacing. No copyrighted characters. Cute but always readable.
+- iPad first: must work in landscape (about 1180x820) AND portrait (820x1180), and remain usable on a phone. Touch targets at least 56px high; item names at least 20px; totals at least 28px. Use touch-action: manipulation. No hover-only features. No accidental zoom or text selection when tapping fast.
+- Language: ALL text in English (mostly) or simple Malay.
+- Friendly empty states, simple error messages, and a confirmation before anything destructive.
+- Input rules: item name required; prices in RM with up to 2 decimals, not negative; quantity a whole number from 1 to 999.
+
+## 5. DATA (past records never change)
+- Owner: "ahma" or "aunty".
+- Item: id, owner, name, price (selling, sen), cost (cost price, sen), sortOrder. Cost is required for Ah Ma's items and optional for Aunty's (default 0).
+- Deal (one customer sale): id, timestamp, date, paidTo ("ahma" or "aunty"), voided (true/false), lines. Each line is a COPY of itemId, itemName, owner, qty, unitPrice, unitCost taken at the moment Deal is pressed.
+- KuihOrder: id, date (default today, editable), lines (copy of itemId, itemName, qty, unitCost), totalCost.
+- Because lines are copies, editing a price or deleting an item later must NOT change any past record. Deleting an item only removes its button.
+- "Earned" by a person = sum of lines whose owner is that person, on non-voided deals. This is different from "cash received", which is the sum of whole-deal totals where paidTo is that person.
+
+## 6. SCREENS
+HOME: three big cute buttons: SELLING, ORDERING, ACCOUNTS. Every other screen has a Home button at top left.
+
+SELLING (Ah Ma and Aunty use it all morning):
+- Page split in two: LEFT half = "Aunty", RIGHT half = "Ah Ma". Each half shows a grid of that owner's item buttons (name + price). Tapping a button adds 1 of that item to the current customer's order; a small badge on the button shows the quantity chosen.
+- Item buttons take the top two-thirds of the page. The bottom third is the current customer's order.
+- A "+" button at the top right of the page = Add item (choose owner Aunty/Ah Ma, name, selling price, cost price). A pencil icon at the top right corner of every item button = Edit item (name, selling price, cost price, delete). The app starts empty with a friendly "Tap + to add your first item" message.
+- Current order list (bottom third): items grouped under "Aunty" and "Ah Ma". Each line shows name, quantity with - and + buttons, a quantity that can also be typed directly, line price, and a remove button. Show a subtotal per owner and a grand total.
+- "Paid to: Ah Ma" button: Ah Ma by default; tapping switches to Aunty (and back). It resets to Ah Ma after every deal. The chosen value is saved on the deal.
+- Big DEAL button (disabled when the order is empty). One tap saves one customer's deal and clears the order, with a short "Saved" message and an UNDO option for 8 seconds. No extra confirmation step. Prevent double-saving from fast double taps. A small "Clear" button empties the current order.
+- Bottom-left corner: "Aunty earned today RM x". Bottom-right corner: "Ah Ma earned today RM x". Tapping either opens today's list of deals for that person (time, that person's items, amount, paid to). A deal can be VOIDED there after a confirmation. Voided deals stay visible, marked VOID, and are excluded from all totals.
+- "Cash check" button (my own addition, keep it simple and neutral): for today, show for each person Earned, Cash received and Difference, then ONE plain sentence such as "Aunty holds RM 3.00 of Ah Ma's earnings", "Ah Ma holds RM x of Aunty's earnings", or "Everything is even". Use neutral wording only. Never use blaming or emotional wording anywhere in the app.
+
+ORDERING (Ah Ma only): same style as Selling but only Ah Ma's items; buttons show the COST price. Tap or type quantities; show each line (qty x cost) and the total cost; an order date (default today); a "Save order" button; the list of saved orders for that date. Same "+" and pencil for adding and editing items.
+
+ACCOUNTS (Ah Ma only):
+- Month calendar (current month by default). Each day box shows income "+RM x" (Ah Ma's earned amount from her own items) and spending "-RM y" (ordering costs). Tapping a day opens that day's details (deals and orders with totals). Left/right arrows change month; a "Today" button returns to now.
+- Below the calendar, a small dashboard for the shown month: profit or loss (income minus spending), total income, total spending, number of customers (deals), best-selling kuih, and the change versus the previous month (show a % only if last month's profit was positive; otherwise show the RM difference and "-" for the %).
+- Top right: an "All records" button leading to the full list, newest first, with filters: date range, type (Sales / Orders), item name, paid to. Show totals for the filtered results.
+- Aunty's items are never counted in Ah Ma's income.
+
+SETTINGS (small gear icon on Home): export a backup file (JSON) and import it; export CSV; "Load sample data" (all sample records marked SAMPLE and removable separately); "Delete all data" which requires typing DELETE; short instructions for adding the app to the iPad home screen.
+
+## 7. PHASES
+- Phase 1: project setup, git, brief files, design system (colours, fonts, shared components), storage module, HOME (Ordering and Accounts show a "Coming soon" page), and the complete SELLING screen with add/edit/delete item, deals, undo, void, earned today, today's deals list and Cash check.
+- Phase 2: deployment (I will guide you).
+- Phase 3: ORDERING. Phase 4: ACCOUNTS. Phase 5: SETTINGS, sample data, polish.
+
+## 8. DO THIS NOW
+Build Phase 1 ONLY. When finished:
+1. Run npm run build and fix any errors.
+2. Update PROGRESS.md and commit.
+3. Tell me in simple English: the exact command to start the app and the address to open; a numbered checklist of things I should test, including a worked example for Cash check; what is not built yet; and anything you decided on my behalf.
+Then STOP and wait for me.
