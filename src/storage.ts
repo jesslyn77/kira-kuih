@@ -101,7 +101,7 @@ export function deleteItem(items: Item[], id: string): Item[] {
 /* ---------- Deals ---------- */
 
 /** Save one customer's deal. Lines must already be copies of item details. */
-export function addDeal(deals: Deal[], lines: DealLine[], paidTo: Owner): Deal {
+export function addDeal(lines: DealLine[], paidTo: Owner): Deal {
   const now = new Date();
   const deal: Deal = {
     id: makeId(),
