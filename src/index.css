@@ -1,0 +1,264 @@
+/*
+  Kira Kuih design system.
+  All colours come from PROJECT_BRIEF.md section 4.
+  Light mode only — the app must never turn dark.
+*/
+
+:root {
+  color-scheme: light; /* stop Safari/Chrome dark mode on iPad */
+
+  /* The only 5 colours allowed (plus lighter/darker tints below). */
+  --cream: #f3e5c2;        /* page background on EVERY page */
+  --text: #1d120e;         /* main text */
+  --brown: #462e24;        /* main buttons, headings, borders (cream text on top) */
+  --blue: #a4bcd4;         /* Aunty's side, highlights, secondary buttons (dark text) */
+  --maroon: #490b0c;       /* warnings, delete, void, money going out */
+
+  /* Tints: lighter or darker versions of the colours above. */
+  --cream-tint: #faf3e2;   /* card background */
+  --cream-shadow: #e0cfa4; /* borders + soft shadows on cream */
+  --blue-tint: #c6d6e6;    /* lighter blue for cards */
+  --brown-soft: #5d443a;   /* lighter brown for gentle emphasis */
+  --maroon-tint: #f2d9d9;  /* light maroon for VOID backgrounds */
+
+  --radius: 20px;          /* rounded corners */
+  --radius-small: 14px;
+  --shadow: 0 3px 8px rgba(29, 18, 14, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent; /* no grey flash when tapping */
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'Nunito', 'Quicksand', ui-rounded, system-ui, sans-serif;
+  touch-action: manipulation;           /* no double-tap zoom */
+  -webkit-user-select: none;            /* no accidental text selection */
+  user-select: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Text inputs need to allow selecting text again. */
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+  font-family: inherit;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--brown);
+}
+
+button {
+  font-family: inherit;
+  touch-action: manipulation;
+  cursor: pointer;
+  border: none;
+}
+
+/* ---------- Shared page pieces ---------- */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.page-topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.page-title {
+  font-size: 28px;
+  flex: 1;
+}
+
+.card {
+  background: var(--cream-tint);
+  border: 2px solid var(--cream-shadow);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  min-height: 56px;              /* touch targets at least 56px */
+  border-radius: var(--radius-small);
+  font-size: 20px;
+  font-weight: 700;
+  padding: 8px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Main brown button (cream text). */
+.btn-main {
+  background: var(--brown);
+  color: var(--cream);
+}
+
+/* Soft blue secondary button (dark text). */
+.btn-blue {
+  background: var(--blue);
+  color: var(--text);
+}
+
+/* Maroon for delete / void / money out. */
+.btn-danger {
+  background: var(--maroon);
+  color: var(--cream);
+}
+
+.btn-plain {
+  background: transparent;
+  color: var(--brown);
+  border: 2px solid var(--brown);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---------- Forms ---------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.field label {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--brown);
+}
+
+.field input {
+  min-height: 56px;
+  font-size: 22px;
+  border: 2px solid var(--cream-shadow);
+  border-radius: var(--radius-small);
+  padding: 8px 14px;
+  background: #ffffff;
+  color: var(--text);
+}
+
+.field input:focus {
+  outline: 3px solid var(--blue);
+}
+
+.error-text {
+  color: var(--maroon);
+  font-weight: 700;
+}
+
+/* ---------- Modal dialog (pop-up window) ---------- */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(29, 18, 14, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal {
+  background: var(--cream-tint);
+  border: 2px solid var(--brown);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal h2 {
+  font-size: 26px;
+  margin-bottom: 16px;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.modal-buttons .btn {
+  flex: 1;
+}
+
+/* Owner choice pills inside forms. */
+.owner-choice {
+  display: flex;
+  gap: 10px;
+}
+
+.owner-choice button {
+  flex: 1;
+  min-height: 56px;
+  border-radius: var(--radius-small);
+  font-size: 20px;
+  font-weight: 700;
+  border: 2px solid var(--cream-shadow);
+  background: #ffffff;
+  color: var(--text);
+}
+
+.owner-choice button.selected-ahma {
+  background: var(--brown);
+  color: var(--cream);
+  border-color: var(--brown);
+}
+
+.owner-choice button.selected-aunty {
+  background: var(--blue);
+  color: var(--text);
+  border-color: var(--blue);
+}
+
+/* Small screens (phones): stack tighter. */
+@media (max-width: 600px) {
+  .page {
+    padding: 10px;
+  }
+  .page-title {
+    font-size: 22px;
+  }
+}
