@@ -108,6 +108,12 @@ SETTINGS (small gear icon on Home): export a backup file (JSON) and import it; e
 
 ## 6a. CHANGE LOG
 
+### 2026-12-01 — Phase 2 (deployment)
+- Live address: https://jesslyn77.github.io/kira-kuih/
+- GitHub Pages via GitHub Actions (.github/workflows/deploy.yml): installs, builds and publishes on every push to main.
+- Vite `base` set to /kira-kuih/; app uses in-app navigation only, so refreshing never 404s.
+- iPad home-screen support added: apple-touch-icon.png (180×180 PNG, cream background with the kuih logo), manifest.webmanifest (name "Kira Kuih", display standalone, background and theme colour #F3E5C2), viewport-fit=cover, apple-mobile-web-app-capable, status bar and title tags.
+
 ### 2026-12-01 — Phase 1.1 (design and behaviour refinement of Selling)
 - Colour system unified: new panel fills (#BBCDDF Aunty, #FAF2DC Ah Ma), identical panel borders, identical item buttons in both panels (#FFF9EC fill, brown border), inputs and dialog buttons styled like form fields; maroon only for money-out and VOID.
 - Home screen: removed tagline and button description lines; icon + title only.

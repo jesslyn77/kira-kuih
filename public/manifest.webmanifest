@@ -1,0 +1,18 @@
+{
+  "name": "Kira Kuih",
+  "short_name": "Kira Kuih",
+  "description": "Kira jualan kuih — sales, orders and accounts for the pasar stall.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3E5C2",
+  "theme_color": "#F3E5C2",
+  "icons": [
+    {
+      "src": "kuih.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

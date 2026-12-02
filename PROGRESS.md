@@ -22,17 +22,26 @@
   - Item button badge inside top-left, pencil inside top-right; 12px gaps.
   - Today's deals rows: time+UNDO line, owner lines skipped when empty, "Total … (Paid to: …)" one line; VOID tag next to time.
   - Dialog buttons: 12px gap in one flex row (wraps if narrow); Delete far left in Edit.
+- Phase 2 (deployment) complete:
+  - Hosted on GitHub Pages, deployed automatically by GitHub Actions on every push to main (.github/workflows/deploy.yml).
+  - Vite base set to /kira-kuih/ so fonts, icons and scripts load correctly.
+  - In-app navigation only (no URL routing), so refreshing any screen never gives a 404.
+  - iPad home-screen support: viewport-fit=cover, apple-touch-icon.png (180x180 PNG), manifest.webmanifest (name "Kira Kuih", display standalone, background/theme #F3E5C2).
+  - Removed two unused template icon files (favicon.svg, icons.svg) from public/.
 - npm run build passes with no errors.
 - Connected to GitHub: https://github.com/jesslyn77/kira-kuih.git (branch: main).
 
+## LIVE ADDRESS
+- https://jesslyn77.github.io/kira-kuih/
+- (First deployment needs one manual switch on github.com: Settings → Pages → Source = "GitHub Actions". After that every push to main redeploys automatically.)
+
 ## Not done yet
-- Phase 2: deployment to Vercel/Netlify (user will guide).
 - Phase 3: ORDERING screen (currently shows "Coming soon").
 - Phase 4: ACCOUNTS screen (currently shows "Coming soon").
 - Phase 5: SETTINGS (export/import/CSV/sample data/delete all), sample data, polish.
 
 ## Next step
-- Phase 2: deployment (waiting for user guidance).
+- Phase 3: ORDERING.
 
 ## How to run
 - In the project folder run: `npm run dev`
