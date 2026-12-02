@@ -1,13 +1,19 @@
 # PROGRESS
 
-## Done (Phase 1 complete)
+## Done
 - PROJECT_BRIEF.md, AGENTS.md, PROGRESS.md saved.
-- Project set up: React + Vite + TypeScript, plain CSS, lucide-react icons.
-- Design system: cream/brown/blue/maroon palette, Nunito font, light mode only, big touch targets (56px+).
-- Money helpers: money stored as whole sen, shown as "RM 12.50"; Malaysia time (Asia/Kuala_Lumpur).
-- Storage module (src/storage.ts): one safe place for all saved data; handles empty/corrupted data.
-- HOME screen: SELLING / ORDERING / ACCOUNTS big buttons + gear icon.
-- SELLING screen complete: Aunty (left) and Ah Ma (right) item grids, add/edit/delete item, current order with +/-/typed quantity, subtotals and grand total, "Paid to" switch, DEAL button with 8-second UNDO, Clear with confirmation, earned-today chips opening today's deals list, VOID with confirmation, and Cash check with one neutral sentence.
+- Phase 1 complete: setup, design system, storage, HOME, full SELLING screen.
+- Phase 1.1 (design and behaviour refinement) complete:
+  - Colour system unified (panel fills #BBCDDF/#FAF2DC, same borders, item buttons and inputs #FFF9EC with brown border, maroon only for money-out/VOID).
+  - Josefin Sans for all titles; Nunito for body.
+  - Home screen: tagline and button descriptions removed.
+  - Home button: icon only with aria-label, 56x56.
+  - Selling: per-panel "+" buttons, plain empty-state text, inner order box only, no hint text, plain-text "Paid to" under DEAL, plain-text earned-today words, DEAL always stays DEAL.
+  - New "Today's deals" list on the page (newest first, thin dividers, VOID + line-through) with UNDO only on the newest deal of the session (restore or merge-into-order with confirmation).
+  - Cash check directly under "Aunty earned today", form-field style with Scale icon.
+  - Item dialogs: uniform field-style buttons with Trash2/X/Check icons; Delete far left on edit; no Cost price field for Aunty (stored cost 0).
+  - PROJECT_BRIEF.md sections 5/6 updated + change log added.
+  - Old saved data still loads (extra cost on old Aunty items is ignored and reset on next edit).
 - npm run build passes with no errors.
 - Connected to GitHub: https://github.com/jesslyn77/kira-kuih.git (branch: main).
 

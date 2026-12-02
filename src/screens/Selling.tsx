@@ -1,16 +1,27 @@
 /*
   SELLING screen — used by Ah Ma and Aunty all morning.
 
-  Layout (PROJECT_BRIEF.md section 6):
-  - Top two thirds: item buttons. LEFT = Aunty (blue), RIGHT = Ah Ma (brown).
-  - Bottom third: the current customer's order.
-  - Big DEAL button saves the deal, with UNDO for 8 seconds.
-  - Bottom corners: earned today for each person; tap to see today's deals.
-  - Cash check: a neutral summary of who holds whose money today.
+  Layout, top to bottom (Phase 1.1):
+  1. Item panels (~55% of screen height): Aunty left, Ah Ma right.
+  2. Current order (inner box only) with the DEAL button and
+     plain-text "Paid to" under it.
+  3. Plain-text "earned today" words (Aunty left, Ah Ma right),
+     with the Cash check button directly under "Aunty earned today".
+  4. "Today's deals" list: all of today's deals, newest first, with
+     thin dividers. Only the newest deal saved in this session has an
+     UNDO button.
 */
 
 import { useEffect, useRef, useState } from "react";
-import { Plus, Pencil, Minus, Trash2, Undo2, Scale } from "lucide-react";
+import {
+  Plus,
+  Pencil,
+  Minus,
+  Trash2,
+  Undo2,
+  Scale,
+  ArrowRightLeft,
+} from "lucide-react";
 import { TopBar, Modal } from "../components";
 import { formatMoney, formatTime, todayStr } from "../helpers";
 import {
@@ -31,7 +42,7 @@ import {
 } from "../storage";
 import { ItemForm } from "./ItemForm";
 
-/* One item in the order: kept as a copy in state until Deal is pressed. */
+/* One line in the current order: a copy of the item details. */
 interface OrderLine {
   itemId: string;
   itemName: string;
@@ -42,11 +53,9 @@ interface OrderLine {
 }
 
 export function Selling({ goHome }: { goHome: () => void }) {
-  // All saved data lives here; saved to the device on every change.
   const [items, setItems] = useState<Item[]>(() => loadData().items);
   const [deals, setDeals] = useState<Deal[]>(() => loadData().deals);
 
-  // The current customer's order.
   const [order, setOrder] = useState<OrderLine[]>([]);
   const [paidTo, setPaidTo] = useState<Owner>("ahma"); // resets to Ah Ma after each deal
 
@@ -54,13 +63,16 @@ export function Selling({ goHome }: { goHome: () => void }) {
   const [showItemForm, setShowItemForm] = useState(false);
   const [editingItem, setEditingItem] = useState<Item | null>(null);
   const [formDefaultOwner, setFormDefaultOwner] = useState<Owner>("ahma");
-  const [dealsListOwner, setDealsListOwner] = useState<Owner | null>(null); // today's deals list
+  const [dealsListOwner, setDealsListOwner] = useState<Owner | null>(null);
   const [showCashCheck, setShowCashCheck] = useState(false);
 
-  // "Saved" message + undo timer.
-  const [savedDeal, setSavedDeal] = useState<Deal | null>(null);
-  const [undoSecondsLeft, setUndoSecondsLeft] = useState(0);
-  const undoTimer = useRef<ReturnType<typeof setInterval> | null>(null);
+  /*
+    UNDO (Phase 1.1): remembers the newest deal saved in THIS session.
+    The DEAL button always says DEAL. The UNDO button sits beside the
+    newest deal row only, and disappears when another deal is saved,
+    when it is used, or when the page reloads.
+  */
+  const [undoDeal, setUndoDeal] = useState<Deal | null>(null);
 
   // Guard against double-saving from fast double taps.
   const savingRef = useRef(false);
@@ -78,13 +90,12 @@ export function Selling({ goHome }: { goHome: () => void }) {
     setOrder((current) => {
       const existing = current.find((line) => line.itemId === item.id);
       if (existing) {
-        // Already in the order: add one more (max 999 per brief rules).
         if (existing.qty >= 999) return current;
         return current.map((line) =>
           line.itemId === item.id ? { ...line, qty: line.qty + 1 } : line,
         );
       }
-      // New line: copy the item details NOW, so later edits never change this order.
+      // Copy item details NOW so later edits never change this order.
       return [
         ...current,
         {
@@ -100,7 +111,6 @@ export function Selling({ goHome }: { goHome: () => void }) {
   }
 
   function changeQty(itemId: string, newQty: number) {
-    // Quantity must be a whole number from 1 to 999.
     const qty = Math.max(1, Math.min(999, Math.floor(newQty) || 1));
     setOrder((current) =>
       current.map((line) => (line.itemId === itemId ? { ...line, qty } : line)),
@@ -113,51 +123,62 @@ export function Selling({ goHome }: { goHome: () => void }) {
 
   function clearOrder() {
     if (order.length > 0) {
-      // Confirmation before anything destructive.
       if (window.confirm("Clear this order?")) {
         setOrder([]);
       }
     }
   }
 
-  /* ---------- Deal handling ---------- */
+  /* ---------- Deal + UNDO handling ---------- */
 
   function pressDeal() {
     if (order.length === 0 || savingRef.current) return;
     savingRef.current = true; // block fast double taps
 
-    const lines: DealLine[] = order.map((line) => ({ ...line })); // copies
+    const lines: DealLine[] = order.map((line) => ({ ...line }));
     const deal = addDeal(lines, paidTo);
     setDeals((current) => [...current, deal]);
     setOrder([]);
     setPaidTo("ahma"); // always resets to Ah Ma after every deal
-    setSavedDeal(deal);
-    setUndoSecondsLeft(8);
-
-    // Count down the 8-second undo window.
-    if (undoTimer.current) clearInterval(undoTimer.current);
-    undoTimer.current = setInterval(() => {
-      setUndoSecondsLeft((s) => {
-        if (s <= 1) {
-          if (undoTimer.current) clearInterval(undoTimer.current);
-          setSavedDeal(null);
-          savingRef.current = false;
-          return 0;
-        }
-        return s - 1;
-      });
-    }, 1000);
+    setUndoDeal(deal); // only the newest deal in this session can be undone
+    // Let the tap finish before allowing the next save.
+    setTimeout(() => {
+      savingRef.current = false;
+    }, 400);
   }
 
   function pressUndo() {
-    if (!savedDeal) return;
-    if (undoTimer.current) clearInterval(undoTimer.current);
-    setDeals((current) => removeDeal(current, savedDeal.id));
-    // Put the lines back so Ah Ma does not have to tap everything again.
-    setOrder(savedDeal.lines.map((line) => ({ ...line })));
-    setSavedDeal(null);
-    setUndoSecondsLeft(0);
-    savingRef.current = false;
+    if (!undoDeal) return;
+
+    if (order.length === 0) {
+      // Restore directly, including the deal's original "Paid to".
+      setDeals((current) => removeDeal(current, undoDeal.id));
+      setOrder(undoDeal.lines.map((line) => ({ ...line })));
+      setPaidTo(undoDeal.paidTo);
+      setUndoDeal(null);
+    } else {
+      // Ask first, then merge quantities into the current order.
+      const ok = window.confirm(
+        "You are already adding a new order. Put the undone order back anyway? It will be added to the current order.",
+      );
+      if (!ok) return;
+      setDeals((current) => removeDeal(current, undoDeal.id));
+      setOrder((current) => {
+        const merged = [...current];
+        for (const line of undoDeal.lines) {
+          const existing = merged.find((l) => l.itemId === line.itemId);
+          if (existing) {
+            // Merge quantities (same item = same owner/price).
+            existing.qty = Math.min(999, existing.qty + line.qty);
+          } else {
+            merged.push({ ...line });
+          }
+        }
+        return merged;
+      });
+      // Keep the current "Paid to" — it is not changed.
+      setUndoDeal(null);
+    }
   }
 
   /* ---------- Item form ---------- */
@@ -202,26 +223,20 @@ export function Selling({ goHome }: { goHome: () => void }) {
   const earnedAunty = earnedFor(deals, "aunty", today);
   const earnedAhma = earnedFor(deals, "ahma", today);
 
+  // All of today's deals, newest first.
+  const todayDeals = deals
+    .filter((d) => d.date === today)
+    .slice()
+    .sort((a, b) => b.timestamp - a.timestamp);
+
   /* ---------- Render ---------- */
 
   return (
     <div className="selling-page">
-      <TopBar
-        title="Selling"
-        onHome={goHome}
-        right={
-          <button className="btn btn-main" onClick={() => openAddItem("ahma")}>
-            <Plus size={24} /> Add item
-          </button>
-        }
-      />
+      <TopBar title="Selling" onHome={goHome} />
 
-      <button className="btn btn-blue cash-check-btn" onClick={() => setShowCashCheck(true)}>
-        <Scale size={22} /> Cash check
-      </button>
-
-      {/* Top two thirds: the two stalls' item grids. */}
-      <div className="selling-grids">
+      {/* 1. Item panels (~55% height). Each has its own "+" button. */}
+      <div className="item-panels">
         <OwnerGrid
           owner="aunty"
           items={items.filter((i) => i.owner === "aunty")}
@@ -240,13 +255,13 @@ export function Selling({ goHome }: { goHome: () => void }) {
         />
       </div>
 
-      {/* Bottom third: the current customer's order. */}
-      <div className="order-area card">
+      {/* 2. Current order: NO outer box, inner box only. */}
+      <div className="order-area">
         <div className="order-topline">
-          <h2 style={{ fontSize: 24 }}>Order</h2>
+          <h2>Order</h2>
           <button
-            className="btn btn-plain"
-            style={{ minHeight: 44 }}
+            className="btn btn-field"
+            style={{ minHeight: 48 }}
             onClick={clearOrder}
             disabled={order.length === 0}
           >
@@ -254,68 +269,119 @@ export function Selling({ goHome }: { goHome: () => void }) {
           </button>
         </div>
 
-        {order.length === 0 ? (
-          <p className="order-empty">Tap the item buttons above to start this customer's order.</p>
-        ) : (
-          <div className="order-lines">
-            <OrderGroup owner="aunty" lines={order} onChangeQty={changeQty} onRemove={removeLine} />
-            <OrderGroup owner="ahma" lines={order} onChangeQty={changeQty} onRemove={removeLine} />
-          </div>
-        )}
+        <div className="order-list-box">
+          {order.length > 0 && (
+            <div className="order-lines">
+              <OrderGroup owner="aunty" lines={order} onChangeQty={changeQty} onRemove={removeLine} />
+              <OrderGroup owner="ahma" lines={order} onChangeQty={changeQty} onRemove={removeLine} />
+            </div>
+          )}
+        </div>
 
         <div className="order-footer">
           <div className="order-totals">
             {order.length > 0 && (
-              <div className="order-subtotals" style={{ fontSize: 18 }}>
-                Aunty: RM {(subtotalAunty / 100).toFixed(2)}
-                {"   "}·{"   "}
-                Ah Ma: RM {(subtotalAhma / 100).toFixed(2)}
+              <div className="order-subtotals">
+                Aunty: {formatMoney(subtotalAunty)} · Ah Ma: {formatMoney(subtotalAhma)}
               </div>
             )}
             <div className="order-grand-total">Total: {formatMoney(grandTotal)}</div>
           </div>
 
           <div className="order-actions">
+            {/* DEAL always stays DEAL — UNDO is not here anymore. */}
             <button
-              className="btn btn-blue"
-              style={{ fontSize: 22 }}
-              onClick={() => setPaidTo(paidTo === "ahma" ? "aunty" : "ahma")}
+              className="btn btn-field deal-btn"
+              onClick={pressDeal}
+              disabled={order.length === 0}
             >
+              DEAL
+            </button>
+            {/* Plain text, directly under DEAL, centred. Tapping switches. */}
+            <button
+              className="paid-to"
+              onClick={() => setPaidTo(paidTo === "ahma" ? "aunty" : "ahma")}
+              aria-label={`Paid to ${paidTo === "ahma" ? "Ah Ma" : "Aunty"} — tap to switch`}
+            >
+              <ArrowRightLeft size={20} />
               Paid to: {paidTo === "ahma" ? "Ah Ma" : "Aunty"}
             </button>
-
-            {savedDeal ? (
-              <button className="btn btn-blue" style={{ fontSize: 24 }} onClick={pressUndo}>
-                <Undo2 size={26} /> UNDO ({undoSecondsLeft}s)
-              </button>
-            ) : (
-              <button
-                className="btn btn-main deal-btn"
-                style={{ fontSize: 26 }}
-                onClick={pressDeal}
-                disabled={order.length === 0}
-              >
-                DEAL
-              </button>
-            )}
           </div>
         </div>
-
-        {savedDeal && (
-          <p className="saved-note">
-            Saved ✓ — tap UNDO within {undoSecondsLeft}s if this is wrong.
-          </p>
-        )}
       </div>
 
-      {/* Bottom corners: earned today. */}
-      <div className="earned-corners">
-        <button className="earned-chip earned-aunty" onClick={() => setDealsListOwner("aunty")}>
-          Aunty earned today: <strong>{formatMoney(earnedAunty)}</strong>
+      {/* 3. Earned today: plain clickable text + Cash check under Aunty's. */}
+      <div className="earned-row">
+        <div className="earned-left">
+          <button
+            className="earned-text"
+            onClick={() => setDealsListOwner("aunty")}
+            aria-label="Open Aunty's deals for today"
+          >
+            Aunty earned today <strong>{formatMoney(earnedAunty)}</strong>
+          </button>
+          <button className="cash-check-btn" onClick={() => setShowCashCheck(true)}>
+            <Scale size={20} /> Cash check
+          </button>
+        </div>
+        <button
+          className="earned-text"
+          onClick={() => setDealsListOwner("ahma")}
+          aria-label="Open Ah Ma's deals for today"
+        >
+          Ah Ma earned today <strong>{formatMoney(earnedAhma)}</strong>
         </button>
-        <button className="earned-chip earned-ahma" onClick={() => setDealsListOwner("ahma")}>
-          Ah Ma earned today: <strong>{formatMoney(earnedAhma)}</strong>
-        </button>
+      </div>
+
+      {/* 4. Today's deals: all of today, newest first, thin dividers. */}
+      <div className="today-deals">
+        <h2>Today's deals</h2>
+        {todayDeals.length === 0 ? (
+          <p style={{ color: "var(--brown)", fontSize: 18 }}>No deals yet today.</p>
+        ) : (
+          todayDeals.map((deal) => {
+            const auntyLines = deal.lines.filter((l) => l.owner === "aunty");
+            const ahmaLines = deal.lines.filter((l) => l.owner === "ahma");
+            const auntyTotal = auntyLines.reduce((s, l) => s + l.qty * l.unitPrice, 0);
+            const ahmaTotal = ahmaLines.reduce((s, l) => s + l.qty * l.unitPrice, 0);
+            const total = auntyTotal + ahmaTotal;
+            const isVoided = deal.voided;
+            return (
+              <div
+                key={deal.id}
+                className={`deal-row ${isVoided ? "deal-row-voided" : ""}`}
+              >
+                <div className="deal-row-main">
+                  <span className="deal-time">{formatTime(new Date(deal.timestamp))}</span>
+                  <span className="deal-part">
+                    Aunty: {auntyLines.map((l) => `${l.qty}× ${l.itemName}`).join(", ") || "—"}{" "}
+                    <b>{formatMoney(auntyTotal)}</b>
+                  </span>
+                  <span className="deal-part">
+                    Ah Ma: {ahmaLines.map((l) => `${l.qty}× ${l.itemName}`).join(", ") || "—"}{" "}
+                    <b>{formatMoney(ahmaTotal)}</b>
+                  </span>
+                  <span className="deal-total">Total: {formatMoney(total)}</span>
+                </div>
+                <div className="deal-row-sub">
+                  <span className="deal-paidto">
+                    Paid to: {deal.paidTo === "ahma" ? "Ah Ma" : "Aunty"}
+                  </span>
+                  {isVoided && <span className="void-tag">VOID</span>}
+                  {/* UNDO only on the newest deal saved in this session. */}
+                  {!isVoided && undoDeal && undoDeal.id === deal.id && (
+                    <span className="deal-row-spacer" />
+                  )}
+                  {!isVoided && undoDeal && undoDeal.id === deal.id && (
+                    <button className="deal-undo-btn" onClick={pressUndo}>
+                      <Undo2 size={16} /> UNDO
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })
+        )}
       </div>
 
       {/* Pop-ups. */}
@@ -333,12 +399,11 @@ export function Selling({ goHome }: { goHome: () => void }) {
       )}
 
       {dealsListOwner && (
-        <TodayDeals
+        <TodayDealsModal
           owner={dealsListOwner}
-          deals={deals.filter((d) => d.date === today)}
+          deals={todayDeals}
           onClose={() => setDealsListOwner(null)}
           onVoid={(id) => {
-            // Confirmation before anything destructive.
             if (window.confirm("Void this deal? It will be excluded from all totals.")) {
               setDeals((current) => voidDeal(current, id));
             }
@@ -356,7 +421,7 @@ export function Selling({ goHome }: { goHome: () => void }) {
   );
 }
 
-/* ---------- One stall's item grid ---------- */
+/* ---------- One stall's item panel ---------- */
 
 interface OwnerGridProps {
   owner: Owner;
@@ -374,21 +439,19 @@ function OwnerGrid({ owner, items, order, onTap, onEdit, onAdd }: OwnerGridProps
       <div className="owner-grid-header">
         <h2>{isAunty ? "Aunty" : "Ah Ma"}</h2>
         <button
-          className="btn btn-plain"
-          style={{ minHeight: 44 }}
+          className="btn btn-field"
+          style={{ minHeight: 48, minWidth: 48, padding: "0 12px" }}
           onClick={onAdd}
-          title={`Add ${isAunty ? "Aunty" : "Ah Ma"} item`}
+          aria-label={`Add ${isAunty ? "Aunty" : "Ah Ma"} item`}
         >
-          <Plus size={20} />
+          <Plus size={22} />
         </button>
       </div>
 
       {items.length === 0 ? (
         <div className="grid-empty">
-          <p>No items yet.</p>
-          <button className="btn btn-blue" onClick={onAdd}>
-            <Plus size={22} /> Tap + to add your first item
-          </button>
+          {/* Plain text only — no button, no leading "+". */}
+          <p>Tap + to add your first item</p>
         </div>
       ) : (
         <div className="item-buttons">
@@ -479,16 +542,16 @@ function OrderGroup({ owner, lines, onChangeQty, onRemove }: OrderGroupProps) {
   );
 }
 
-/* ---------- Today's deals for one person ---------- */
+/* ---------- Today's deals modal (from earned-today taps) ---------- */
 
-interface TodayDealsProps {
+interface TodayDealsModalProps {
   owner: Owner;
-  deals: Deal[];
+  deals: Deal[]; // today's deals, newest first
   onClose: () => void;
   onVoid: (id: string) => void;
 }
 
-function TodayDeals({ owner, deals, onClose, onVoid }: TodayDealsProps) {
+function TodayDealsModal({ owner, deals, onClose, onVoid }: TodayDealsModalProps) {
   const name = owner === "ahma" ? "Ah Ma" : "Aunty";
   const myDeals = deals.filter((d) => d.lines.some((l) => l.owner === owner));
   return (
@@ -501,22 +564,20 @@ function TodayDeals({ owner, deals, onClose, onVoid }: TodayDealsProps) {
             const myLines = deal.lines.filter((l) => l.owner === owner);
             const myTotal = myLines.reduce((sum, l) => sum + l.qty * l.unitPrice, 0);
             return (
-              <div key={deal.id} className={`deal-row ${deal.voided ? "deal-voided" : ""}`}>
-                <div className="deal-row-main">
+              <div key={deal.id} className={`deal-row-modal ${deal.voided ? "voided" : ""}`}>
+                <div className={`deal-row-main ${deal.voided ? "voided-main" : ""}`}>
                   <span className="deal-time">{formatTime(new Date(deal.timestamp))}</span>
-                  <span className="deal-items">
-                    {myLines
-                      .map((l) => `${l.qty}× ${l.itemName}`)
-                      .join(", ")}
+                  <span className="deal-part" style={{ flex: 1 }}>
+                    {myLines.map((l) => `${l.qty}× ${l.itemName}`).join(", ")}
                   </span>
-                  <span className="deal-amount">+{formatMoney(myTotal)}</span>
+                  <span className="deal-total">+{formatMoney(myTotal)}</span>
                 </div>
                 <div className="deal-row-sub">
                   <span>Paid to: {deal.paidTo === "ahma" ? "Ah Ma" : "Aunty"}</span>
                   {deal.voided ? (
-                    <span className="void-mark">VOID</span>
+                    <span className="void-tag">VOID</span>
                   ) : (
-                    <button className="btn btn-danger" style={{ minHeight: 44 }} onClick={() => onVoid(deal.id)}>
+                    <button className="btn-danger-plain" onClick={() => onVoid(deal.id)}>
                       Void
                     </button>
                   )}
@@ -543,10 +604,10 @@ function CashCheck({ deals, onClose }: CashCheckProps) {
   const cashAunty = cashReceivedFor(deals, "aunty");
   const cashAhma = cashReceivedFor(deals, "ahma");
 
-  // Difference = cash received − earned. Positive means that person
-  // is holding some of the other person's earnings.
-  const diffAunty = cashAunty - earnedAunty; // + means Aunty holds Ah Ma's money
-  const diffAhma = cashAhma - earnedAhma; // + means Ah Ma holds Aunty's money
+  // Difference = cash received − earned.
+  // Positive means that person is holding some of the other person's earnings.
+  const diffAunty = cashAunty - earnedAunty;
+  const diffAhma = cashAhma - earnedAhma;
 
   // One plain, neutral sentence.
   let sentence: string;
@@ -557,7 +618,6 @@ function CashCheck({ deals, onClose }: CashCheckProps) {
   } else if (diffAunty === 0 && diffAhma === 0) {
     sentence = "Everything is even.";
   } else {
-    // Split in both directions the same day — show the bigger side.
     sentence = `Aunty holds ${formatMoney(diffAunty)} of Ah Ma's earnings and Ah Ma holds ${formatMoney(diffAhma)} of Aunty's earnings.`;
   }
 
@@ -584,8 +644,14 @@ function CashCheck({ deals, onClose }: CashCheckProps) {
           </tr>
           <tr>
             <td>Difference</td>
-            <td>{diffAunty >= 0 ? "+" : ""}{formatMoney(diffAunty)}</td>
-            <td>{diffAhma >= 0 ? "+" : ""}{formatMoney(diffAhma)}</td>
+            <td>
+              {diffAunty >= 0 ? "+" : ""}
+              {formatMoney(diffAunty)}
+            </td>
+            <td>
+              {diffAhma >= 0 ? "+" : ""}
+              {formatMoney(diffAhma)}
+            </td>
           </tr>
         </tbody>
       </table>
@@ -593,7 +659,7 @@ function CashCheck({ deals, onClose }: CashCheckProps) {
       <p className="cashcheck-sentence">{sentence}</p>
 
       <div className="modal-buttons">
-        <button className="btn btn-main" onClick={onClose}>
+        <button className="btn btn-field" onClick={onClose}>
           Close
         </button>
       </div>

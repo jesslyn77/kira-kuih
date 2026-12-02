@@ -35,24 +35,35 @@ I am building a web app called "Kira Kuih" for my grandma ("Ah Ma"). She sells k
 
 ## 5. DATA (past records never change)
 - Owner: "ahma" or "aunty".
-- Item: id, owner, name, price (selling, sen), cost (cost price, sen), sortOrder. Cost is required for Ah Ma's items and optional for Aunty's (default 0).
+- Item: id, owner, name, price (selling, sen), cost (cost price, sen), sortOrder. Cost is required for Ah Ma's items. Aunty's items have NO cost price field in the form and are always stored with cost 0.
 - Deal (one customer sale): id, timestamp, date, paidTo ("ahma" or "aunty"), voided (true/false), lines. Each line is a COPY of itemId, itemName, owner, qty, unitPrice, unitCost taken at the moment Deal is pressed.
 - KuihOrder: id, date (default today, editable), lines (copy of itemId, itemName, qty, unitCost), totalCost.
 - Because lines are copies, editing a price or deleting an item later must NOT change any past record. Deleting an item only removes its button.
 - "Earned" by a person = sum of lines whose owner is that person, on non-voided deals. This is different from "cash received", which is the sum of whole-deal totals where paidTo is that person.
 
 ## 6. SCREENS
-HOME: three big cute buttons: SELLING, ORDERING, ACCOUNTS. Every other screen has a Home button at top left.
+HOME: three big cute buttons: SELLING, ORDERING, ACCOUNTS. Every other screen has a Home button at top left (icon only, no visible word).
 
 SELLING (Ah Ma and Aunty use it all morning):
 - Page split in two: LEFT half = "Aunty", RIGHT half = "Ah Ma". Each half shows a grid of that owner's item buttons (name + price). Tapping a button adds 1 of that item to the current customer's order; a small badge on the button shows the quantity chosen.
-- Item buttons take the top two-thirds of the page. The bottom third is the current customer's order.
-- A "+" button at the top right of the page = Add item (choose owner Aunty/Ah Ma, name, selling price, cost price). A pencil icon at the top right corner of every item button = Edit item (name, selling price, cost price, delete). The app starts empty with a friendly "Tap + to add your first item" message.
-- Current order list (bottom third): items grouped under "Aunty" and "Ah Ma". Each line shows name, quantity with - and + buttons, a quantity that can also be typed directly, line price, and a remove button. Show a subtotal per owner and a grand total.
-- "Paid to: Ah Ma" button: Ah Ma by default; tapping switches to Aunty (and back). It resets to Ah Ma after every deal. The chosen value is saved on the deal.
-- Big DEAL button (disabled when the order is empty). One tap saves one customer's deal and clears the order, with a short "Saved" message and an UNDO option for 8 seconds. No extra confirmation step. Prevent double-saving from fast double taps. A small "Clear" button empties the current order.
-- Bottom-left corner: "Aunty earned today RM x". Bottom-right corner: "Ah Ma earned today RM x". Tapping either opens today's list of deals for that person (time, that person's items, amount, paid to). A deal can be VOIDED there after a confirmation. Voided deals stay visible, marked VOID, and are excluded from all totals.
-- "Cash check" button (my own addition, keep it simple and neutral): for today, show for each person Earned, Cash received and Difference, then ONE plain sentence such as "Aunty holds RM 3.00 of Ah Ma's earnings", "Ah Ma holds RM x of Aunty's earnings", or "Everything is even". Use neutral wording only. Never use blaming or emotional wording anywhere in the app.
+- Item buttons take roughly the top 55% of the page so the order and DEAL stay visible without scrolling in iPad landscape. The bottom part is the current customer's order. The page may scroll down to show "Today's deals".
+- Each panel has its own "+" button that adds an item for THAT owner (owner pre-selected in the dialog). A pencil icon at the top right corner of every item button = Edit item (name, selling price, cost price for Ah Ma, delete). The app starts empty with a plain "Tap + to add your first item" message (not a button).
+- Current order: an inner box holding the order list (no outer box around the whole section). Items grouped under "Aunty" and "Ah Ma". Each line shows name, quantity with - and + buttons, a quantity that can also be typed directly, line price, and a remove button. Show a subtotal per owner and a grand total.
+- "Paid to: Ah Ma" is plain text (not a button look) directly under the big DEAL button, centred, with an exchange icon beside the words. Tapping it switches between Ah Ma and Aunty. It resets to Ah Ma after every deal. The chosen value is saved on the deal.
+- Big DEAL button (disabled when the order is empty). It ALWAYS says "DEAL" — it never turns into UNDO. One tap saves one customer's deal and clears the order, with a short "Saved" message. No extra confirmation step. Prevent double-saving from fast double taps. A small "Clear" button empties the current order.
+- Below the order: plain clickable text "Aunty earned today RM x" (left) and "Ah Ma earned today RM x" (right) with the amount in bold. Tapping either opens today's list of deals for that person (time, that person's items, amount, paid to). A deal can be VOIDED there after a confirmation. Voided deals stay visible, marked VOID with a line through them, and are excluded from all totals.
+- "Cash check" button sits directly under "Aunty earned today", styled like a form field (#FFF9EC fill, brown border), with a balance-scale icon. For today, show for each person Earned, Cash received and Difference, then ONE plain sentence such as "Aunty holds RM 3.00 of Ah Ma's earnings", "Ah Ma holds RM x of Aunty's earnings", or "Everything is even". Use neutral wording only. Never use blaming or emotional wording anywhere in the app.
+- NEW "Today's deals" list at the bottom of the page: ALL of today's deals, newest first, under the title "Today's deals". Each row shows: time (HH:MM), Aunty items with quantities and her subtotal, Ah Ma items with quantities and her subtotal, the deal total, and "Paid to: Ah Ma" or "Paid to: Aunty". Rows are NOT clickable and have no heavy boxes: a simple list with thin dividers (brown at ~20% opacity). Voided deals stay in the list with a VOID tag and a line through them, excluded from all totals.
+- UNDO behaviour: only the NEWEST deal saved in the current session has an UNDO button beside it (Undo2 icon + word UNDO). Clicking UNDO permanently removes that deal and puts its items back into the current order. If the current order is empty, restore directly including the deal's original "Paid to". If the current order already has items, first ask "You are already adding a new order. Put the undone order back anyway? It will be added to the current order." with Cancel and Put back, then merge quantities and keep the current "Paid to". The UNDO button disappears when another deal is saved, after it is used, or when the page reloads. Older deals can only be voided through the "earned today" lists.
+
+COLOUR SYSTEM (whole app):
+- Page background (every page): #F3E5C2. Text: #1D120E. Brown accent (borders, icons, clickable words): #462E24.
+- Aunty's panel fill: #BBCDDF. Ah Ma's panel fill: #FAF2DC. BOTH panels use exactly the same border (2px solid #462E24), corner radius, shadow and padding — only the fill differs.
+- Item buttons in BOTH panels: same style — fill #FFF9EC, border 2px solid #462E24, text #1D120E, price in #462E24. Quantity badge: #462E24 circle with cream text.
+- Text inputs in every dialog: fill #FFF9EC, border 2px solid #462E24.
+- Every dialog button (Delete, Cancel, Save) looks like a form field: fill #FFF9EC, border 2px solid #462E24, text #1D120E, icon #462E24, height at least 56px. Icons: Delete = Trash2, Cancel = X, Save = Check. Edit item: Delete far left, Cancel and Save on the right. Deleting always asks for confirmation first.
+- #490B0C (maroon) is ONLY for money going out and VOID labels, never for ordinary buttons.
+- Titles and headings (Kira Kuih, SELLING/ORDERING/ACCOUNTS, page titles, panel titles "Aunty"/"Ah Ma") use Josefin Sans (Google Fonts, weights 600 and 700; fallback ui-rounded, system-ui, sans-serif). Body text keeps Nunito.
 
 ORDERING (Ah Ma only): same style as Selling but only Ah Ma's items; buttons show the COST price. Tap or type quantities; show each line (qty x cost) and the total cost; an order date (default today); a "Save order" button; the list of saved orders for that date. Same "+" and pencil for adding and editing items.
 
@@ -63,6 +74,19 @@ ACCOUNTS (Ah Ma only):
 - Aunty's items are never counted in Ah Ma's income.
 
 SETTINGS (small gear icon on Home): export a backup file (JSON) and import it; export CSV; "Load sample data" (all sample records marked SAMPLE and removable separately); "Delete all data" which requires typing DELETE; short instructions for adding the app to the iPad home screen.
+
+## 6a. CHANGE LOG
+
+### 2026-12-01 — Phase 1.1 (design and behaviour refinement of Selling)
+- Colour system unified: new panel fills (#BBCDDF Aunty, #FAF2DC Ah Ma), identical panel borders, identical item buttons in both panels (#FFF9EC fill, brown border), inputs and dialog buttons styled like form fields; maroon only for money-out and VOID.
+- Home screen: removed tagline and button description lines; icon + title only.
+- Titles use Josefin Sans; body keeps Nunito.
+- Home button: icon only (no visible word), aria-label kept, 56x56 tap area.
+- Selling: removed the top "+ Add item" (each panel has its own "+"); plain empty-state text; order section has no outer box (inner box kept); removed the order hint text; "Paid to" is plain text under DEAL; "earned today" are plain clickable text; DEAL always stays DEAL.
+- UNDO moved to the newest deal row in the "Today's deals" list with merge/restore rules; UNDO only exists for deals saved in the current session.
+- New "Today's deals" list on the page (all of today, newest first, thin dividers, VOID tag + line-through).
+- Cash check moved directly under "Aunty earned today", form-field styling, Scale icon.
+- Item dialogs: uniform field-styled buttons with Trash2/X/Check icons; Delete far left on edit; Aunty's items have no Cost price field (stored cost 0).
 
 ## 7. PHASES
 - Phase 1: project setup, git, brief files, design system (colours, fonts, shared components), storage module, HOME (Ordering and Accounts show a "Coming soon" page), and the complete SELLING screen with add/edit/delete item, deals, undo, void, earned today, today's deals list and Cash check.

@@ -1,34 +1,40 @@
 /*
-  Kira Kuih design system.
-  All colours come from PROJECT_BRIEF.md section 4.
+  Kira Kuih design system (updated for Phase 1.1).
+  Colour rules:
+  - Page background (every page): #F3E5C2
+  - Text: #1D120E
+  - Brown accent (borders, icons, clickable words): #462E24
+  - Maroon #490B0C ONLY for money going out and VOID labels
+  - Panels: Aunty #BBCDDF, Ah Ma #FAF2DC
+  - Item buttons and inputs: fill #FFF9EC, border 2px solid #462E24
   Light mode only — the app must never turn dark.
 */
 
 :root {
   color-scheme: light; /* stop Safari/Chrome dark mode on iPad */
 
-  /* The only 5 colours allowed (plus lighter/darker tints below). */
-  --cream: #f3e5c2;        /* page background on EVERY page */
-  --text: #1d120e;         /* main text */
-  --brown: #462e24;        /* main buttons, headings, borders (cream text on top) */
-  --blue: #a4bcd4;         /* Aunty's side, highlights, secondary buttons (dark text) */
-  --maroon: #490b0c;       /* warnings, delete, void, money going out */
+  --page: #f3e5c2;        /* page background on EVERY page */
+  --text: #1d120e;        /* main text */
+  --brown: #462e24;       /* borders, icons, headings, clickable words */
+  --aunty-fill: #bbcddf;  /* Aunty panel fill */
+  --ahma-fill: #faf2dc;   /* Ah Ma panel fill */
+  --field-fill: #fff9ec;  /* item buttons, inputs, form-like buttons */
+  --maroon: #490b0c;      /* ONLY: money out, VOID labels */
+  --shadow-colour: rgba(70, 46, 36, 0.25);
+  --divider: rgba(70, 46, 36, 0.2); /* thin dividers in Today's deals */
 
-  /* Tints: lighter or darker versions of the colours above. */
-  --cream-tint: #faf3e2;   /* card background */
-  --cream-shadow: #e0cfa4; /* borders + soft shadows on cream */
-  --blue-tint: #c6d6e6;    /* lighter blue for cards */
-  --brown-soft: #5d443a;   /* lighter brown for gentle emphasis */
-  --maroon-tint: #f2d9d9;  /* light maroon for VOID backgrounds */
-
-  --radius: 20px;          /* rounded corners */
+  --radius: 20px;
   --radius-small: 14px;
-  --shadow: 0 3px 8px rgba(29, 18, 14, 0.18);
+  --shadow: 0 3px 8px var(--shadow-colour);
+
+  /* Fonts: Josefin Sans for titles, Nunito for body text. */
+  --font-title: 'Josefin Sans', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Nunito', ui-rounded, system-ui, sans-serif;
 }
 
 * {
   box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent; /* no grey flash when tapping */
+  -webkit-tap-highlight-color: transparent;
 }
 
 html,
@@ -38,16 +44,15 @@ body {
 }
 
 body {
-  background: var(--cream);
+  background: var(--page);
   color: var(--text);
-  font-family: 'Nunito', 'Quicksand', ui-rounded, system-ui, sans-serif;
-  touch-action: manipulation;           /* no double-tap zoom */
-  -webkit-user-select: none;            /* no accidental text selection */
+  font-family: var(--font-body);
+  touch-action: manipulation;
+  -webkit-user-select: none;
   user-select: none;
   -webkit-text-size-adjust: 100%;
 }
 
-/* Text inputs need to allow selecting text again. */
 input,
 textarea {
   -webkit-user-select: text;
@@ -67,6 +72,8 @@ h2,
 h3 {
   margin: 0;
   color: var(--brown);
+  font-family: var(--font-title);
+  font-weight: 700;
 }
 
 button {
@@ -74,6 +81,7 @@ button {
   touch-action: manipulation;
   cursor: pointer;
   border: none;
+  background: none;
 }
 
 /* ---------- Shared page pieces ---------- */
@@ -101,8 +109,8 @@ button {
 }
 
 .card {
-  background: var(--cream-tint);
-  border: 2px solid var(--cream-shadow);
+  background: var(--field-fill);
+  border: 2px solid var(--brown);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
@@ -110,7 +118,7 @@ button {
 /* ---------- Buttons ---------- */
 
 .btn {
-  min-height: 56px;              /* touch targets at least 56px */
+  min-height: 56px;
   border-radius: var(--radius-small);
   font-size: 20px;
   font-weight: 700;
@@ -121,22 +129,14 @@ button {
   gap: 8px;
 }
 
-/* Main brown button (cream text). */
-.btn-main {
-  background: var(--brown);
-  color: var(--cream);
-}
-
-/* Soft blue secondary button (dark text). */
-.btn-blue {
-  background: var(--blue);
-  color: var(--text);
-}
-
-/* Maroon for delete / void / money out. */
-.btn-danger {
-  background: var(--maroon);
-  color: var(--cream);
+/*
+  Every button looks like a form field: cream fill, brown border, brown text.
+  Maroon is never used for ordinary buttons.
+*/
+.btn-field {
+  background: var(--field-fill);
+  border: 2px solid var(--brown);
+  color: var(--brown);
 }
 
 .btn-plain {
@@ -148,6 +148,21 @@ button {
 .btn:disabled {
   opacity: 0.4;
   cursor: default;
+}
+
+/* Icon-only square button (e.g. the Home button). */
+.btn-icon {
+  width: 56px;
+  height: 56px;
+  min-height: 56px;
+  padding: 0;
+  border-radius: var(--radius-small);
+  background: var(--field-fill);
+  border: 2px solid var(--brown);
+  color: var(--brown);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* ---------- Forms ---------- */
@@ -168,15 +183,15 @@ button {
 .field input {
   min-height: 56px;
   font-size: 22px;
-  border: 2px solid var(--cream-shadow);
+  border: 2px solid var(--brown);
   border-radius: var(--radius-small);
   padding: 8px 14px;
-  background: #ffffff;
+  background: var(--field-fill);
   color: var(--text);
 }
 
 .field input:focus {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--aunty-fill);
 }
 
 .error-text {
@@ -198,7 +213,7 @@ button {
 }
 
 .modal {
-  background: var(--cream-tint);
+  background: var(--page);
   border: 2px solid var(--brown);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -218,10 +233,17 @@ button {
   display: flex;
   gap: 12px;
   margin-top: 18px;
+  align-items: center;
+}
+
+/* Delete sits far left, Cancel and Save grouped on the right. */
+.modal-buttons .spacer {
+  flex: 1;
 }
 
 .modal-buttons .btn {
-  flex: 1;
+  flex: 0 0 auto;
+  min-width: 110px;
 }
 
 /* Owner choice pills inside forms. */
@@ -236,31 +258,16 @@ button {
   border-radius: var(--radius-small);
   font-size: 20px;
   font-weight: 700;
-  border: 2px solid var(--cream-shadow);
-  background: #ffffff;
+  border: 2px solid var(--brown);
+  background: var(--field-fill);
   color: var(--text);
 }
 
-.owner-choice button.selected-ahma {
-  background: var(--brown);
-  color: var(--cream);
-  border-color: var(--brown);
-}
-
+.owner-choice button.selected-ahma,
 .owner-choice button.selected-aunty {
-  background: var(--blue);
-  color: var(--text);
-  border-color: var(--blue);
-}
-
-/* Small screens (phones): stack tighter. */
-@media (max-width: 600px) {
-  .page {
-    padding: 10px;
-  }
-  .page-title {
-    font-size: 22px;
-  }
+  background: var(--brown);
+  color: var(--page);
+  border-color: var(--brown);
 }
 
 /* ---------- HOME screen ---------- */
@@ -272,7 +279,7 @@ button {
 }
 
 .home-btn {
-  background: var(--cream-tint);
+  background: var(--field-fill);
   border: 3px solid var(--brown);
   border-radius: 24px;
   box-shadow: var(--shadow);
@@ -287,15 +294,11 @@ button {
 }
 
 .home-btn-label {
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.home-btn-sub {
-  font-size: 18px;
+  font-family: var(--font-title);
+  font-size: 30px;
   font-weight: 700;
-  opacity: 0.7;
+  letter-spacing: 1px;
+  color: var(--brown);
 }
 
 @media (max-width: 700px) {
@@ -320,42 +323,42 @@ button {
   margin: 0 auto;
 }
 
-.cash-check-btn {
-  align-self: flex-start;
-  margin-bottom: 10px;
-}
-
-/* Two stalls side by side, taking about two thirds of the height. */
-.selling-grids {
+/*
+  Top to bottom: item panels (~55% of height), current order with DEAL,
+  earned-today words, Today's deals list. Everything fits in landscape.
+*/
+.item-panels {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px;
-  flex: 2;
+  flex: 0 0 55%;
   min-height: 0;
 }
 
 @media (max-width: 700px) {
-  .selling-grids {
+  .item-panels {
+    flex: 1 1 auto;
     grid-template-columns: 1fr;
   }
 }
 
+/* BOTH panels share the same border, radius, shadow and padding.
+   Only the fill colour differs. */
 .owner-grid {
   border-radius: var(--radius);
-  border: 2px solid;
+  border: 2px solid var(--brown);
+  box-shadow: var(--shadow);
   padding: 10px;
   overflow-y: auto;
-  min-height: 160px;
+  min-height: 140px;
 }
 
 .owner-aunty {
-  background: var(--blue-tint);
-  border-color: var(--blue);
+  background: var(--aunty-fill);
 }
 
 .owner-ahma {
-  background: var(--cream-tint);
-  border-color: var(--brown);
+  background: var(--ahma-fill);
 }
 
 .owner-grid-header {
@@ -373,7 +376,7 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   padding: 16px;
   text-align: center;
 }
@@ -381,6 +384,7 @@ button {
 .grid-empty p {
   font-size: 18px;
   margin: 0;
+  color: var(--text);
 }
 
 .item-buttons {
@@ -393,12 +397,13 @@ button {
   position: relative;
 }
 
+/* Item buttons: identical style in BOTH panels. */
 .item-btn {
   width: 100%;
   min-height: 88px;
   border-radius: var(--radius-small);
-  background: #ffffff;
-  border: 2px solid var(--cream-shadow);
+  background: var(--field-fill);
+  border: 2px solid var(--brown);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -406,10 +411,6 @@ button {
   gap: 4px;
   padding: 10px;
   position: relative;
-}
-
-.owner-aunty .item-btn {
-  border-color: var(--blue);
 }
 
 .item-btn-name {
@@ -424,6 +425,7 @@ button {
   font-weight: 700;
 }
 
+/* Quantity badge: brown circle with cream text. */
 .item-badge {
   position: absolute;
   top: -10px;
@@ -431,8 +433,8 @@ button {
   min-width: 32px;
   height: 32px;
   border-radius: 16px;
-  background: var(--maroon);
-  color: var(--cream);
+  background: var(--brown);
+  color: var(--page);
   font-size: 18px;
   font-weight: 800;
   display: flex;
@@ -448,54 +450,65 @@ button {
   width: 32px;
   height: 32px;
   border-radius: 16px;
-  background: var(--blue);
-  color: var(--text);
+  background: var(--field-fill);
+  border: 2px solid var(--brown);
+  color: var(--brown);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* ---------- Order area (bottom third) ---------- */
+/* ---------- Current order (no outer box; inner box only) ---------- */
 
 .order-area {
-  flex: 1;
-  margin-top: 14px;
-  padding: 12px 16px;
+  margin-top: 12px;
   display: flex;
   flex-direction: column;
-  min-height: 200px;
+  min-height: 0;
 }
 
 .order-topline {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: 8px;
 }
 
-.order-empty {
-  font-size: 20px;
-  color: var(--brown);
-  opacity: 0.8;
+.order-topline h2 {
+  font-size: 24px;
+}
+
+/* The inner box that holds the order list itself. */
+.order-list-box {
+  background: var(--field-fill);
+  border: 2px solid var(--brown);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 10px 14px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 60px;
+  max-height: 220px;
 }
 
 .order-lines {
-  flex: 1;
-  overflow-y: auto;
-  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .order-group {
   border-radius: var(--radius-small);
-  padding: 8px 12px;
-  margin-bottom: 8px;
+  padding: 6px 10px;
+  margin-bottom: 6px;
 }
 
+/* Groups keep their soft panel fills but with no heavy border. */
 .order-group-aunty {
-  background: var(--blue-tint);
+  background: var(--aunty-fill);
 }
 
 .order-group-ahma {
-  background: rgba(70, 46, 36, 0.08);
+  background: var(--ahma-fill);
 }
 
 .order-group-title {
@@ -528,8 +541,9 @@ button {
   min-width: 44px;
   min-height: 44px;
   border-radius: 10px;
-  background: var(--brown);
-  color: var(--cream);
+  background: var(--field-fill);
+  border: 2px solid var(--brown);
+  color: var(--brown);
   font-size: 22px;
   font-weight: 800;
   display: flex;
@@ -543,9 +557,10 @@ button {
   text-align: center;
   font-size: 20px;
   font-weight: 700;
-  border: 2px solid var(--cream-shadow);
+  border: 2px solid var(--brown);
   border-radius: 10px;
-  background: #ffffff;
+  background: var(--field-fill);
+  color: var(--text);
 }
 
 .order-line-price {
@@ -559,8 +574,9 @@ button {
   width: 44px;
   height: 44px;
   border-radius: 10px;
-  background: var(--maroon-tint);
-  color: var(--maroon);
+  background: var(--field-fill);
+  border: 2px solid var(--brown);
+  color: var(--brown);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -586,75 +602,106 @@ button {
 }
 
 .order-grand-total {
-  font-size: 28px; /* totals at least 28px per brief */
+  font-size: 28px;
   font-weight: 800;
   color: var(--brown);
 }
 
 .order-actions {
   display: flex;
-  gap: 10px;
+  flex-direction: column;
   align-items: center;
-  flex-wrap: wrap;
+  gap: 4px;
 }
 
 .deal-btn {
-  min-width: 160px;
+  min-width: 180px;
+  font-size: 26px;
+}
+
+/* "Paid to" looks like plain text under the DEAL button. */
+.paid-to {
+  /* invisible tap area at least 48px, but visually just words + icon */
+  min-height: 48px;
+  min-width: 48px;
+  padding: 4px 12px;
+  background: none;
+  border: none;
+  color: var(--brown);
+  font-size: 20px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .saved-note {
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   font-size: 18px;
   font-weight: 700;
   color: var(--brown);
 }
 
-/* ---------- Earned today chips ---------- */
+/* ---------- Earned today: plain clickable text ---------- */
 
-.earned-corners {
+.earned-row {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 10px;
+  margin-top: 8px;
+}
+
+.earned-text {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  color: var(--brown);
+  font-size: 20px;
+}
+
+.earned-text strong {
+  font-weight: 800;
+}
+
+/* Cash check sits directly under "Aunty earned today" (left side). */
+.cash-check-btn {
+  align-self: flex-start;
+  min-height: 48px;
+  border-radius: var(--radius-small);
+  background: var(--field-fill);
+  border: 2px solid var(--brown);
+  color: var(--brown);
+  font-size: 18px;
+  font-weight: 700;
+  padding: 6px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Today's deals list on the page ---------- */
+
+.today-deals {
   margin-top: 10px;
 }
 
-.earned-chip {
-  border-radius: var(--radius-small);
-  padding: 10px 16px;
-  min-height: 56px;
-  font-size: 20px;
-  font-weight: 700;
-  box-shadow: var(--shadow);
-}
-
-.earned-aunty {
-  background: var(--blue);
-  color: var(--text);
-}
-
-.earned-ahma {
-  background: var(--brown);
-  color: var(--cream);
-}
-
-/* ---------- Today's deals list ---------- */
-
-.deals-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.today-deals h2 {
+  font-size: 22px;
+  margin-bottom: 4px;
 }
 
 .deal-row {
-  border: 2px solid var(--cream-shadow);
-  border-radius: var(--radius-small);
-  padding: 10px 12px;
-  background: #ffffff;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--divider);
 }
 
-.deal-voided {
-  background: var(--maroon-tint);
-  opacity: 0.8;
+.deal-row:last-child {
+  border-bottom: none;
 }
 
 .deal-row-main {
@@ -669,14 +716,57 @@ button {
   color: var(--brown);
 }
 
-.deal-items {
-  flex: 1;
-  font-size: 18px;
+.deal-part {
+  font-size: 17px;
 }
 
-.deal-amount {
+.deal-part b {
+  font-weight: 800;
+}
+
+.deal-total {
   font-size: 20px;
   font-weight: 800;
+}
+
+.deal-paidto {
+  font-size: 16px;
+  color: var(--brown);
+}
+
+.deal-row-voided .deal-row-main,
+.deal-row-voided .deal-row-sub {
+  text-decoration: line-through;
+}
+
+.void-tag {
+  color: var(--maroon);
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.deal-undo-btn {
+  min-height: 44px;
+  border-radius: 10px;
+  background: var(--field-fill);
+  border: 2px solid var(--brown);
+  color: var(--brown);
+  font-weight: 800;
+  font-size: 16px;
+  padding: 4px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- Today's deals modal (from earned-today words) ---------- */
+
+.deals-list {
+  display: flex;
+  flex-direction: column;
 }
 
 .deal-row-sub {
@@ -687,14 +777,17 @@ button {
   font-size: 16px;
 }
 
-.void-mark {
+.btn-danger-plain {
+  min-height: 44px;
+  border-radius: 10px;
+  background: var(--field-fill);
+  border: 2px solid var(--brown);
   color: var(--maroon);
-  font-weight: 800;
-  font-size: 20px;
-  letter-spacing: 1px;
+  font-weight: 700;
+  padding: 4px 14px;
 }
 
-/* ---------- Cash check ---------- */
+/* ---------- Cash check modal ---------- */
 
 .cashcheck-table {
   width: 100%;
@@ -706,7 +799,7 @@ button {
 .cashcheck-table td {
   padding: 10px 8px;
   text-align: right;
-  border-bottom: 1px solid var(--cream-shadow);
+  border-bottom: 1px solid var(--divider);
 }
 
 .cashcheck-table th:first-child,
@@ -720,8 +813,20 @@ button {
   font-size: 22px;
   font-weight: 800;
   color: var(--brown);
-  background: var(--cream);
+  background: var(--field-fill);
+  border: 2px solid var(--brown);
   border-radius: var(--radius-small);
   padding: 14px;
   margin-top: 14px;
+}
+
+/* Small screens (phones). */
+@media (max-width: 600px) {
+  .page,
+  .selling-page {
+    padding: 10px;
+  }
+  .page-title {
+    font-size: 22px;
+  }
 }

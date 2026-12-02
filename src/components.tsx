@@ -32,9 +32,9 @@ interface TopBarProps {
 export function TopBar({ title, onHome, right }: TopBarProps) {
   return (
     <div className="page-topbar">
-      <button className="btn btn-plain" onClick={onHome}>
-        <Home size={22} />
-        Home
+      {/* Icon only — no visible word, but screen readers still hear "Home". */}
+      <button className="btn btn-icon" onClick={onHome} aria-label="Home">
+        <Home size={24} />
       </button>
       <h1 className="page-title">{title}</h1>
       {right}

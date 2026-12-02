@@ -1,6 +1,9 @@
 /*
   HOME screen: three big cute buttons — SELLING, ORDERING, ACCOUNTS.
   Plus a small Settings gear. (Settings screen comes in Phase 5.)
+
+  Phase 1.1: no tagline line and no small description lines under the
+  buttons — just the icon and the title, re-centred.
 */
 
 import { CookingPot, BookOpenText, Calculator, Settings } from "lucide-react";
@@ -16,26 +19,20 @@ export function Home({ go }: HomeProps) {
       <div style={{ textAlign: "center", marginBottom: 32 }}>
         <KuihLogo size={90} />
         <h1 style={{ fontSize: 44, marginTop: 12 }}>Kira Kuih</h1>
-        <p style={{ fontSize: 20, color: "var(--brown)", margin: "8px 0 0" }}>
-          Kira jualan, kira duit.
-        </p>
       </div>
 
       <div className="home-buttons">
         <button className="home-btn" onClick={() => go("selling")}>
           <CookingPot size={56} />
           <span className="home-btn-label">SELLING</span>
-          <span className="home-btn-sub">Jual kuih</span>
         </button>
         <button className="home-btn" onClick={() => go("ordering")}>
           <BookOpenText size={56} />
           <span className="home-btn-label">ORDERING</span>
-          <span className="home-btn-sub">Tempah kuih</span>
         </button>
         <button className="home-btn" onClick={() => go("accounts")}>
           <Calculator size={56} />
           <span className="home-btn-label">ACCOUNTS</span>
-          <span className="home-btn-sub">Kira untung</span>
         </button>
       </div>
 
@@ -45,6 +42,7 @@ export function Home({ go }: HomeProps) {
           style={{ opacity: 0.5 }}
           onClick={() => go("settings")}
           title="Settings — coming in Phase 5"
+          aria-label="Settings"
         >
           <Settings size={22} />
         </button>

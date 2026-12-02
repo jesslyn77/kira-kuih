@@ -1,13 +1,16 @@
 /*
   The ItemForm pop-up: add or edit one item (kuih / mee hun).
 
-  Rules from PROJECT_BRIEF.md:
-  - Item name is required.
-  - Prices are RM with up to 2 decimals, not negative.
-  - Cost price is required for Ah Ma's items, optional for Aunty (default 0).
+  Phase 1.1 rules:
+  - All buttons look the same: #FFF9EC fill, 2px brown border, dark text,
+    brown icon. Delete = Trash2, Cancel = X, Save = Check.
+  - Edit: Delete far left; Cancel and Save grouped on the right.
+  - Aunty's items have NO cost price field at all (stored as cost 0).
+  - Ah Ma's items keep Name, Selling price, Cost price.
 */
 
 import { useState } from "react";
+import { Trash2, X, Check } from "lucide-react";
 import { Modal } from "../components";
 import { formatMoney, parseRmToSen } from "../helpers";
 import type { Item, Owner } from "../storage";
@@ -25,34 +28,36 @@ interface ItemFormProps {
 export function ItemForm({ defaultOwner, editing, onClose, onSave, onDelete }: ItemFormProps) {
   const [owner, setOwner] = useState<Owner>(editing ? editing.owner : defaultOwner);
   const [name, setName] = useState(editing ? editing.name : "");
-  const [priceText, setPriceText] = useState(editing ? formatMoney(editing.price).replace("RM ", "") : "");
-  const [costText, setCostText] = useState(editing && editing.cost > 0 ? formatMoney(editing.cost).replace("RM ", "") : "");
+  const [priceText, setPriceText] = useState(
+    editing ? formatMoney(editing.price).replace("RM ", "") : "",
+  );
+  const [costText, setCostText] = useState(
+    editing && editing.cost > 0 ? formatMoney(editing.cost).replace("RM ", "") : "",
+  );
   const [error, setError] = useState("");
 
   function handleSave() {
-    // Check name.
+    // Name is required.
     if (name.trim() === "") {
       setError("Please type the item name.");
       return;
     }
-    // Check selling price.
+    // Selling price must be a valid RM amount.
     const price = parseRmToSen(priceText);
     if (price === null) {
       setError("Selling price must be a number like 1.50");
       return;
     }
-    // Check cost price: required for Ah Ma, optional for Aunty.
+    // Cost price: only for Ah Ma's items (required). Aunty's items are
+    // always stored with cost 0 (even if old data had a cost).
     let cost = 0;
-    if (costText.trim() !== "") {
+    if (owner === "ahma") {
       const parsedCost = parseRmToSen(costText);
       if (parsedCost === null) {
-        setError("Cost price must be a number like 0.80");
+        setError("Cost price is needed for Ah Ma's items (how much Ah Ma pays to make it).");
         return;
       }
       cost = parsedCost;
-    } else if (owner === "ahma") {
-      setError("Cost price is needed for Ah Ma's items (how much Ah Ma pays to make it).");
-      return;
     }
 
     onSave({ owner, name: name.trim(), price, cost });
@@ -107,33 +112,47 @@ export function ItemForm({ defaultOwner, editing, onClose, onSave, onDelete }: I
         />
       </div>
 
-      <div className="field">
-        <label>
-          Cost price (RM){owner === "ahma" ? "" : " — optional for Aunty"}
-        </label>
-        <input
-          value={costText}
-          onChange={(e) => setCostText(e.target.value)}
-          placeholder="e.g. 0.80"
-          inputMode="decimal"
-        />
-      </div>
+      {/* Cost price ONLY for Ah Ma. Aunty's items have no cost field at all. */}
+      {owner === "ahma" && (
+        <div className="field">
+          <label>Cost price (RM)</label>
+          <input
+            value={costText}
+            onChange={(e) => setCostText(e.target.value)}
+            placeholder="e.g. 0.80"
+            inputMode="decimal"
+          />
+        </div>
+      )}
 
       {error && <p className="error-text">{error}</p>}
 
-      <div className="modal-buttons">
-        {editing && onDelete && (
-          <button className="btn btn-danger" onClick={handleDelete}>
-            Delete
+      {editing && onDelete ? (
+        // Edit: Delete far left, Cancel + Save on the right.
+        <div className="modal-buttons modal-buttons-spaced">
+          <button className="btn btn-field" onClick={handleDelete}>
+            <Trash2 size={20} /> Delete
           </button>
-        )}
-        <button className="btn btn-blue" onClick={onClose}>
-          Cancel
-        </button>
-        <button className="btn btn-main" onClick={handleSave}>
-          Save
-        </button>
-      </div>
+          <div className="modal-buttons-right">
+            <button className="btn btn-field" onClick={onClose}>
+              <X size={20} /> Cancel
+            </button>
+            <button className="btn btn-field" onClick={handleSave}>
+              <Check size={20} /> Save
+            </button>
+          </div>
+        </div>
+      ) : (
+        // Add: only Cancel and Save, styled the same way.
+        <div className="modal-buttons">
+          <button className="btn btn-field" onClick={onClose}>
+            <X size={20} /> Cancel
+          </button>
+          <button className="btn btn-field" onClick={handleSave}>
+            <Check size={20} /> Save
+          </button>
+        </div>
+      )}
     </Modal>
   );
 }
