@@ -14,6 +14,14 @@
   - Item dialogs: uniform field-style buttons with Trash2/X/Check icons; Delete far left on edit; no Cost price field for Aunty (stored cost 0).
   - PROJECT_BRIEF.md sections 5/6 updated + change log added.
   - Old saved data still loads (extra cost on old Aunty items is ignored and reset on next edit).
+- Phase 1.2 (type scale, alignment and layout) complete:
+  - Single type scale as CSS variables (44/36/28/22/20/16px); no hard-coded font sizes left.
+  - Order box min 300px; two subtotal lines + Total at key size; sticky summary bar with DEAL pinned to the screen bottom until the user scrolls past the order.
+  - Common left/right page edges; clickable words use vertical padding + invisible hit area (no horizontal padding).
+  - Earned-today row: Aunty left, Ah Ma right with Cash check under it, same baseline; stacks on narrow screens.
+  - Item button badge inside top-left, pencil inside top-right; 12px gaps.
+  - Today's deals rows: time+UNDO line, owner lines skipped when empty, "Total … (Paid to: …)" one line; VOID tag next to time.
+  - Dialog buttons: 12px gap in one flex row (wraps if narrow); Delete far left in Edit.
 - npm run build passes with no errors.
 - Connected to GitHub: https://github.com/jesslyn77/kira-kuih.git (branch: main).
 

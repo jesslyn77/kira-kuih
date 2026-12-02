@@ -18,7 +18,7 @@ export function Home({ go }: HomeProps) {
     <div className="page" style={{ justifyContent: "center" }}>
       <div style={{ textAlign: "center", marginBottom: 32 }}>
         <KuihLogo size={90} />
-        <h1 style={{ fontSize: 44, marginTop: 12 }}>Kira Kuih</h1>
+        <h1 className="home-title" style={{ marginTop: 12 }}>Kira Kuih</h1>
       </div>
 
       <div className="home-buttons">

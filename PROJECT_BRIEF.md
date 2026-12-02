@@ -59,11 +59,42 @@ SELLING (Ah Ma and Aunty use it all morning):
 COLOUR SYSTEM (whole app):
 - Page background (every page): #F3E5C2. Text: #1D120E. Brown accent (borders, icons, clickable words): #462E24.
 - Aunty's panel fill: #BBCDDF. Ah Ma's panel fill: #FAF2DC. BOTH panels use exactly the same border (2px solid #462E24), corner radius, shadow and padding — only the fill differs.
-- Item buttons in BOTH panels: same style — fill #FFF9EC, border 2px solid #462E24, text #1D120E, price in #462E24. Quantity badge: #462E24 circle with cream text.
+- Item buttons in BOTH panels: same style — fill #FFF9EC, border 2px solid #462E24, text #1D120E, price in #462E24. Quantity badge: #462E24 circle with cream text. The badge sits INSIDE the button's top-left corner and the pencil edit button INSIDE the top-right corner (nothing sticks out); at least 12px gap between item buttons.
 - Text inputs in every dialog: fill #FFF9EC, border 2px solid #462E24.
-- Every dialog button (Delete, Cancel, Save) looks like a form field: fill #FFF9EC, border 2px solid #462E24, text #1D120E, icon #462E24, height at least 56px. Icons: Delete = Trash2, Cancel = X, Save = Check. Edit item: Delete far left, Cancel and Save on the right. Deleting always asks for confirmation first.
+- Every dialog button (Delete, Cancel, Save) looks like a form field: fill #FFF9EC, border 2px solid #462E24, text #1D120E, icon #462E24, height at least 56px. Buttons sit in a flex row with at least 12px gap between ALL buttons (wrapping to a second row on narrow screens). Icons: Delete = Trash2, Cancel = X, Save = Check. Edit item: Delete far left, Cancel and Save grouped on the right. Add item: Cancel and Save on the right. Deleting always asks for confirmation first.
 - #490B0C (maroon) is ONLY for money going out and VOID labels, never for ordinary buttons.
-- Titles and headings (Kira Kuih, SELLING/ORDERING/ACCOUNTS, page titles, panel titles "Aunty"/"Ah Ma") use Josefin Sans (Google Fonts, weights 600 and 700; fallback ui-rounded, system-ui, sans-serif). Body text keeps Nunito.
+- Titles and headings use Josefin Sans (Google Fonts, weights 600 and 700; fallback ui-rounded, system-ui, sans-serif). Body text keeps Nunito.
+
+TYPE SCALE (the ONLY font sizes allowed — defined once as CSS variables):
+- --fs-app-name: 44px, Josefin Sans 700 — Home screen "Kira Kuih" (largest text in the app).
+- --fs-page-title: 36px, Josefin Sans 700 — page titles ("Selling", later "Ordering", "Accounts").
+- --fs-section-title: 28px, Josefin Sans 700 — the "Aunty"/"Ah Ma" panel titles, "Order", "Today's deals", dialog titles, Home mode names.
+- --fs-key: 22px bold — item names on item buttons, the order Total, the amounts in "Aunty/Ah Ma earned today", deal totals in Today's deals rows.
+- --fs-body: 20px — order rows, subtotal lines, item prices, Today's deals text lines, earned-today labels, input text, dialog button labels.
+- --fs-small: 16px — "Paid to" under DEAL, "(Paid to: …)" in deal rows, small owner labels in the order box, form field labels, VOID tags.
+- Rule: a title is ALWAYS larger than the content under it; more important content is larger than less important content.
+
+ALIGNMENT RULES:
+- One common left edge and one common right edge for the whole page. Left-side content (Order title, subtotals, Total, "Aunty earned today", "Today's deals" rows) starts at exactly the same left edge; right-side content (Clear, DEAL, "Paid to", "Ah Ma earned today", Cash check, panels' "+" buttons) ends at exactly the same right edge.
+- Plain clickable words get no tap area from horizontal padding; their 48px tap area comes from vertical padding/min-height plus an invisible extended hit area (::after), so the visible text sits exactly on the edge.
+
+ORDER / SUMMARY (Selling):
+- The inner order box is at least 300px tall, grows with content, and scrolls inside itself only after about 60% of the screen height, so 2–3 items per owner are visible without scrolling.
+- Subtotals are two separate lines at --fs-body ("Aunty: RM x" then "Ah Ma: RM x"), with "Total: RM x" under them at --fs-key bold.
+- The summary bar (subtotal lines + Total on the left; DEAL with the small "Paid to" note on the right) is sticky at the bottom of the screen (page background #F3E5C2, thin 1px top border in brown at ~20% opacity) while the Order section is on screen; it scrolls away normally when the user scrolls to the earned-today row and Today's deals.
+- "Paid to: Ah Ma" sits under DEAL at --fs-small like a small note, with the exchange icon; tapping switches Ah Ma/Aunty; resets to Ah Ma after every deal.
+
+EARNED-TODAY ROW (Selling):
+- Two columns. LEFT: "Aunty earned today RM x". RIGHT (right-aligned): "Ah Ma earned today RM x" with the "Cash check" button directly UNDER it, also right-aligned. Both earned lines sit on the same baseline. On narrow screens they stack in the same order.
+- Earned labels are at --fs-body and the amounts at --fs-key bold. Tapping an earned line opens that person's today list (with VOID, unchanged).
+
+TODAY'S DEALS ROWS (Selling):
+- Title at --fs-section-title, clearly bigger than the rows. Rows: newest first, thin dividers, no boxes, not clickable, ~14px spacing between deals. All left-aligned, exactly:
+  - Line 1: time (HH:MM) at --fs-body semi-bold; UNDO button (newest session deal only) at the far right of this line.
+  - Owner lines at --fs-body: "Aunty: 3× prawn RM 2.40" / "Ah Ma: 1× kuih 5, 1× kuih 3 RM 7.90" — owner name semi-bold, items regular, amount bold at the end. An owner with no items in the deal gets NO line at all.
+  - Last line: "Total: RM 10.30" at --fs-key bold followed on the same line by "(Paid to: Ah Ma)" at --fs-small regular.
+  - Voided deals keep a VOID tag next to the time, a line through their text, and are excluded from totals.
+- UNDO behaviour: only the NEWEST deal saved in the current session has an UNDO button. Clicking UNDO permanently removes that deal and puts its items back into the current order. If the current order is empty, restore directly including the deal's original "Paid to". If the current order already has items, first ask "You are already adding a new order. Put the undone order back anyway? It will be added to the current order." with Cancel and Put back, then merge quantities and keep the current "Paid to". The UNDO button disappears when another deal is saved, after it is used, or when the page reloads. Older deals can only be voided through the "earned today" lists.
 
 ORDERING (Ah Ma only): same style as Selling but only Ah Ma's items; buttons show the COST price. Tap or type quantities; show each line (qty x cost) and the total cost; an order date (default today); a "Save order" button; the list of saved orders for that date. Same "+" and pencil for adding and editing items.
 
@@ -87,6 +118,16 @@ SETTINGS (small gear icon on Home): export a backup file (JSON) and import it; e
 - New "Today's deals" list on the page (all of today, newest first, thin dividers, VOID tag + line-through).
 - Cash check moved directly under "Aunty earned today", form-field styling, Scale icon.
 - Item dialogs: uniform field-styled buttons with Trash2/X/Check icons; Delete far left on edit; Aunty's items have no Cost price field (stored cost 0).
+
+### 2026-12-01 — Phase 1.2 (type scale, alignment and layout refinement)
+- One type scale as CSS variables (--fs-app-name 44, --fs-page-title 36, --fs-section-title 28, --fs-key 22 bold, --fs-body 20, --fs-small 16); all other hard-coded font sizes removed so titles are always larger than their content.
+- Selling: order box min 300px (scrolls inside itself after ~60vh); subtotals as two separate lines with Total below at key size; "Paid to" at small size under DEAL.
+- Whole-page alignment: one common left/right edge; clickable words get their tap area from vertical padding + invisible ::after, not horizontal padding.
+- Earned-today row is two columns: Aunty left; Ah Ma right-aligned with Cash check directly under it; both earned lines on the same baseline; stacks on narrow screens.
+- Item buttons: quantity badge inside the top-LEFT corner, pencil inside the top-RIGHT corner, nothing sticking out; 12px gap between buttons.
+- Sticky summary bar (page background, thin brown top border) keeps DEAL visible at the screen bottom while the Order section is on screen; scrolls away normally afterwards.
+- Today's deals rows rebuilt: time + UNDO line, owner lines (skipped when empty), "Total: RM x (Paid to: …)" on one line; ~14px spacing; VOID tag next to the time.
+- Dialog buttons: flex row, at least 12px gap between all buttons, Delete far left in Edit; labels at body size.
 
 ## 7. PHASES
 - Phase 1: project setup, git, brief files, design system (colours, fonts, shared components), storage module, HOME (Ordering and Accounts show a "Coming soon" page), and the complete SELLING screen with add/edit/delete item, deals, undo, void, earned today, today's deals list and Cash check.

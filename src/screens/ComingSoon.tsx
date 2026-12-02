@@ -15,9 +15,10 @@ export function ComingSoon({ title, goHome }: ComingSoonProps) {
     <div className="page">
       <TopBar title={title} onHome={goHome} />
       <div className="card" style={{ padding: 40, textAlign: "center" }}>
-        <div style={{ fontSize: 60, marginBottom: 12 }}>🛠️</div>
-        <h2 style={{ fontSize: 30, marginBottom: 12 }}>Coming soon</h2>
-        <p style={{ fontSize: 20 }}>
+        {/* Decorative emoji graphic, not text. */}
+        <div style={{ fontSize: "var(--fs-app-name)", marginBottom: 12 }}>🛠️</div>
+        <h2 style={{ marginBottom: 12 }}>Coming soon</h2>
+        <p style={{ fontSize: "var(--fs-body)" }}>
           This page is not ready yet. Please use the SELLING page for now.
         </p>
       </div>

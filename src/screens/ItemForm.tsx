@@ -128,19 +128,17 @@ export function ItemForm({ defaultOwner, editing, onClose, onSave, onDelete }: I
       {error && <p className="error-text">{error}</p>}
 
       {editing && onDelete ? (
-        // Edit: Delete far left, Cancel + Save on the right.
-        <div className="modal-buttons modal-buttons-spaced">
-          <button className="btn btn-field" onClick={handleDelete}>
+        // Edit: Delete far left, Cancel + Save on the right (12px gap).
+        <div className="modal-buttons">
+          <button className="btn btn-field btn-delete" onClick={handleDelete}>
             <Trash2 size={20} /> Delete
           </button>
-          <div className="modal-buttons-right">
-            <button className="btn btn-field" onClick={onClose}>
-              <X size={20} /> Cancel
-            </button>
-            <button className="btn btn-field" onClick={handleSave}>
-              <Check size={20} /> Save
-            </button>
-          </div>
+          <button className="btn btn-field" onClick={onClose}>
+            <X size={20} /> Cancel
+          </button>
+          <button className="btn btn-field" onClick={handleSave}>
+            <Check size={20} /> Save
+          </button>
         </div>
       ) : (
         // Add: only Cancel and Save, styled the same way.
