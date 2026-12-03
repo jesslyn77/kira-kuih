@@ -16,7 +16,7 @@ I am building a web app called "Kira Kuih" for my grandma ("Ah Ma"). She sells k
 - No backend and no login. Save data in the browser's localStorage through ONE module (src/storage.ts) so it can be swapped for a cloud database later. Wrap reads and writes in try/catch and handle empty or corrupted data.
 - Must build to a static site that can be hosted on Vercel or Netlify (npm run build must pass with no errors).
 - Store money as whole sen (RM 12.50 = 1250), display as "RM 12.50". Never use floating-point maths for money.
-- Use Malaysia local time (Asia/Kuala_Lumpur). Save each record's local date (YYYY-MM-DD) and timestamp. "Today" means the local date.
+- Dates follow the DEVICE's local time (see "Rules for data and dates" below). Save each record's local date (YYYY-MM-DD) and timestamp. "Today" means the local date.
 
 ## 4. DESIGN RULES
 - LIGHT MODE ONLY. Set color-scheme: light. It must never turn dark, even if the iPad is in dark mode.
@@ -40,6 +40,16 @@ I am building a web app called "Kira Kuih" for my grandma ("Ah Ma"). She sells k
 - KuihOrder: id, timestamp, date (default today, editable), voided, lines (copy of itemId, itemName, qty, unitCost at save time), totalCost. Because lines are copies, editing an item's cost later must NOT change a saved order.
 - Because lines are copies, editing a price or deleting an item later must NOT change any past record. Deleting an item only removes its button.
 - "Earned" by a person = sum of lines whose owner is that person, on non-voided deals. This is different from "cash received", which is the sum of whole-deal totals where paidTo is that person.
+
+## 5a. RULES FOR DATA AND DATES (added 2026-12-03, hardening pass)
+
+- Money is ALWAYS whole sen (RM 12.50 = 1250). Parsing typed text into sen and displaying "RM x.xx" live in ONE place each: src/logic/money.ts (parseRmToSen, formatMoney). No screen does its own money maths in decimals.
+- A "day" is the normal calendar day, 00:00–23:59, on the DEVICE's own clock (the iPad is in Malaysia). The date key (YYYY-MM-DD) is made by ONE helper: src/logic/dates.ts (formatDate / todayStr), using local date parts — never toISOString() or any UTC conversion, and never a pinned time zone like Asia/Kuala_Lumpur. Every screen, deal and order uses that one helper.
+- Deals and orders stamp their date key with the device's local date at the moment they are saved.
+- All calculations that other screens (Accounts) will reuse live in pure functions in src/logic/ (money.ts, dates.ts, selling.ts): earned, cash received, deal totals, Cash check sentence, spent on a date. They are covered by Vitest tests (npm test).
+- Storage: every localStorage key starts with "kirakuih:". The main record is "kirakuih:data-v1" and the version number is "kirakuih:version" (currently 1; migrations happen in storage.ts when it rises). If saved data cannot be read (corrupted), the app starts empty but REFUSES to save over the broken record so it can be recovered. If saving fails (storage full), a red banner tells the user the record was not saved.
+- Double-tap safety: DEAL, SAVE ORDER and UNDO each ignore a second tap while running (a guard flag), so no duplicates.
+- UNDO always restores from the COPIES saved with the deal/order (name, price, cost), so an item edited or deleted since the deal was made never changes what is restored.
 
 ## 6. SCREENS
 HOME: three big cute buttons: SELLING, ORDERING, ACCOUNTS. Every other screen has a Home button at top left (icon only, no visible word).
@@ -115,6 +125,14 @@ ACCOUNTS (Ah Ma only):
 SETTINGS (small gear icon on Home): export a backup file (JSON) and import it; export CSV; "Load sample data" (all sample records marked SAMPLE and removable separately); "Delete all data" which requires typing DELETE; short instructions for adding the app to the iPad home screen.
 
 ## 6a. CHANGE LOG
+
+### 2026-12-03 — Hardening pass (money, dates, storage)
+- Dates now use the device's local clock, not a pinned Asia/Kuala_Lumpur time zone (a sale at 6 AM is counted on the day the iPad shows). No code uses toISOString() for dates.
+- Money, date-key and selling calculations moved into pure functions in src/logic/ (money.ts, dates.ts, selling.ts), covered by Vitest tests (`npm test`).
+- Storage keys renamed to the "kirakuih:" prefix; "kirakuih:version" added with a migration path. Old data ("kira-kuih-data-v1") is migrated automatically on first load and the old key is kept as a backup.
+- Corrupted data no longer gets silently overwritten by the next save; a storage-full failure now shows a red banner instead of a silent console log.
+- UNDO in Selling and Ordering now ignores double taps and merges without mutating React state.
+- No visual or behaviour changes on any screen (only the new error banner, which appears only when saving fails).
 
 ### 2026-12-03 — Phase 3 (Ordering)
 - New Ordering screen (src/screens/Ordering.tsx); the "Coming soon" page for it removed.

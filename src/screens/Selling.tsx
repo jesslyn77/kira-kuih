@@ -20,13 +20,11 @@ import {
   ArrowRightLeft,
 } from "lucide-react";
 import { TopBar, Modal } from "../components";
-import { formatMoney, formatTime, todayStr } from "../helpers";
+import { formatMoney, formatTime, todayStr, earnedFor, cashReceivedFor, cashCheckSentence } from "../helpers";
 import {
   addItem,
   addDeal,
-  cashReceivedFor,
   deleteItem,
-  earnedFor,
   loadData,
   removeDeal,
   saveData,
@@ -66,6 +64,7 @@ export function Selling({ goHome }: { goHome: () => void }) {
   const [undoDeal, setUndoDeal] = useState<Deal | null>(null);
 
   const savingRef = useRef(false); // guard against fast double taps
+  const undoingRef = useRef(false); // UNDO too must never run twice
 
   const today = todayStr();
 
@@ -138,10 +137,22 @@ export function Selling({ goHome }: { goHome: () => void }) {
   }
 
   function pressUndo() {
+    if (!undoDeal || undoingRef.current) return; // guard against fast double taps
+    undoingRef.current = true;
+    try {
+      undo();
+    } finally {
+      undoingRef.current = false;
+    }
+  }
+
+  function undo() {
     if (!undoDeal) return;
 
     if (order.length === 0) {
       // Restore directly, including the deal's original "Paid to".
+      // The lines are COPIES saved with the deal, so an item that was
+      // edited or deleted in the meantime cannot change the restore.
       setDeals((current) => removeDeal(current, undoDeal.id));
       setOrder(undoDeal.lines.map((line) => ({ ...line })));
       setPaidTo(undoDeal.paidTo);
@@ -153,8 +164,10 @@ export function Selling({ goHome }: { goHome: () => void }) {
       );
       if (!ok) return;
       setDeals((current) => removeDeal(current, undoDeal.id));
+      // Merge WITHOUT changing existing line objects (React state must
+      // not be mutated). Saved copies are used, so old prices are kept.
       setOrder((current) => {
-        const merged = [...current];
+        const merged = current.map((line) => ({ ...line }));
         for (const line of undoDeal.lines) {
           const existing = merged.find((l) => l.itemId === line.itemId);
           if (existing) {
@@ -628,17 +641,8 @@ function CashCheck({ deals, onClose }: CashCheckProps) {
   const diffAunty = cashAunty - earnedAunty;
   const diffAhma = cashAhma - earnedAhma;
 
-  // One plain, neutral sentence.
-  let sentence: string;
-  if (diffAunty > 0) {
-    sentence = `Aunty holds ${formatMoney(diffAunty)} of Ah Ma's earnings.`;
-  } else if (diffAhma > 0) {
-    sentence = `Ah Ma holds ${formatMoney(diffAhma)} of Aunty's earnings.`;
-  } else if (diffAunty === 0 && diffAhma === 0) {
-    sentence = "Everything is even.";
-  } else {
-    sentence = `Aunty holds ${formatMoney(diffAunty)} of Ah Ma's earnings and Ah Ma holds ${formatMoney(diffAhma)} of Aunty's earnings.`;
-  }
+  // One plain, neutral sentence (built by the tested logic function).
+  const sentence = cashCheckSentence(diffAunty, diffAhma);
 
   return (
     <Modal title="Cash check — today" onClose={onClose}>

@@ -40,7 +40,14 @@
   - New storage: KuihOrder { id, timestamp, date, voided, lines (copies of itemId/itemName/qty/unitCost), totalCost }; saved in the same localStorage record with "orders" optional so old data still loads. Lines are copies, so editing a cost later never changes a saved order.
   - One small shared tweak in Selling: its save effect now re-reads the saved orders so saving from Selling cannot erase them (nothing visual changed).
   - Smoke-tested in the browser: add item, order for today and yesterday, undo, void, reload persistence, cost edit keeps old order totals, shared item visible in Selling.
-- npm run build passes with no errors.
+- Hardening pass (money, dates, storage) complete:
+  - Dates: device local time everywhere; the pinned Asia/Kuala_Lumpur time zone was removed from formatDate/formatTime. One helper (src/logic/dates.ts) builds every date key, so a 6 AM sale counts on the day the iPad shows. (Reason for the change: the brief section 3 used to ask for Asia/Kuala_Lumpur; the iPad is set to Malaysian time anyway, and following the device is safer.)
+  - Money and selling calculations moved to pure functions in src/logic/ (money.ts, dates.ts, selling.ts, id.ts); src/helpers.ts just re-exports them, so no screen changed.
+  - Automated tests with Vitest added (`npm test`, 19 tests): sen parsing ("0.80", "1.5", "12", " 3.00 ", "RM 12.50", rejects "1,50"/"abc"), date keys from local dates (06:00, 23:59, 00:00 cases), the Aunty-paid mixed deal (Ah Ma earned 300 / Aunty earned 600 / Aunty holds 300), voided deals excluded, price edits do not change old deals, spentOn with voided orders.
+  - Storage: keys now start with "kirakuih:" (kirakuih:data-v1 + kirakuih:version, currently 1, with loadVersion/migration ready). Old data under "kira-kuih-data-v1" is migrated automatically on first load (old key kept as backup). Corrupted data starts empty but the app REFUSES to save over it. A storage-full save failure shows a red banner.
+  - UNDO in Selling and Ordering: double-tap guard added; the merge case no longer mutates React state objects. Restore still uses the saved line copies (chosen behaviour: if the item was edited/deleted since, the undone lines come back with their original names and prices).
+  - No changes to how any screen looks or behaves, apart from the new error banner that only appears when saving fails.
+- npm test passes (19 tests); npm run build passes with no errors.
 - Connected to GitHub: https://github.com/jesslyn77/kira-kuih.git (branch: main).
 
 ## LIVE ADDRESS
@@ -60,3 +67,4 @@
 
 ## Known problems
 - None known. Data is only on this device (localStorage) — clearing the browser's website data erases records. Backups come in Phase 5.
+- If the saved record is ever corrupted, the app starts empty and refuses to save (to protect what is stored). Fix: clear the site data or wait for Phase 5 import/export.

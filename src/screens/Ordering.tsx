@@ -53,6 +53,7 @@ export function Ordering({ goHome }: { goHome: () => void }) {
   const [undoOrder, setUndoOrder] = useState<KuihOrder | null>(null);
 
   const savingRef = useRef(false); // guard against fast double taps
+  const undoingRef = useRef(false); // UNDO too must never run twice
 
   // The order date is always the day the order is made (Malaysia time).
   const today = todayStr();
@@ -119,10 +120,22 @@ export function Ordering({ goHome }: { goHome: () => void }) {
   }
 
   function pressUndo() {
+    if (!undoOrder || undoingRef.current) return; // guard against fast double taps
+    undoingRef.current = true;
+    try {
+      undo();
+    } finally {
+      undoingRef.current = false;
+    }
+  }
+
+  function undo() {
     if (!undoOrder) return;
 
     if (order.length === 0) {
       // Empty current order: put the order back directly.
+      // The lines are COPIES saved with the order, so an item that was
+      // edited or deleted in the meantime cannot change the restore.
       setOrders((current) => removeOrder(current, undoOrder.id));
       setOrder(undoOrder.lines.map((line) => ({ ...line })));
       setUndoOrder(null);
@@ -133,8 +146,10 @@ export function Ordering({ goHome }: { goHome: () => void }) {
       );
       if (!ok) return;
       setOrders((current) => removeOrder(current, undoOrder.id));
+      // Merge WITHOUT changing existing line objects (React state must
+      // not be mutated). Saved copies are used, so old costs are kept.
       setOrder((current) => {
-        const merged = [...current];
+        const merged = current.map((line) => ({ ...line }));
         for (const line of undoOrder.lines) {
           const existing = merged.find((l) => l.itemId === line.itemId);
           if (existing) {
