@@ -55,6 +55,18 @@ export function todayStr(): string {
   return formatDate(new Date());
 }
 
+/** Show a YYYY-MM-DD date as words like "3 Dec 2026". Safe in any time zone. */
+export function formatDateWords(dateStr: string): string {
+  // Parse and format in UTC so the calendar date never shifts.
+  const date = new Date(`${dateStr}T00:00:00Z`);
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "UTC",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(date);
+}
+
 /** Format any Date as a readable time like "7:05 AM" in Malaysia time. */
 export function formatTime(date: Date): string {
   return new Intl.DateTimeFormat("en-MY", {

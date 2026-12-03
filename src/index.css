@@ -363,6 +363,38 @@ button {
   }
 }
 
+/* ---------- ORDERING screen (Phase 3) ---------- */
+
+/*
+  Ordering reuses the Selling classes (owner-grid owner-ahma, item-btn,
+  order-list-box, order-summary-bar, deal-row, tap-word, earned-text).
+  Only the few bits that differ need their own rules here.
+*/
+
+/* One panel, not two, so natural height (no fixed 55%). */
+.ordering-panel {
+  flex: 0 0 auto;
+  max-height: 40vh; /* keep the order and SAVE ORDER visible without scrolling */
+}
+
+/* The date field sits between the Order title line and the order box. */
+.order-date-field {
+  margin: 0 0 10px;
+}
+
+.order-date-field input {
+  max-width: 300px;
+}
+
+/* "Spent on <date> RM x" — plain brown text, maroon amount (money going out). */
+.spent-row {
+  margin-top: 12px;
+}
+
+.spent-amount {
+  color: var(--maroon);
+}
+
 /* ---------- SELLING screen ---------- */
 
 .item-panels {

@@ -26,8 +26,20 @@
   - Hosted on GitHub Pages, deployed automatically by GitHub Actions on every push to main (.github/workflows/deploy.yml).
   - Vite base set to /kira-kuih/ so fonts, icons and scripts load correctly.
   - In-app navigation only (no URL routing), so refreshing any screen never gives a 404.
-  - iPad home-screen support: viewport-fit=cover, apple-touch-icon.png (180x180 PNG), manifest.webmanifest (name "Kira Kuih", display standalone, background/theme #F3E5C2).
+  - iPad home-screen support: viewport-fit=cover, apple-touch-icon.png (180×180 PNG), manifest.webmanifest (name "Kira Kuih", display standalone, background/theme #F3E5C2).
   - Removed two unused template icon files (favicon.svg, icons.svg) from public/.
+- Phase 3 (ORDERING) complete:
+  - New screen src/screens/Ordering.tsx (the Coming soon page is gone).
+  - Ah Ma item panel in the Selling style: + adds an item (Name, Selling price, Cost price), pencil edits; buttons show the COST price; only Ah Ma's items appear.
+  - Items are shared with Selling (same storage); ordering never touches Selling's look.
+  - Order list with -/+ and typed quantities, line cost, remove button, Clear button; inner box min 300px.
+  - Order date field (default today in Malaysia time, any date allowed); the saved-orders title and "Spent on …" follow the chosen date.
+  - Sticky bottom summary bar: "Total: RM x" left, SAVE ORDER right (disabled when empty), "Saved" note, double-tap guard.
+  - Clickable "Spent on <date> RM x" word (amount in maroon — money going out) opens that date's orders in a popup; VOID with confirmation; voided orders stay with a VOID tag and are excluded from totals.
+  - "Orders on <date>" list: newest first, thin dividers, time + items + total; UNDO only on the newest order saved this session (restore or merge-with-confirmation), gone after reload or next save.
+  - New storage: KuihOrder { id, timestamp, date, voided, lines (copies of itemId/itemName/qty/unitCost), totalCost }; saved in the same localStorage record with "orders" optional so old data still loads. Lines are copies, so editing a cost later never changes a saved order.
+  - One small shared tweak in Selling: its save effect now re-reads the saved orders so saving from Selling cannot erase them (nothing visual changed).
+  - Smoke-tested in the browser: add item, order for today and yesterday, undo, void, reload persistence, cost edit keeps old order totals, shared item visible in Selling.
 - npm run build passes with no errors.
 - Connected to GitHub: https://github.com/jesslyn77/kira-kuih.git (branch: main).
 
@@ -36,12 +48,11 @@
 - Deployment: automatic on every push to main, via GitHub Actions. Pages Source is set to "GitHub Actions" in the repository settings; the deployment run succeeded.
 
 ## Not done yet
-- Phase 3: ORDERING screen (currently shows "Coming soon").
 - Phase 4: ACCOUNTS screen (currently shows "Coming soon").
 - Phase 5: SETTINGS (export/import/CSV/sample data/delete all), sample data, polish.
 
 ## Next step
-- Phase 3: ORDERING.
+- Phase 4: ACCOUNTS.
 
 ## How to run
 - In the project folder run: `npm run dev`

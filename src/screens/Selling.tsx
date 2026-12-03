@@ -70,7 +70,9 @@ export function Selling({ goHome }: { goHome: () => void }) {
   const today = todayStr();
 
   useEffect(() => {
-    saveData({ items, deals });
+    // Orders (Phase 3) are not edited on this screen, but they MUST be kept
+    // when we save, or saving from Selling would erase them.
+    saveData({ items, deals, orders: loadData().orders ?? [] });
   }, [items, deals]);
 
   /* ---------- Order handling ---------- */

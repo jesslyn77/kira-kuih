@@ -43,9 +43,29 @@ export interface Deal {
   lines: DealLine[];
 }
 
+/* KuihOrder: what Ah Ma ordered from her supplier. Lines are COPIES of
+   the item details at the moment the order was saved, so editing an
+   item's cost later never changes a saved order. */
+export interface OrderLine {
+  itemId: string;
+  itemName: string;
+  qty: number;
+  unitCost: number; // sen, copy from item at save time
+}
+
+export interface KuihOrder {
+  id: string;
+  timestamp: number; // JS ms timestamp (Date.now())
+  date: string; // YYYY-MM-DD, the order date (default today, editable)
+  voided: boolean;
+  lines: OrderLine[];
+  totalCost: number; // sen, sum of qty × unitCost at save time
+}
+
 interface AllData {
   items: Item[];
   deals: Deal[];
+  orders?: KuihOrder[]; // optional so old saved data still loads
 }
 
 const STORAGE_KEY = "kira-kuih-data-v1";
@@ -59,13 +79,15 @@ export function loadData(): AllData {
     if (!raw) return { items: [], deals: [] }; // empty is normal the first time
     const parsed = JSON.parse(raw) as AllData;
     // Check the shape. If it is corrupted, start empty rather than crash.
+    // "orders" is optional: data saved before Phase 3 has no orders yet.
     if (!parsed || !Array.isArray(parsed.items) || !Array.isArray(parsed.deals)) {
-      return { items: [], deals: [] };
+      return { items: [], deals: [], orders: [] };
     }
-    return { items: parsed.items, deals: parsed.deals };
+    const orders = Array.isArray(parsed.orders) ? parsed.orders : [];
+    return { items: parsed.items, deals: parsed.deals, orders };
   } catch {
     // Corrupted JSON or localStorage blocked: start empty.
-    return { items: [], deals: [] };
+    return { items: [], deals: [], orders: [] };
   }
 }
 
@@ -144,4 +166,37 @@ export function cashReceivedFor(deals: Deal[], owner: Owner, date?: string): num
       (sum, d) => sum + d.lines.reduce((lineSum, line) => lineSum + line.qty * line.unitPrice, 0),
       0,
     );
+}
+
+/* ---------- Kuih orders (Ordering screen, Ah Ma only) ---------- */
+
+/** Save one order for the chosen date. Lines must already be copies. */
+export function addOrder(lines: OrderLine[], date: string): KuihOrder {
+  const totalCost = lines.reduce((sum, line) => sum + line.qty * line.unitCost, 0);
+  const order: KuihOrder = {
+    id: makeId(),
+    timestamp: new Date().getTime(),
+    date,
+    voided: false,
+    lines,
+    totalCost,
+  };
+  return order; // caller stores it: [...orders, order]
+}
+
+/** Total spent on a date: non-voided orders only (money going out). */
+export function spentOn(orders: KuihOrder[], date: string): number {
+  return orders
+    .filter((o) => !o.voided && o.date === date)
+    .reduce((sum, o) => sum + o.totalCost, 0);
+}
+
+/** Mark an order voided (stays visible, excluded from totals). */
+export function voidOrder(orders: KuihOrder[], id: string): KuihOrder[] {
+  return orders.map((o) => (o.id === id ? { ...o, voided: true } : o));
+}
+
+/** Remove an order completely (used by Undo right after saving). */
+export function removeOrder(orders: KuihOrder[], id: string): KuihOrder[] {
+  return orders.filter((o) => o.id !== id);
 }

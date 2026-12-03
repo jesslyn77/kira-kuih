@@ -8,6 +8,7 @@ import { useState } from "react";
 import { Home } from "./screens/Home";
 import { ComingSoon } from "./screens/ComingSoon";
 import { Selling } from "./screens/Selling";
+import { Ordering } from "./screens/Ordering";
 
 type Page = "home" | "selling" | "ordering" | "accounts" | "settings";
 
@@ -19,7 +20,7 @@ export default function App() {
     case "selling":
       return <Selling goHome={goHome} />;
     case "ordering":
-      return <ComingSoon title="Ordering" goHome={goHome} />;
+      return <Ordering goHome={goHome} />;
     case "accounts":
       return <ComingSoon title="Accounts" goHome={goHome} />;
     case "settings":

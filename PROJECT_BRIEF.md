@@ -37,7 +37,7 @@ I am building a web app called "Kira Kuih" for my grandma ("Ah Ma"). She sells k
 - Owner: "ahma" or "aunty".
 - Item: id, owner, name, price (selling, sen), cost (cost price, sen), sortOrder. Cost is required for Ah Ma's items. Aunty's items have NO cost price field in the form and are always stored with cost 0.
 - Deal (one customer sale): id, timestamp, date, paidTo ("ahma" or "aunty"), voided (true/false), lines. Each line is a COPY of itemId, itemName, owner, qty, unitPrice, unitCost taken at the moment Deal is pressed.
-- KuihOrder: id, date (default today, editable), lines (copy of itemId, itemName, qty, unitCost), totalCost.
+- KuihOrder: id, timestamp, date (default today, editable), voided, lines (copy of itemId, itemName, qty, unitCost at save time), totalCost. Because lines are copies, editing an item's cost later must NOT change a saved order.
 - Because lines are copies, editing a price or deleting an item later must NOT change any past record. Deleting an item only removes its button.
 - "Earned" by a person = sum of lines whose owner is that person, on non-voided deals. This is different from "cash received", which is the sum of whole-deal totals where paidTo is that person.
 
@@ -97,6 +97,14 @@ TODAY'S DEALS ROWS (Selling):
 - UNDO behaviour: only the NEWEST deal saved in the current session has an UNDO button. Clicking UNDO permanently removes that deal and puts its items back into the current order. If the current order is empty, restore directly including the deal's original "Paid to". If the current order already has items, first ask "You are already adding a new order. Put the undone order back anyway? It will be added to the current order." with Cancel and Put back, then merge quantities and keep the current "Paid to". The UNDO button disappears when another deal is saved, after it is used, or when the page reloads. Older deals can only be voided through the "earned today" lists.
 
 ORDERING (Ah Ma only): same style as Selling but only Ah Ma's items; buttons show the COST price. Tap or type quantities; show each line (qty x cost) and the total cost; an order date (default today); a "Save order" button; the list of saved orders for that date. Same "+" and pencil for adding and editing items.
+ORDERING (Phase 3, as built):
+- Home icon button + title "Ordering" at the top.
+- One "Ah Ma" panel in the Selling style (fill #FAF2DC, same border/radius/shadow) with "+" (adds an Ah Ma item: Name, Selling price, Cost price) and a grid of item buttons showing name + COST price. Badge top-left, pencil top-right, 12px gaps, same Edit item dialog. Empty state: plain "No kuih yet. Tap + to add your first item."
+- Current order box in the Selling inner-box style (min 300px): one line per item with name, -/+ and typed quantity, line cost, remove button; small "Clear" button.
+- Order date field (form-field style), default today in Malaysia time, any date allowed. The "Orders on <date>" title and "Spent on <date>" follow the chosen date.
+- Sticky bottom summary bar: "Total: RM x" left (--fs-key); SAVE ORDER right, styled like DEAL, disabled when empty; "Saved" note; double-tap guard.
+- Clickable word "Spent on <date> RM x" (plain brown text, amount bold in maroon #490B0C — money going out) opens that date's orders in a popup; VOID after confirmation; voided orders stay with a VOID tag and are excluded from totals.
+- "Orders on <date>" list (--fs-section-title), newest first, thin dividers, not clickable: time (--fs-body semi-bold), items on one line ("2× kuih 5, 1× kuih 3"), "Total: RM 10.30" (--fs-key bold). UNDO only on the newest order saved this session, same rules as Selling's UNDO (restore directly when the order box is empty; ask and merge when it is not); it disappears after the next save or a reload.
 
 ACCOUNTS (Ah Ma only):
 - Month calendar (current month by default). Each day box shows income "+RM x" (Ah Ma's earned amount from her own items) and spending "-RM y" (ordering costs). Tapping a day opens that day's details (deals and orders with totals). Left/right arrows change month; a "Today" button returns to now.
@@ -107,6 +115,15 @@ ACCOUNTS (Ah Ma only):
 SETTINGS (small gear icon on Home): export a backup file (JSON) and import it; export CSV; "Load sample data" (all sample records marked SAMPLE and removable separately); "Delete all data" which requires typing DELETE; short instructions for adding the app to the iPad home screen.
 
 ## 6a. CHANGE LOG
+
+### 2026-12-03 — Phase 3 (Ordering)
+- New Ordering screen (src/screens/Ordering.tsx); the "Coming soon" page for it removed.
+- Ah Ma's item panel shows COST prices and reuses the Selling panel/item-button/dialog styles; items are shared with Selling through the same storage.
+- Order box with -/+/typed quantities, line costs, remove, Clear; order date field (default today, any date).
+- Sticky summary bar with "Total" and SAVE ORDER (double-tap guarded, "Saved" note).
+- "Spent on <date> RM x" clickable word (maroon amount) opening that date's orders with VOID; "Orders on <date>" list, newest first, with session-only UNDO.
+- Storage: KuihOrder with copied lines and totalCost; "orders" is optional in the saved record so old data still loads.
+- Small shared tweak: Selling's save effect keeps the saved orders (no visual change to Selling).
 
 ### 2026-12-01 — Phase 2 (deployment)
 - Live address: https://jesslyn77.github.io/kira-kuih/
