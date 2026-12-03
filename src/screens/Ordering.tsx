@@ -43,8 +43,6 @@ export function Ordering({ goHome }: { goHome: () => void }) {
   const [orders, setOrders] = useState<KuihOrder[]>(() => loadData().orders ?? []);
 
   const [order, setOrder] = useState<CurrentLine[]>([]);
-  // The date the order is FOR. Default today, changeable to any date.
-  const [dateStr, setDateStr] = useState<string>(() => todayStr());
 
   const [showItemForm, setShowItemForm] = useState(false);
   const [editingItem, setEditingItem] = useState<Item | null>(null);
@@ -55,6 +53,9 @@ export function Ordering({ goHome }: { goHome: () => void }) {
   const [undoOrder, setUndoOrder] = useState<KuihOrder | null>(null);
 
   const savingRef = useRef(false); // guard against fast double taps
+
+  // The order date is always the day the order is made (Malaysia time).
+  const today = todayStr();
 
   useEffect(() => {
     // Items are shared with Selling, so we always save them together.
@@ -106,7 +107,7 @@ export function Ordering({ goHome }: { goHome: () => void }) {
     savingRef.current = true;
 
     const lines = order.map((line) => ({ ...line }));
-    const saved = addOrder(lines, dateStr);
+    const saved = addOrder(lines, today);
     setOrders((current) => [...current, saved]);
     setOrder([]);
     setUndoOrder(saved);
@@ -179,11 +180,11 @@ export function Ordering({ goHome }: { goHome: () => void }) {
   /* ---------- Totals and the chosen date's orders ---------- */
 
   const totalCost = order.reduce((sum, l) => sum + l.qty * l.unitCost, 0);
-  const spent = spentOn(orders, dateStr);
+  const spent = spentOn(orders, today);
 
-  // The chosen date's orders, newest first.
+  // Today's orders, newest first.
   const dateOrders = orders
-    .filter((o) => o.date === dateStr)
+    .filter((o) => o.date === today)
     .slice()
     .sort((a, b) => b.timestamp - a.timestamp);
 
@@ -252,19 +253,10 @@ export function Ordering({ goHome }: { goHome: () => void }) {
           </button>
         </div>
 
-        {/* The date this order is FOR: default today, changeable to any date. */}
-        <div className="field order-date-field">
-          <label htmlFor="order-date">Order date</label>
-          <input
-            id="order-date"
-            type="date"
-            value={dateStr}
-            onChange={(e) => {
-              // type="date" already gives YYYY-MM-DD; ignore empty values.
-              if (e.target.value) setDateStr(e.target.value);
-            }}
-          />
-        </div>
+        {/* The order date is just info: always the day the order is made. */}
+        <p className="order-date-info">
+          Order date: {formatDateWords(today)}
+        </p>
 
         <div className="order-list-box">
           {order.length > 0 && (
@@ -333,21 +325,21 @@ export function Ordering({ goHome }: { goHome: () => void }) {
         </div>
       </div>
 
-      {/* 3. Spent word: opens that date's orders in a popup (with VOID). */}
+      {/* 3. Spent word: opens today's orders in a popup (with VOID). */}
       <div className="spent-row">
         <button
           className="tap-word spent-text"
           onClick={() => setShowSpentList(true)}
-          aria-label={`Open the orders for ${formatDateWords(dateStr)}`}
+          aria-label={`Open the orders for ${formatDateWords(today)}`}
         >
-          <span className="earned-label">Spent on {formatDateWords(dateStr)} </span>
+          <span className="earned-label">Spent on {formatDateWords(today)} </span>
           <span className="earned-amount spent-amount">{formatMoney(spent)}</span>
         </button>
       </div>
 
-      {/* 4. Saved orders for the chosen date: newest first, thin dividers. */}
+      {/* 4. Saved orders for today: newest first, thin dividers. */}
       <div className="today-deals">
-        <h2>Orders on {formatDateWords(dateStr)}</h2>
+        <h2>Orders on {formatDateWords(today)}</h2>
         {dateOrders.length === 0 ? (
           <p style={{ color: "var(--brown)", fontSize: "var(--fs-body)" }}>
             No orders for this date yet.
@@ -380,7 +372,7 @@ export function Ordering({ goHome }: { goHome: () => void }) {
 
       {showSpentList && (
         <SpentListModal
-          dateStr={dateStr}
+          dateStr={today}
           orders={dateOrders}
           onClose={() => setShowSpentList(false)}
           onVoid={(id) => {

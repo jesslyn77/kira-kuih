@@ -33,7 +33,7 @@
   - Ah Ma item panel in the Selling style: + adds an item (Name, Selling price, Cost price), pencil edits; buttons show the COST price; only Ah Ma's items appear.
   - Items are shared with Selling (same storage); ordering never touches Selling's look.
   - Order list with -/+ and typed quantities, line cost, remove button, Clear button; inner box min 300px.
-  - Order date field (default today in Malaysia time, any date allowed); the saved-orders title and "Spent on …" follow the chosen date.
+  - Order date shown as plain info text "Order date: <date>" — always the day the order is made (Malaysia time), not editable (changed from the original date field after feedback). The saved-orders title and "Spent on …" always follow today's date.
   - Sticky bottom summary bar: "Total: RM x" left, SAVE ORDER right (disabled when empty), "Saved" note, double-tap guard.
   - Clickable "Spent on <date> RM x" word (amount in maroon — money going out) opens that date's orders in a popup; VOID with confirmation; voided orders stay with a VOID tag and are excluded from totals.
   - "Orders on <date>" list: newest first, thin dividers, time + items + total; UNDO only on the newest order saved this session (restore or merge-with-confirmation), gone after reload or next save.

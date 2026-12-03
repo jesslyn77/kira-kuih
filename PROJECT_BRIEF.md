@@ -101,7 +101,7 @@ ORDERING (Phase 3, as built):
 - Home icon button + title "Ordering" at the top.
 - One "Ah Ma" panel in the Selling style (fill #FAF2DC, same border/radius/shadow) with "+" (adds an Ah Ma item: Name, Selling price, Cost price) and a grid of item buttons showing name + COST price. Badge top-left, pencil top-right, 12px gaps, same Edit item dialog. Empty state: plain "No kuih yet. Tap + to add your first item."
 - Current order box in the Selling inner-box style (min 300px): one line per item with name, -/+ and typed quantity, line cost, remove button; small "Clear" button.
-- Order date field (form-field style), default today in Malaysia time, any date allowed. The "Orders on <date>" title and "Spent on <date>" follow the chosen date.
+- Order date shown as plain info text "Order date: <date>" (form-field label style, brown, bold); it is always the day the order is made (Malaysia time) and cannot be changed. The "Orders on <date>" title and "Spent on <date>" follow it.
 - Sticky bottom summary bar: "Total: RM x" left (--fs-key); SAVE ORDER right, styled like DEAL, disabled when empty; "Saved" note; double-tap guard.
 - Clickable word "Spent on <date> RM x" (plain brown text, amount bold in maroon #490B0C — money going out) opens that date's orders in a popup; VOID after confirmation; voided orders stay with a VOID tag and are excluded from totals.
 - "Orders on <date>" list (--fs-section-title), newest first, thin dividers, not clickable: time (--fs-body semi-bold), items on one line ("2× kuih 5, 1× kuih 3"), "Total: RM 10.30" (--fs-key bold). UNDO only on the newest order saved this session, same rules as Selling's UNDO (restore directly when the order box is empty; ask and merge when it is not); it disappears after the next save or a reload.
@@ -119,7 +119,7 @@ SETTINGS (small gear icon on Home): export a backup file (JSON) and import it; e
 ### 2026-12-03 — Phase 3 (Ordering)
 - New Ordering screen (src/screens/Ordering.tsx); the "Coming soon" page for it removed.
 - Ah Ma's item panel shows COST prices and reuses the Selling panel/item-button/dialog styles; items are shared with Selling through the same storage.
-- Order box with -/+/typed quantities, line costs, remove, Clear; order date field (default today, any date).
+- Order box with -/+/typed quantities, line costs, remove, Clear; order date shown as plain info (always today, not editable).
 - Sticky summary bar with "Total" and SAVE ORDER (double-tap guarded, "Saved" note).
 - "Spent on <date> RM x" clickable word (maroon amount) opening that date's orders with VOID; "Orders on <date>" list, newest first, with session-only UNDO.
 - Storage: KuihOrder with copied lines and totalCost; "orders" is optional in the saved record so old data still loads.

@@ -377,18 +377,18 @@ button {
   max-height: 40vh; /* keep the order and SAVE ORDER visible without scrolling */
 }
 
-/* The date field sits between the Order title line and the order box. */
-.order-date-field {
+/* The order date shown as plain info (not an input). */
+.order-date-info {
   margin: 0 0 10px;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--brown);
 }
 
-.order-date-field input {
-  max-width: 300px;
-}
-
-/* "Spent on <date> RM x" — plain brown text, maroon amount (money going out). */
+/* "Spent on <date> RM x" — plain brown text, maroon amount (money going out).
+   Extra top spacing separates it from the summary bar above as its own section. */
 .spent-row {
-  margin-top: 12px;
+  margin-top: 28px;
 }
 
 .spent-amount {
