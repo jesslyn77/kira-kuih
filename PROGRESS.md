@@ -32,8 +32,8 @@
 - Connected to GitHub: https://github.com/jesslyn77/kira-kuih.git (branch: main).
 
 ## LIVE ADDRESS
-- https://jesslyn77.github.io/kira-kuih/
-- (First deployment needs one manual switch on github.com: Settings → Pages → Source = "GitHub Actions". After that every push to main redeploys automatically.)
+- https://jesslyn77.github.io/kira-kuih/ — live and working (verified on 2026-12-03).
+- Deployment: automatic on every push to main, via GitHub Actions. Pages Source is set to "GitHub Actions" in the repository settings; the deployment run succeeded.
 
 ## Not done yet
 - Phase 3: ORDERING screen (currently shows "Coming soon").
