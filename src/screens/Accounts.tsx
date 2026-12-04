@@ -478,6 +478,7 @@ function DayModal({ dateStr, deals, orders, onClose }: DayModalProps) {
           <div key={deal.id} className={`deal-row ${deal.voided ? "deal-row-voided" : ""}`}>
             <div className="deal-row-time-line">
               <span className="deal-time">{formatTime(new Date(deal.timestamp))}</span>
+              {deal.isSample && <span className="sample-tag">SAMPLE</span>}
               {deal.voided && <span className="void-tag">VOID</span>}
             </div>
             {/* Ah Ma's items only, e.g. "2× kuih 1, 1× kuih 2". */}
@@ -507,6 +508,7 @@ function DayModal({ dateStr, deals, orders, onClose }: DayModalProps) {
           <div key={saved.id} className={`deal-row ${saved.voided ? "deal-row-voided" : ""}`}>
             <div className="deal-row-time-line">
               <span className="deal-time">{formatTime(new Date(saved.timestamp))}</span>
+              {saved.isSample && <span className="sample-tag">SAMPLE</span>}
               {saved.voided && <span className="void-tag">VOID</span>}
             </div>
             <div className="deal-owner-line">

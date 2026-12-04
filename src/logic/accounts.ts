@@ -239,6 +239,7 @@ export interface AccountRecord {
   timestamp: number;
   date: string; // the record's own stored date
   voided: boolean;
+  isSample?: boolean; // true for sample records (SAMPLE tag in the list)
   paidTo: Owner | null; // sales only
   items: { name: string; qty: number }[];
   amount: number; // sen
@@ -254,6 +255,7 @@ export function allRecords(deals: Deal[], orders: KuihOrder[]): AccountRecord[] 
       timestamp: deal.timestamp,
       date: deal.date,
       voided: deal.voided,
+      isSample: deal.isSample,
       paidTo: deal.paidTo,
       items: deal.lines
         .filter((line) => line.owner === "ahma")
@@ -261,12 +263,13 @@ export function allRecords(deals: Deal[], orders: KuihOrder[]): AccountRecord[] 
       amount: dealAhmaAmount(deal),
     }));
   const orderRecords: AccountRecord[] = orders.map((order) => ({
-    kind: "order" as const,
-    id: order.id,
-    timestamp: order.timestamp,
-    date: order.date,
-    voided: order.voided,
-    paidTo: null,
+      kind: "order" as const,
+      id: order.id,
+      timestamp: order.timestamp,
+      date: order.date,
+      voided: order.voided,
+      isSample: order.isSample,
+      paidTo: null,
     items: order.lines.map((line) => ({ name: line.itemName, qty: line.qty })),
     amount: order.totalCost,
   }));

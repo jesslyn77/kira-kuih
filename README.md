@@ -1,32 +1,64 @@
-# React + TypeScript + Vite
+# Kira Kuih
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A simple web app that records every sale, every order and the money between two neighbouring market stalls — built for an elderly kuih seller.
 
-Currently, two official plugins are available:
+## Who it is for
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Kira Kuih is made for my grandma ("Ah Ma"), a kuih seller at a pasar (morning market). She is elderly and not technical, so every screen uses big buttons and very few steps. The second user is "Aunty", who runs the mee hun stall right beside hers. They share one iPad placed between the two stalls.
 
-## React Compiler
+## The problem
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Two neighbouring stalls often have customers who buy from both and pay one combined amount to whichever person is closer. Nothing recorded who sold what, who received which money, or what was ordered and spent — so at the end of the morning, nobody knew exactly who earned what.
 
-## Expanding the Oxlint configuration
+## What it does
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+- **Selling** — a shared page split into Aunty's and Ah Ma's stalls. Each customer's basket is built with big item buttons, one tap saves a deal, and "Paid to" records who received the money. A **Cash check** shows, for the day, each person's earnings versus the cash they hold, with one plain sentence like "Aunty holds RM 3.00 of Ah Ma's earnings." A recent deal can be undone; older deals can be voided (they stay visible, marked VOID, and never count in totals).
+- **Ordering** — Ah Ma records the kuih she orders from her supplier and what each order costs.
+- **Accounts** — a month calendar of income and spending, a dashboard (profit, income, spending, customers, best seller, change vs last month), a read-only popup for any day, and an "All records" list with filters.
+- **Settings** — download a backup file, restore from a backup (with a safety copy and one-step "Undo last restore"), export sales and orders as CSV spreadsheets, load/remove clearly marked sample data, and delete everything (protected by typing DELETE).
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Design choices
+
+- **All money is whole sen.** RM 12.50 is stored as 1250. No floating-point maths touches money, so amounts can never drift by tiny rounding errors.
+- **Past records never change.** Every deal and order saves a *copy* of the item names, prices and costs from that moment, so editing a price or deleting an item later can never rewrite history.
+- **Simple big-button screens** for an elderly user: one type scale, one common page edge, at least 56px touch targets, light mode only, and friendly English/Malay text.
+- **Data safety** through manual backups, a strict backup validator, a safety copy before every restore, and a protection banner when saved data cannot be read (the app refuses to save over data it could not read).
+
+## Screenshots
+
+<!-- Add screenshots to docs/screenshots/ and link them here, for example:
+![Home screen](docs/screenshots/home.png)
+![Selling screen](docs/screenshots/selling.png)
+![Accounts screen](docs/screenshots/accounts.png)
+-->
+
+## Live link
+
+https://jesslyn77.github.io/kira-kuih/
+
+## Run locally
+
+```bash
+npm install    # once
+npm run dev    # start the app at http://localhost:5173/kira-kuih/
+npm test       # run the Vitest tests
+npm run build  # build the production site into dist/
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Built with
+
+React, Vite and TypeScript. Built during **ILMUcode: Jom Bina Hackathon, 1–8 Dec 2026**, using ILMUcode with ILMU GLM 5.3 and GLM 5.3 Flash.
+
+## Real-world use
+
+<!-- PLACEHOLDER: add a real photo of Ah Ma using the app at the pasar, or a short quote from her, after you have one. Do not write this section until then. -->
+
+## Known limitations and next steps
+
+- Data lives on one device (browser localStorage) — there is no cloud sync yet, and clearing the browser's website data erases records (backups protect against this).
+- No offline mode: the app needs the page to be loaded at least once; an already-loaded Home Screen app works offline for a while but this is not guaranteed.
+- Backups are manual — there is no automatic scheduled backup yet.
+
+## Author
+
+[Your name]

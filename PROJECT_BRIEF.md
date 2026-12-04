@@ -127,9 +127,28 @@ ACCOUNTS (Phase 4, as built; small fixes + month/year pickers 2026-12-04):
 - With no records at all, the calendar still shows, the dashboard shows zeros, and a message appears under the calendar: "No records yet. Your sales and orders will appear here."
 - All calculations live in pure functions in src/logic/accounts.ts (day/month income, spending, profit, customers, best seller, change vs last month, the records list and filters) covered by Vitest tests. Records are counted by their OWN stored date field, never a recomputed timestamp.
 
-SETTINGS (small gear icon on Home): export a backup file (JSON) and import it; export CSV; "Load sample data" (all sample records marked SAMPLE and removable separately); "Delete all data" which requires typing DELETE; short instructions for adding the app to the iPad home screen.
+SETTINGS (Phase 5, as built):
+- Home has a gear icon button at the top right (icon only, 56px, aria-label "Settings") that opens the screen. Top bar: icon-only Home button + title "Settings".
+- Sections in this order, each with a --fs-section-title title and --fs-body content, buttons styled like the Cash check button (#FFF9EC fill, 2px solid #462E24 border, icon + label, at least 56px high), one common left/right edge, no heavy outer boxes:
+  a. Backup: "Download backup" (JSON named kira-kuih-backup-YYYY-MM-DD.json, local date; shape { app: "kira-kuih", backupVersion, exportedAt, dataVersion, data }), a small "Last backup: <date and time>" / "Last backup: never" line (--fs-small), and "Restore from backup" (file picker, accept .json).
+  b. Spreadsheet export: "Download sales (CSV)" and "Download orders (CSV)" — UTF-8 with BOM, escaped values, dot decimals, money with 2 decimals; one row per deal/order line with status OK/VOID and sample yes/no.
+  c. Sample data: "Load sample data" and "Remove sample data" (disabled when none) with "Sample records: N".
+  d. Use on iPad: three numbered steps (open in Safari, tap Share, Add to Home Screen) + the "always open the same way" sentence.
+  e. Delete everything after a divider: "Delete all data" opens a popup with a "Download backup" button and a text field where DELETE must be typed exactly; the Delete button stays disabled until it matches; after deleting the app is empty and returns to Home.
+  f. About: "Kira Kuih" and the version number.
+- Saving files uses ONE helper (src/files.ts): on iPad it prefers the share sheet with the file attached (navigator.share + navigator.canShare) so "Save to Files" works; falls back to a normal download link; shows a message if both fail.
+- Restore validates the file STRICTLY (app name, backup/data versions, shapes of items/deals/orders, whole-sen money, YYYY-MM-DD dates, quantities 1-999). Invalid or newer-version files change nothing and show a clear message. Valid files show "This backup has X items, Y deals and Z orders (saved on <date>)." and a confirmation ("Restoring replaces everything saved on this device." with Cancel/Replace). Before replacing, the current data is kept under "kirakuih:safety-copy" (one slot); a clickable "Undo last restore" shows in Settings while a safety copy exists. Older data versions go through the existing migration.
+- Sample data: every sample item/deal/order has isSample: true and an id starting "sample-". Loading never changes or deletes real records (confirmation first when real data exists). Content: 5 Ah Ma kuih + 4 Aunty items, 14 days of history ending today (12-20 deals per day, 06:30-10:30, one day per week skipped, kuih orders on about half the days, 2 voided deals, 1 voided order, month profit positive, one small-loss day, several deals today). Fixed random seed so the result is identical every time. "Remove sample data" deletes only isSample things. A SAMPLE tag (#A4BCD4 fill, dark text, same shape as VOID) shows on sample deals/orders in Today's deals, Accounts popups and All records. Home shows "Sample data is on. Remove sample data" (or "New here? Load sample data" on an empty app) as small plain text.
+- Unreadable data: a banner at the top of EVERY screen (fill #FFF9EC, 2px solid #490B0C, maroon text) says nothing is being saved and the old data is not erased, with "Download unreadable data" (raw text through the file helper) and "Start fresh" (confirmation; copies raw text to "kirakuih:corrupted-copy", clears data, saving resumes). The storage-full banner uses the same style.
 
 ## 6a. CHANGE LOG
+
+### 2026-12-04 — Phase 5 (Settings, data safety, sample data, README)
+- New SETTINGS screen (src/screens/Settings.tsx); Home gear at top right; the "Coming soon" page is removed.
+- One file-saving helper (src/files.ts): share sheet with the file first (iPad "Save to Files"), download link fallback, clear message if both fail.
+- Backup export/import with strict validation (src/logic/backup.ts), safety copy + "Undo last restore", last-backup line. CSV export with BOM and escaping (src/logic/csv.ts). Sample data generator with fixed seed (src/logic/sampleData.ts). Delete-all with typed DELETE confirmation. SAMPLE tags on sample records. Unreadable-data banner on every screen + matching storage-full banner style. README.md for judges written; docs/screenshots/ created.
+- Storage additions: isSample flags, "kirakuih:safety-copy", "kirakuih:corrupted-copy", "kirakuih:last-backup", startFresh/deleteEverything, read-failed flag exposed. Delete-all also removes the pre-hardening "kira-kuih-data-v1" key so the app truly starts empty.
+- Tests: 32 new Vitest tests (80 total).
 
 ### 2026-12-04 — Accounts polish (small fixes + month/year pickers)
 - Dashboard: all six cards now share one exact style (same padding/min-height, label --fs-small top-left, value --fs-key bold under it). The Profit/Loss card no longer has a bigger number or different padding; only the colour differs (Profit/Income brown, Loss/Spending maroon, others normal text colour).

@@ -414,6 +414,7 @@ function DealRow({ deal, canUndo, onUndo }: DealRowProps) {
       {/* Line 1: time (+ VOID tag), UNDO far right. */}
       <div className="deal-row-time-line">
         <span className="deal-time">{formatTime(new Date(deal.timestamp))}</span>
+        {deal.isSample && <span className="sample-tag">SAMPLE</span>}
         {deal.voided && <span className="void-tag">VOID</span>}
         {canUndo && !deal.voided && (
           <button className="deal-undo-btn" onClick={onUndo}>
@@ -595,6 +596,11 @@ function TodayDealsModal({ owner, deals, onClose, onVoid }: TodayDealsModalProps
               <div key={deal.id} className="deal-row-modal">
                 <div className={deal.voided ? "voided-main" : ""}>
                   <span className="deal-time">{formatTime(new Date(deal.timestamp))}</span>
+                  {deal.isSample && (
+                    <span className="sample-tag" style={{ marginLeft: 8 }}>
+                      SAMPLE
+                    </span>
+                  )}
                   {deal.voided && (
                     <span className="void-tag" style={{ marginLeft: 8 }}>
                       VOID

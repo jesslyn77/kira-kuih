@@ -62,7 +62,21 @@
   - "Amounts in RM" removed from above the calendar. New footnote under the calendar grid, above the dashboard: "*All amounts are in Malaysian Ringgit (RM)." at --fs-small, normal text colour, not bold, not clickable.
   - Month/year pickers: the month and year in the calendar header are two separate clickable words (same Josefin Sans size/colour, no boxes) with a small chevron-down icon each and a 48px tap area. The month panel lists the 12 months as a 3x4 grid of buttons (48px+, --fs-body, viewed month filled brown with cream text). The year panel has a numeric text field (max 4 digits, pre-filled and selected) with a check button (Enter also works; only 2000–2100 accepted, otherwise the message "Enter a year from 2000 to 2100." shows inside the panel) plus a scrollable list from 10 years before to 5 years after the current year, viewed year highlighted and scrolled into view. Panels: #FFF9EC fill, 2px solid #462E24 border, 16px radius, soft shadow, z-index above the calendar, capped to the viewport width for phones; only one open at a time; close on choose, outside tap or Escape; aria-haspopup/aria-expanded/aria-label included. Choosing a month or year only changes the displayed month — it never touches saved data. The arrows and the "Today" word are unchanged.
   - No calculation, no other screen, and no saved data was touched.
-- npm test passes (48 tests); npm run build passes with no errors.
+- Phase 5 (SETTINGS, data safety, sample data, README) complete:
+  - New screen src/screens/Settings.tsx (the "Coming soon" page is gone). Home has a gear icon button top-right (56px, aria-label "Settings").
+  - Sections: Backup (Download backup / Last backup line / Restore from backup), Spreadsheet export (sales + orders CSV), Sample data (Load / Remove + "Sample records: N"), Use on iPad (3 numbered steps + one sentence), a divider, Delete all data (popup with a Download backup button and a text field where DELETE must be typed exactly — Delete stays disabled until it matches; after deleting the app is empty and returns Home), About (name + version 1.0.0).
+  - ONE file-saving helper (src/files.ts) for backup, CSV and unreadable-data copy: prefers navigator.share with files (navigator.canShare checked first) so the iPad can "Save to Files"; falls back to a normal download link; returns failed so the screen can show a message.
+  - Backup: kira-kuih-backup-YYYY-MM-DD.json (local date), shape { app: "kira-kuih", backupVersion: 1, exportedAt, dataVersion, data }. Restore: strict validation (app name, versions, item/deal/order shapes, whole-sen money, YYYY-MM-DD dates, qty 1-999) — invalid or newer-version files change NOTHING; valid files show the summary sentence and a Cancel/Replace confirmation; the current data is kept in "kirakuih:safety-copy" first; "Undo last restore" shows in Settings while a safety copy exists. Older versions go through the existing migration.
+  - CSV: UTF-8 with BOM, escaped values, dot decimals, 2-decimal money; kira-kuih-sales-YYYY-MM-DD.csv (one row per deal line: date, time, deal_id, paid_to, owner, item, qty, unit_price_rm, line_total_rm, status, sample) and kira-kuih-orders-YYYY-MM-DD.csv (date, time, order_id, item, qty, unit_cost_rm, line_total_rm, status, sample).
+  - Sample data (src/logic/sampleData.ts, fixed seed = identical every run): 9 items (5 Ah Ma kuih: ang ku kuih, curry puff, kuih talam, kuih lapis, onde-onde; 4 Aunty: mee hun, add prawns, add veg, add egg), 14 days ending today (12-20 deals/day between 06:30 and 10:30 via even slots, Sundays skipped but never today, orders on every other selling day), 2 voided deals, 1 voided order, month profit positive with one small-loss day, several deals today. Every sample record has isSample: true and a "sample-" id; loading never touches real records (confirmation first when real data exists); removing deletes only isSample things.
+  - SAMPLE tag (#A4BCD4 fill, dark text, same shape as VOID) on sample deals/orders in Selling's Today's deals + earned-today popup, Accounts day popup and All records.
+  - Home: "Sample data is on. Remove sample data" when sample records exist; "New here? Load sample data" when the app has nothing at all (both --fs-small plain text).
+  - Unreadable data: a banner on EVERY screen (fill #FFF9EC, 2px solid #490B0C, maroon text) with "Download unreadable data" (raw saved text via the file helper) and "Start fresh" (tap-again confirmation; copies raw text to "kirakuih:corrupted-copy", clears the data and saving resumes). The storage-full banner uses the same style (data-banner CSS).
+  - Storage additions: isSample flags on Item/Deal/KuihOrder, "kirakuih:safety-copy", "kirakuih:corrupted-copy", "kirakuih:last-backup", startFresh(), deleteEverything() (also clears the pre-hardening "kira-kuih-data-v1" key, otherwise delete-all was undone by the old-key migration), currentDataVersion(), APP_VERSION.
+  - README.md written for hackathon judges (with placeholders for screenshots, real-world use and author); docs/screenshots/ created.
+  - 32 new Vitest tests (80 total): sample determinism/flagging/removal, backup round-trip + validator rejections, CSV BOM/escaping/rows, storage safety (corrupted data, start fresh, safety copy, delete-everything).
+  - Smoke-tested in the browser: Settings sections render, sample load/remove from Settings and Home, Selling earned amounts + SAMPLE tags, Accounts day popup + SAMPLE tags, month Profit RM 331.90 with Today +147.60/-31.50, delete-all flow, empty-state "New here?" line.
+- npm test passes (80 tests); npm run build passes with no errors.
 - Connected to GitHub: https://github.com/jesslyn77/kira-kuih.git (branch: main).
 
 ## LIVE ADDRESS
@@ -70,15 +84,15 @@
 - Deployment: automatic on every push to main, via GitHub Actions. Pages Source is set to "GitHub Actions" in the repository settings; the deployment run succeeded.
 
 ## Not done yet
-- Phase 5: SETTINGS (export/import/CSV/sample data/delete all), sample data, polish.
+- Nothing from the phase list. Possible future work: cloud sync, automatic backups, offline mode.
 
 ## Next step
-- Phase 5: SETTINGS.
+- Test Phase 5 on the real iPad (Home Screen mode), add screenshots to docs/screenshots/ and fill the README placeholders.
 
 ## How to run
 - In the project folder run: `npm run dev`
-- Then open: http://localhost:5173
+- Then open: http://localhost:5173/kira-kuih/
 
 ## Known problems
-- None known. Data is only on this device (localStorage) — clearing the browser's website data erases records. Backups come in Phase 5.
-- If the saved record is ever corrupted, the app starts empty and refuses to save (to protect what is stored). Fix: clear the site data or wait for Phase 5 import/export.
+- Data is only on this device (localStorage) — clearing the browser's website data erases records. Use Settings > Download backup regularly.
+- Downloads behave differently in iPad Home Screen mode (no visible download bar): the app uses the share sheet ("Save to Files") when available, which is the reliable path there.

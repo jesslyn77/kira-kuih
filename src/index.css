@@ -1444,3 +1444,159 @@ button {
     font-size: var(--fs-page-title);
   }
 }
+
+/* ---------- Phase 5: SAMPLE tag (same shape as the VOID tag, blue fill) ---------- */
+
+.sample-tag {
+  display: inline-block;
+  background: #a4bcd4; /* soft blue, same as Aunty's side */
+  color: var(--text);
+  font-size: var(--fs-small);
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 1px 8px;
+  border-radius: 8px;
+  margin-left: 8px;
+}
+
+/* ---------- Phase 5: Settings screen ---------- */
+
+.settings-section {
+  margin-bottom: 22px;
+}
+
+.settings-title {
+  font-size: var(--fs-section-title);
+  font-family: var(--font-title);
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Buttons stacked in one column, one common left/right edge. */
+.settings-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  max-width: 420px;
+}
+
+.settings-btn {
+  min-height: 56px;
+  justify-content: flex-start;
+  padding: 8px 16px;
+}
+
+.settings-note {
+  font-size: var(--fs-small);
+  color: var(--text);
+  margin: 0;
+}
+
+.settings-message {
+  margin-top: 4px;
+  font-weight: 700;
+  color: var(--brown);
+}
+
+/* Numbered iPad steps: plain body-size list. */
+.settings-steps {
+  font-size: var(--fs-body);
+  margin: 0 0 10px 0;
+  padding-left: 24px;
+}
+
+.settings-steps li {
+  margin-bottom: 6px;
+}
+
+/* Divider before "Delete all data". */
+.settings-divider {
+  border-top: 1px solid var(--divider);
+  margin: 6px 0 22px 0;
+}
+
+/* "Undo last restore": plain clickable word. */
+.settings-undo {
+  font-size: var(--fs-body);
+  color: var(--brown);
+  margin-top: 6px;
+}
+
+/* Delete-all confirm input, same style as every text input. */
+.settings-delete-field {
+  margin: 14px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.settings-delete-label {
+  font-size: var(--fs-small);
+  color: var(--brown);
+  font-weight: 700;
+}
+
+.settings-delete-input {
+  background: var(--field-fill);
+  border: 2px solid var(--brown);
+  border-radius: var(--radius-small);
+  min-height: 56px;
+  padding: 8px 14px;
+  font-size: var(--fs-body);
+  font-family: var(--font-body);
+  color: var(--text);
+}
+
+/* ---------- Phase 5: data banners (unreadable data + storage full) ---------- */
+
+/*
+  One shared style: cream fill, 2px solid maroon border, maroon text.
+  Used by the React DataBanner (unreadable data) and by the DOM banner
+  in main.tsx (storage full).
+*/
+.data-banner {
+  background: var(--field-fill);
+  border: 2px solid var(--maroon);
+  border-radius: var(--radius-small);
+  color: var(--maroon);
+  padding: 12px 16px;
+  margin: 12px 16px 0 16px;
+  max-width: 1148px; /* 1180 page width minus margins */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.data-banner-text {
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--maroon);
+  margin: 0 0 10px 0;
+}
+
+.data-banner-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- Phase 5: Home sample-data lines ---------- */
+
+.home-sample-line {
+  font-size: var(--fs-small);
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.home-sample-word {
+  font-size: var(--fs-small);
+  color: var(--brown);
+  font-weight: 700;
+  min-height: 48px;
+}

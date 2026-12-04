@@ -34,6 +34,7 @@ export interface Item {
   price: number; // selling price in sen
   cost: number; // cost price in sen (0 allowed for Aunty)
   sortOrder: number;
+  isSample?: boolean; // true only for the built-in sample data (removable)
 }
 
 export interface DealLine {
@@ -52,6 +53,7 @@ export interface Deal {
   paidTo: Owner; // who received the cash for the whole deal
   voided: boolean;
   lines: DealLine[];
+  isSample?: boolean; // true only for sample deals (removable)
 }
 
 /* KuihOrder: what Ah Ma ordered from her supplier. Lines are COPIES of
@@ -71,6 +73,7 @@ export interface KuihOrder {
   voided: boolean;
   lines: OrderLine[];
   totalCost: number; // sen, sum of qty × unitCost at save time
+  isSample?: boolean; // true only for sample orders (removable)
 }
 
 export interface AllData {
@@ -84,6 +87,16 @@ export interface AllData {
 const DATA_KEY = "kirakuih:data-v1";
 const VERSION_KEY = "kirakuih:version";
 const DATA_VERSION = 1; // bump this + add a migration step when data changes
+
+/* Phase 5 extra keys: a safety copy made before a restore, a copy of
+   unreadable data made before "Start fresh", and the last backup time. */
+const SAFETY_KEY = "kirakuih:safety-copy";
+const CORRUPTED_KEY = "kirakuih:corrupted-copy";
+const LAST_BACKUP_KEY = "kirakuih:last-backup";
+
+/* The app version shown in Settings > About. */
+export const APP_VERSION = "1.0.0";
+export const BACKUP_VERSION = 1;
 
 /* The old key from before this hardening: if present and the new key is
    not, we migrate it (read old data, save under the new key, keep old). */
@@ -203,6 +216,131 @@ export function saveData(data: AllData): void {
     reportStorageError(
       "Could not save. Your device's storage may be full — records after this point are not saved.",
     );
+  }
+}
+
+/* ---------- Phase 5: read-failed flag, safety/corrupted copies, backup time ---------- */
+
+/** True when the saved record could not be read (the app refuses to save). */
+export function isReadFailed(): boolean {
+  return readFailed;
+}
+
+/**
+  Give the raw saved text (for "Download unreadable data").
+  Returns null when there is nothing saved or localStorage is blocked.
+*/
+export function getRawSavedText(): string | null {
+  try {
+    return localStorage.getItem(DATA_KEY);
+  } catch {
+    return null;
+  }
+}
+
+/**
+  "Start fresh": copy the unreadable text to kirakuih:corrupted-copy (one
+  slot, so an older corrupted copy is replaced), clear the data and let
+  saving work again.
+*/
+export function startFresh(): void {
+  try {
+    const raw = localStorage.getItem(DATA_KEY);
+    if (raw !== null) {
+      localStorage.setItem(CORRUPTED_KEY, raw);
+      localStorage.removeItem(DATA_KEY);
+    }
+  } catch {
+    // Even if the copy fails, we still clear and resume saving.
+    try {
+      localStorage.removeItem(DATA_KEY);
+    } catch {
+      // Nothing more we can do; stay in read-failed mode.
+      return;
+    }
+  }
+  readFailed = false;
+}
+
+/** Save the current data as a safety copy (one slot) before a restore. */
+export function keepSafetyCopy(data: AllData): void {
+  try {
+    localStorage.setItem(SAFETY_KEY, JSON.stringify(data));
+  } catch {
+    // A full storage cannot keep a safety copy; restore still proceeds.
+  }
+}
+
+/** True while a safety copy exists (shows "Undo last restore" in Settings). */
+export function hasSafetyCopy(): boolean {
+  try {
+    return localStorage.getItem(SAFETY_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+
+/** Read the safety copy. Returns null if missing or unreadable. */
+export function loadSafetyCopy(): AllData | null {
+  try {
+    const raw = localStorage.getItem(SAFETY_KEY);
+    if (raw === null) return null;
+    return loadFromRaw(raw);
+  } catch {
+    return null;
+  }
+}
+
+/** Delete the safety copy (used after the user chooses "Undo last restore"). */
+export function clearSafetyCopy(): void {
+  try {
+    localStorage.removeItem(SAFETY_KEY);
+  } catch {
+    // Ignore: nothing to clear.
+  }
+}
+
+/** Remember the time of the last successful backup save (ms timestamp). */
+export function setLastBackupTime(ms: number): void {
+  try {
+    localStorage.setItem(LAST_BACKUP_KEY, String(ms));
+  } catch {
+    // Not critical: the Settings line will just show the old value.
+  }
+}
+
+/** The last backup time, or null for "never". */
+export function getLastBackupTime(): number | null {
+  try {
+    const raw = localStorage.getItem(LAST_BACKUP_KEY);
+    if (raw === null) return null;
+    const n = parseInt(raw, 10);
+    return Number.isFinite(n) ? n : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The current data version (used by Settings when building a backup). */
+export function currentDataVersion(): number {
+  return DATA_VERSION;
+}
+
+/**
+  "Delete all data": remove the saved record, the version number and the
+  safety copy. The corrupted-copy slot is kept on purpose — it may be the
+  only copy of unreadable data. After this the app starts empty.
+*/
+export function deleteEverything(): void {
+  try {
+    localStorage.removeItem(DATA_KEY);
+    localStorage.removeItem(VERSION_KEY);
+    localStorage.removeItem(SAFETY_KEY);
+    // Also remove the pre-hardening copy: loadData() would otherwise
+    // migrate it straight back and "delete all" would look broken.
+    localStorage.removeItem(OLD_DATA_KEY);
+  } catch {
+    // Ignore: nothing more we can do here.
   }
 }
 

@@ -173,6 +173,7 @@ export function AllRecords({ deals, orders, onBack }: AllRecordsProps) {
                   {formatDateWords(r.date)} {formatTime(new Date(r.timestamp))}
                 </span>
                 <span className="records-kind">{r.kind === "sale" ? "Sale" : "Order"}</span>
+                {r.isSample && <span className="sample-tag">SAMPLE</span>}
                 {r.voided && <span className="void-tag">VOID</span>}
               </div>
               <div className="deal-owner-line">
