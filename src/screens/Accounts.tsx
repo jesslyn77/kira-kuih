@@ -12,8 +12,8 @@
   All money maths lives in src/logic/accounts.ts (pure + tested).
 */
 
-import { useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, List } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Check, ChevronDown, ChevronLeft, ChevronRight, List } from "lucide-react";
 import { TopBar, Modal } from "../components";
 import { formatDayTitle, formatDateWords, formatMoney, formatTime, todayStr } from "../helpers";
 import {
@@ -44,6 +44,10 @@ export function Accounts({ goHome }: { goHome: () => void }) {
 
   const [popupDay, setPopupDay] = useState<string | null>(null);
   const [showAllRecords, setShowAllRecords] = useState(false);
+
+  // Which dropdown is open in the calendar header: "month", "year" or none.
+  // Only one can be open at a time.
+  const [openPanel, setOpenPanel] = useState<"month" | "year" | null>(null);
 
   /* The month summary, the previous month, and the change between them. */
   const summary = useMemo(
@@ -117,9 +121,58 @@ export function Accounts({ goHome }: { goHome: () => void }) {
       {/* 1. Month calendar */}
       <section className="calendar">
         <div className="calendar-header">
-          <h2 className="calendar-title">
-            {MONTHS_LONG[view.month]} {view.year}
-          </h2>
+          {/* Month and year are two separate clickable words, each opening
+              a dropdown panel. Only one panel can be open at a time. */}
+          <div className="calendar-title-wrap">
+            <button
+              type="button"
+              className={`calendar-picker-word calendar-picker-month ${
+                openPanel === "month" ? "calendar-picker-word-open" : ""
+              }`}
+              onClick={() => setOpenPanel(openPanel === "month" ? null : "month")}
+              aria-haspopup="dialog"
+              aria-expanded={openPanel === "month"}
+              aria-label="Choose month"
+            >
+              {MONTHS_LONG[view.month]}
+              <ChevronDown size={22} />
+            </button>
+            <button
+              type="button"
+              className={`calendar-picker-word ${
+                openPanel === "year" ? "calendar-picker-word-open" : ""
+              }`}
+              onClick={() => setOpenPanel(openPanel === "year" ? null : "year")}
+              aria-haspopup="dialog"
+              aria-expanded={openPanel === "year"}
+              aria-label="Choose year"
+            >
+              {view.year}
+              <ChevronDown size={22} />
+            </button>
+
+            {/* Dropdown panels sit on a layer above the calendar content. */}
+            {openPanel === "month" && (
+              <MonthPanel
+                selected={view.month}
+                onPick={(m) => {
+                  setView((v) => ({ ...v, month: m }));
+                  setOpenPanel(null);
+                }}
+                onClose={() => setOpenPanel(null)}
+              />
+            )}
+            {openPanel === "year" && (
+              <YearPanel
+                selected={view.year}
+                onPick={(y) => {
+                  setView((v) => ({ ...v, year: y }));
+                  setOpenPanel(null);
+                }}
+                onClose={() => setOpenPanel(null)}
+              />
+            )}
+          </div>
           <div className="calendar-nav">
             <button className="btn-icon calendar-arrow" onClick={goPrevMonth} aria-label="Previous month">
               <ChevronLeft size={26} />
@@ -132,8 +185,6 @@ export function Accounts({ goHome }: { goHome: () => void }) {
             </button>
           </div>
         </div>
-
-        <p className="calendar-note">Amounts in RM</p>
 
         <div className="calendar-weekdays">
           {WEEKDAYS.map((name) => (
@@ -176,25 +227,28 @@ export function Accounts({ goHome }: { goHome: () => void }) {
         {!hasAnyRecords && (
           <p className="accounts-empty">No records yet. Your sales and orders will appear here.</p>
         )}
+
+        {/* Footnote under the calendar, above the dashboard. */}
+        <p className="calendar-footnote">*All amounts are in Malaysian Ringgit (RM).</p>
       </section>
 
-      {/* 2. Dashboard for the shown month */}
+      {/* 2. Dashboard for the shown month — all six cards share one style. */}
       <section className="accounts-dashboard">
-        <div className="dashboard-card dashboard-card-big">
+        <div className="dashboard-card">
           <span className="dashboard-label">{summary.profit < 0 ? "Loss" : "Profit"}</span>
           <span
-            className={`dashboard-value dashboard-profit ${summary.profit < 0 ? "dashboard-loss" : ""}`}
+            className={`dashboard-value ${summary.profit < 0 ? "dashboard-out" : "dashboard-in"}`}
           >
             {formatMoney(summary.profit)}
           </span>
         </div>
         <div className="dashboard-card">
           <span className="dashboard-label">Income</span>
-          <span className="dashboard-value">+{formatMoney(summary.income)}</span>
+          <span className="dashboard-value dashboard-in">+{formatMoney(summary.income)}</span>
         </div>
         <div className="dashboard-card">
           <span className="dashboard-label">Spending</span>
-          <span className="dashboard-value dashboard-spending">-{formatMoney(summary.spending)}</span>
+          <span className="dashboard-value dashboard-out">-{formatMoney(summary.spending)}</span>
         </div>
         <div className="dashboard-card">
           <span className="dashboard-label">Customers</span>
@@ -219,6 +273,155 @@ export function Accounts({ goHome }: { goHome: () => void }) {
           onClose={() => setPopupDay(null)}
         />
       )}
+    </div>
+  );
+}
+
+/* ---------- Month / year dropdown panels for the calendar header ---------- */
+
+/*
+  A panel is absolutely positioned under its word, on a layer above the
+  calendar (z-index), so the calendar never hides it. Choosing a value or
+  tapping outside or pressing Escape only changes which month is DISPLAYED —
+  saved data is never touched.
+*/
+
+function useOutsideAndEscape(onClose: () => void) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // Tap outside: close when a pointerdown lands outside the panel.
+    // Clicks on a picker word (month/year in the header) are not "outside":
+    // the word's own click handler toggles the panel, so we leave it alone.
+    function onPointerDown(e: PointerEvent) {
+      const target = e.target as Element;
+      if (target.closest(".calendar-picker-word")) return;
+      if (ref.current && !ref.current.contains(target)) onClose();
+    }
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") onClose();
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [onClose]);
+  return ref;
+}
+
+/* The 12 months as buttons in 3 columns by 4 rows. */
+function MonthPanel({
+  selected,
+  onPick,
+  onClose,
+}: {
+  selected: number;
+  onPick: (month: number) => void;
+  onClose: () => void;
+}) {
+  const ref = useOutsideAndEscape(onClose);
+  return (
+    <div className="calendar-panel" role="dialog" aria-label="Choose month" ref={ref}>
+      {MONTHS_LONG.map((name, m) => (
+        <button
+          key={name}
+          type="button"
+          className={`calendar-panel-option ${m === selected ? "calendar-panel-selected" : ""}`}
+          onClick={() => onPick(m)}
+        >
+          {name}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/*
+  Year panel: a text field (numbers only, max 4 digits) with a check button,
+  plus a scrollable list of years from 10 years before the current year
+  to 5 years after it. A typed year is accepted only from 2000 to 2100.
+*/
+function YearPanel({
+  selected,
+  onPick,
+  onClose,
+}: {
+  selected: number;
+  onPick: (year: number) => void;
+  onClose: () => void;
+}) {
+  const ref = useOutsideAndEscape(onClose);
+  const [typed, setTyped] = useState(String(selected));
+  const [error, setError] = useState("");
+
+  // The list of years shown: 10 before this year to 5 after it.
+  const thisYear = new Date().getFullYear();
+  const years: number[] = [];
+  for (let y = thisYear - 10; y <= thisYear + 5; y++) years.push(y);
+
+  // Scrolls the viewed year into view when the panel opens.
+  const listRef = useRef<HTMLDivElement>(null);
+  const selectedRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    selectedRef.current?.scrollIntoView({ block: "center" });
+  }, []);
+
+  function submitTyped() {
+    const year = Number(typed);
+    if (!/^\d{1,4}$/.test(typed.trim()) || year < 2000 || year > 2100) {
+      setError("Enter a year from 2000 to 2100.");
+      return;
+    }
+    onPick(year);
+  }
+
+  return (
+    <div className="calendar-panel calendar-panel-year" role="dialog" aria-label="Choose year" ref={ref}>
+      <div className="calendar-panel-typing">
+        <input
+          className="calendar-panel-input"
+          type="text"
+          inputMode="numeric"
+          maxLength={4}
+          value={typed}
+          aria-label="Type a year"
+          onChange={(e) => {
+            setTyped(e.target.value.replace(/\D/g, "")); // numbers only
+            setError("");
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") submitTyped();
+          }}
+          // The viewed year is pre-filled and selected, ready to type over.
+          onFocus={(e) => e.target.select()}
+          autoFocus
+        />
+        <button
+          type="button"
+          className="calendar-panel-check"
+          onClick={submitTyped}
+          aria-label="Confirm year"
+        >
+          <Check size={26} />
+        </button>
+      </div>
+      {error && <p className="calendar-panel-error">{error}</p>}
+      <div className="calendar-panel-years" ref={listRef}>
+        {years.map((y) => (
+          <button
+            key={y}
+            type="button"
+            className={`calendar-panel-option calendar-panel-year-option ${
+              y === selected ? "calendar-panel-selected" : ""
+            }`}
+            onClick={() => onPick(y)}
+            ref={y === selected ? selectedRef : undefined}
+          >
+            {y}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
