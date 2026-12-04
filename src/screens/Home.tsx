@@ -2,6 +2,9 @@
   HOME screen: three big cute buttons — SELLING, ORDERING, ACCOUNTS,
   plus a Settings gear at the top right (56px tap area, aria-label).
 
+  The app name is a row of "Kira" + the ang ku kuih picture + "Kuih"
+  (three times the old 44px size on big screens; it shrinks to fit).
+
   Phase 5 additions under the buttons (plain --fs-small text):
   - "Sample data is on." + clickable "Remove sample data" when sample
     records exist.
@@ -10,7 +13,7 @@
 
 import { CookingPot, BookOpenText, Calculator, Settings } from "lucide-react";
 import { useState } from "react";
-import { KuihLogo } from "../components";
+import angKuKuihLogo from "../assets/ang-ku-kuih-logo.png";
 import { loadData, saveData } from "../storage";
 import {
   buildSampleData,
@@ -64,9 +67,15 @@ export function Home({ go }: HomeProps) {
         </button>
       </div>
 
-      <div style={{ textAlign: "center", marginBottom: 32 }}>
-        <KuihLogo size={90} />
-        <h1 className="home-title" style={{ marginTop: 12 }}>Kira Kuih</h1>
+      {/* App name row: "Kira" + kuih picture + "Kuih" on one line,
+          all sitting on the text baseline. The picture is decorative
+          (alt="") because the aria-label on the h1 already says the name. */}
+      <div className="home-title-row">
+        <h1 className="home-title" aria-label="Kira Kuih">
+          <span>Kira</span>
+          <img className="home-title-img" src={angKuKuihLogo} alt="" />
+          <span>Kuih</span>
+        </h1>
       </div>
 
       <div className="home-buttons">

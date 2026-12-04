@@ -41,7 +41,14 @@
   /* Type scale. Josefin Sans 700 for titles, rounded body font for content. */
   --font-title: 'Josefin Sans', ui-rounded, system-ui, sans-serif;
   --font-body: 'Nunito', ui-rounded, system-ui, sans-serif;
-  --fs-app-name: 44px;
+  /*
+    Home brand size ("Kira [kuih] Kuih"). Big screens: 132px (3x the old 44px).
+    It shrinks so the row ALWAYS fits on one line: (100vw - 48px) / 8 keeps
+    the words + picture inside the screen width, 15vh keeps the buttons and
+    the settings gear visible on an iPad landscape without scrolling,
+    and 40px is the smallest it ever gets.
+  */
+  --fs-brand: clamp(40px, min(calc((100vw - 48px) / 8), 15vh), 132px);
   --fs-page-title: 36px;
   --fs-section-title: 28px;
   --fs-key: 22px;
@@ -320,8 +327,31 @@ button {
 
 /* ---------- HOME screen ---------- */
 
+/* The brand row: "Kira" + kuih picture + "Kuih" on ONE line, centred. */
+.home-title-row {
+  text-align: center;
+  margin-bottom: 24px;
+  padding: 0 8px;
+}
+
 .home-title {
-  font-size: var(--fs-app-name);
+  font-size: var(--fs-brand);
+  /* ONE line always; the clamp() in --fs-brand does the shrinking. */
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.15em;
+  margin: 0;
+}
+
+/*
+  The kuih picture: ~1.6em tall (scales with the words). An img in a
+  baseline-aligned flex row puts its BOTTOM edge on the text baseline,
+  so the end of the shadow rests on the baseline like the letters do.
+*/
+.home-title-img {
+  height: 1.6em;
+  width: auto;
 }
 
 .home-buttons {

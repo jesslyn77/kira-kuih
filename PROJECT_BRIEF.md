@@ -54,6 +54,12 @@ I am building a web app called "Kira Kuih" for my grandma ("Ah Ma"). She sells k
 ## 6. SCREENS
 HOME: three big cute buttons: SELLING, ORDERING, ACCOUNTS. Every other screen has a Home button at top left (icon only, no visible word).
 
+HOME BRAND ROW (2026-12-04, picture logo):
+- The app name is one centred row: "Kira" + the ang ku kuih picture + "Kuih" on the SAME baseline (the bottom of the kuih's shadow rests on the text baseline). Structure: <h1 aria-label="Kira Kuih"> with <span>Kira</span>, a decorative <img alt=""> (imported from src/assets so Vite handles the base path) and <span>Kuih</span>, gap ~0.15em, image height ~1.6em.
+- Size comes from ONE variable, --fs-brand (replaces the old 44px --fs-app-name): clamp(40px, min(calc((100vw - 48px) / 8), 15vh), 132px) — 132px (3x the old 44px) on big screens, shrinking only as needed so the row ALWAYS stays on one line; the 15vh cap keeps the three buttons and the settings gear visible on iPad landscape without scrolling. The Home app name is the ONLY allowed exception to "titles are not bigger than other text"; every other screen keeps its sizes.
+- Picture preparation (one-off script scripts/prepare_logo.py; original kept untouched in design/original/, never bundled): background made transparent using the border-median colour; saturated/dark pixels (kuih, leaf, outlines) stay fully opaque; pale shadow pixels become #462E24 with alpha from their darkness (max ~55%); mask dilated ~2px and feathered ~1.5px; cropped to content + shadow with 4% padding; resized to 900px longest side; quantized PNG. Result: src/assets/ang-ku-kuih-logo.png (~69 KB, transparent, corners fully transparent, no white fringe).
+- App icons (same picture, cream #F3E5C2 square, kuih ~70% width, ~55% for maskable): public/apple-touch-icon.png (180), public/icon-192.png, public/icon-512.png, public/icon-512-maskable.png, public/favicon.png (48). All referenced with RELATIVE paths (manifest + index.html) so they work under the /kira-kuih/ sub-path.
+
 SELLING (Ah Ma and Aunty use it all morning):
 - Page split in two: LEFT half = "Aunty", RIGHT half = "Ah Ma". Each half shows a grid of that owner's item buttons (name + price). Tapping a button adds 1 of that item to the current customer's order; a small badge on the button shows the quantity chosen.
 - Item buttons take roughly the top 55% of the page so the order and DEAL stay visible without scrolling in iPad landscape. The bottom part is the current customer's order. The page may scroll down to show "Today's deals".
@@ -76,13 +82,13 @@ COLOUR SYSTEM (whole app):
 - Titles and headings use Josefin Sans (Google Fonts, weights 600 and 700; fallback ui-rounded, system-ui, sans-serif). Body text keeps Nunito.
 
 TYPE SCALE (the ONLY font sizes allowed — defined once as CSS variables):
-- --fs-app-name: 44px, Josefin Sans 700 — Home screen "Kira Kuih" (largest text in the app).
+- --fs-brand: clamp(40px, min(calc((100vw - 48px) / 8), 15vh), 132px), Josefin Sans 700 — Home screen brand row "Kira [kuih] Kuih" (largest text in the app; the ONE allowed exception to the size rule below, added 2026-12-04; replaces --fs-app-name 44px).
 - --fs-page-title: 36px, Josefin Sans 700 — page titles ("Selling", later "Ordering", "Accounts").
 - --fs-section-title: 28px, Josefin Sans 700 — the "Aunty"/"Ah Ma" panel titles, "Order", "Today's deals", dialog titles, Home mode names.
 - --fs-key: 22px bold — item names on item buttons, the order Total, the amounts in "Aunty/Ah Ma earned today", deal totals in Today's deals rows.
 - --fs-body: 20px — order rows, subtotal lines, item prices, Today's deals text lines, earned-today labels, input text, dialog button labels.
 - --fs-small: 16px — "Paid to" under DEAL, "(Paid to: …)" in deal rows, small owner labels in the order box, form field labels, VOID tags.
-- Rule: a title is ALWAYS larger than the content under it; more important content is larger than less important content.
+- Rule: a title is ALWAYS larger than the content under it; more important content is larger than less important content. The Home brand row is the single exception.
 
 ALIGNMENT RULES:
 - One common left edge and one common right edge for the whole page. Left-side content (Order title, subtotals, Total, "Aunty earned today", "Today's deals" rows) starts at exactly the same left edge; right-side content (Clear, DEAL, "Paid to", "Ah Ma earned today", Cash check, panels' "+" buttons) ends at exactly the same right edge.
@@ -142,6 +148,12 @@ SETTINGS (Phase 5, as built):
 - Unreadable data: a banner at the top of EVERY screen (fill #FFF9EC, 2px solid #490B0C, maroon text) says nothing is being saved and the old data is not erased, with "Download unreadable data" (raw text through the file helper) and "Start fresh" (confirmation; copies raw text to "kirakuih:corrupted-copy", clears data, saving resumes). The storage-full banner uses the same style.
 
 ## 6a. CHANGE LOG
+
+### 2026-12-04 — Home picture logo + app icons
+- New Home brand row: "Kira" + ang ku kuih picture + "Kuih" on one line, one baseline (replaces the small inline SVG logo and the plain 44px title; the old KuihLogo component and public/kuih.svg are gone).
+- The picture: from the drawing Glossy_Ang_Ku_Kuih_on_Banana_Leaf.png (kept untouched in design/original/, not bundled). One-off script scripts/prepare_logo.py makes the background transparent while keeping the kuih, leaf and soft shadow (shadow recoloured brown #462E24, alpha up to ~55% from its darkness), dilates/feathers the object edge, crops with 4% padding, resizes to 900px and quantizes → src/assets/ang-ku-kuih-logo.png (~69 KB, transparent, no white fringe; verified numerically and on cream/dark composites in design/).
+- Brand size now --fs-brand: clamp(40px, min(calc((100vw - 48px) / 8), 15vh), 132px) — 3x the old 44px on large screens, shrinking only as needed; measured 123px at 1180 (15vh cap), 96.5px at 820, 42.75px at 390; no sideways overflow anywhere; buttons + gear stay visible on iPad landscape.
+- App icons rebuilt from the same picture on a cream #F3E5C2 square (apple-touch-icon 180, manifest 192/512/512-maskable, favicon 48); manifest and index.html now use RELATIVE icon paths (old /kira-kuih/ absolute paths replaced), still correct under the GitHub Pages sub-path.
 
 ### 2026-12-04 — Phase 5 (Settings, data safety, sample data, README)
 - New SETTINGS screen (src/screens/Settings.tsx); Home gear at top right; the "Coming soon" page is removed.
