@@ -9,6 +9,7 @@ import { Home } from "./screens/Home";
 import { ComingSoon } from "./screens/ComingSoon";
 import { Selling } from "./screens/Selling";
 import { Ordering } from "./screens/Ordering";
+import { Accounts } from "./screens/Accounts";
 
 type Page = "home" | "selling" | "ordering" | "accounts" | "settings";
 
@@ -22,7 +23,7 @@ export default function App() {
     case "ordering":
       return <Ordering goHome={goHome} />;
     case "accounts":
-      return <ComingSoon title="Accounts" goHome={goHome} />;
+      return <Accounts goHome={goHome} />;
     case "settings":
       return <ComingSoon title="Settings" goHome={goHome} />;
     default:

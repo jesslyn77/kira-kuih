@@ -7,7 +7,7 @@
 */
 
 export { formatMoney, parseRmToSen } from "./logic/money";
-export { formatDate, todayStr, formatDateWords, formatTime } from "./logic/dates";
+export { formatDate, todayStr, formatDateWords, formatDayTitle, formatTime } from "./logic/dates";
 export {
   earnedFor,
   cashReceivedFor,

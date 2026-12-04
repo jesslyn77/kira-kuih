@@ -951,6 +951,350 @@ button {
   margin-top: 14px;
 }
 
+/* ---------- ACCOUNTS screen (Phase 4) ---------- */
+
+.accounts-page {
+  gap: 20px;
+}
+
+/* Month header: title on the left, arrows + Today word on the right. */
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.calendar-title {
+  font-size: var(--fs-section-title);
+}
+
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The small note shown once under the header. */
+.calendar-note {
+  margin: 2px 0 8px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--brown);
+}
+
+/* Weekday names row (Sun to Sat), same grid as the days. */
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.calendar-weekday {
+  text-align: center;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--brown);
+}
+
+/* Day boxes: cream fill, thin brown border (35% opacity), 12px radius. */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.calendar-day {
+  min-height: 84px;
+  border-radius: 12px;
+  background: #fff9ec;
+  border: 1px solid rgba(70, 46, 36, 0.35);
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  color: var(--text);
+}
+
+/* Gaps before the 1st of the month: invisible, not tappable. */
+.calendar-day-empty {
+  background: transparent;
+  border: none;
+  pointer-events: none;
+}
+
+.calendar-day-number {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Income line: brown bold; spending line: maroon (money going out). */
+.calendar-day-income {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: #462e24;
+}
+
+.calendar-day-spending {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--maroon);
+}
+
+/* Today's box: soft blue fill like Aunty's panel + full 2px brown border. */
+.calendar-day-today {
+  background: var(--aunty-fill);
+  border: 2px solid var(--brown);
+}
+
+/* Phone: taller boxes in 7 narrow columns so every day stays tappable. */
+@media (max-width: 620px) {
+  .calendar-day {
+    min-height: 64px;
+    padding: 4px 3px;
+    align-items: flex-start;
+  }
+  .calendar-grid,
+  .calendar-weekdays {
+    gap: 3px;
+  }
+  .calendar-today {
+    display: none; /* the arrows are enough on a narrow screen */
+  }
+}
+
+/* Empty-state message under the calendar. */
+.accounts-empty {
+  margin: 10px 0 0;
+  font-size: var(--fs-body);
+  color: var(--text);
+}
+
+/* Dashboard: a simple 2-column grid of light cards. */
+.accounts-dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* The Profit/Loss card is the biggest figure, so it gets more padding. */
+.dashboard-card {
+  background: #fff9ec;
+  border: 2px solid var(--brown);
+  border-radius: var(--radius-small);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dashboard-card-big {
+  padding: 20px 16px;
+}
+
+.dashboard-label {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--brown);
+}
+
+.dashboard-value {
+  font-size: var(--fs-key);
+  font-weight: 800;
+  color: var(--text);
+}
+
+.dashboard-profit {
+  font-size: var(--fs-section-title); /* the biggest figure in the dashboard */
+}
+
+.dashboard-loss,
+.dashboard-spending {
+  color: var(--maroon);
+}
+
+/* Best seller names can be long; wrap instead of stretching the card. */
+.dashboard-value {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Day popup ---------- */
+
+/* Three lines: Income, Spending, Profit or Loss. */
+.day-lines {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+}
+
+.day-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--divider);
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--brown);
+}
+
+.day-line-amount {
+  font-size: var(--fs-key);
+  font-weight: 800;
+}
+
+.day-spending,
+.day-loss {
+  color: var(--maroon);
+}
+
+.day-profit {
+  color: var(--brown);
+}
+
+/* "Sales" and "Orders" list titles inside the popup. */
+.day-list-title {
+  font-size: var(--fs-key);
+  margin-top: 10px;
+  margin-bottom: 4px;
+}
+
+.day-empty {
+  font-size: var(--fs-body);
+  margin: 4px 0 10px;
+  color: var(--text);
+}
+
+/* ---------- ALL RECORDS screen ---------- */
+
+/* Filters in one tidy block (field-style inputs + toggle buttons). */
+.records-filters {
+  background: var(--field-fill);
+  border: 2px solid var(--brown);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.filter-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+/* Stretch the last filter / Clear filters to the right edge. */
+.filter-row .filter-field {
+  flex: 1 1 200px;
+}
+
+.filter-row .filter-field:only-child {
+  flex: 0 1 320px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-field label {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--brown);
+}
+
+/* Date and text inputs reuse the form field look. */
+.filter-field input {
+  min-height: 56px;
+  font-size: var(--fs-body);
+  border: 2px solid var(--brown);
+  border-radius: var(--radius-small);
+  padding: 8px 14px;
+  background: var(--field-fill);
+  color: var(--text);
+}
+
+/* Toggle buttons (All / Sales / Orders and All / Ah Ma / Aunty). */
+.filter-toggles {
+  display: flex;
+  gap: 8px;
+}
+
+.filter-toggle {
+  flex: 1;
+  min-height: 56px;
+  border-radius: var(--radius-small);
+  border: 2px solid var(--brown);
+  background: var(--field-fill);
+  color: var(--text);
+  font-size: var(--fs-body);
+  font-weight: 700;
+  padding: 8px 10px;
+}
+
+/* The selected toggle is solid brown with cream text (like a selected tab). */
+.filter-toggle-on {
+  background: var(--brown);
+  color: var(--page);
+}
+
+/* Totals bar for the filtered records. */
+.records-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.records-total {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--brown);
+}
+
+.records-total-amount {
+  font-size: var(--fs-key);
+  font-weight: 800;
+  color: var(--text);
+}
+
+.records-spending,
+.records-loss {
+  color: var(--maroon);
+}
+
+/* Kind tag (Sale / Order) next to the date in each row. */
+.records-kind {
+  margin-left: 10px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--brown);
+}
+
+.records-empty {
+  margin-top: 14px;
+  font-size: var(--fs-body);
+  color: var(--text);
+}
+
+.records-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+
 /* Small screens (phones). */
 @media (max-width: 600px) {
   .page,

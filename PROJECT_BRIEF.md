@@ -116,15 +116,26 @@ ORDERING (Phase 3, as built):
 - Clickable word "Spent on <date> RM x" (plain brown text, amount bold in maroon #490B0C — money going out) opens that date's orders in a popup; VOID after confirmation; voided orders stay with a VOID tag and are excluded from totals.
 - "Orders on <date>" list (--fs-section-title), newest first, thin dividers, not clickable: time (--fs-body semi-bold), items on one line ("2× kuih 5, 1× kuih 3"), "Total: RM 10.30" (--fs-key bold). UNDO only on the newest order saved this session, same rules as Selling's UNDO (restore directly when the order box is empty; ask and merge when it is not); it disappears after the next save or a reload.
 
-ACCOUNTS (Ah Ma only):
-- Month calendar (current month by default). Each day box shows income "+RM x" (Ah Ma's earned amount from her own items) and spending "-RM y" (ordering costs). Tapping a day opens that day's details (deals and orders with totals). Left/right arrows change month; a "Today" button returns to now.
-- Below the calendar, a small dashboard for the shown month: profit or loss (income minus spending), total income, total spending, number of customers (deals), best-selling kuih, and the change versus the previous month (show a % only if last month's profit was positive; otherwise show the RM difference and "-" for the %).
-- Top right: an "All records" button leading to the full list, newest first, with filters: date range, type (Sales / Orders), item name, paid to. Show totals for the filtered results.
-- Aunty's items are never counted in Ah Ma's income.
+ACCOUNTS (Phase 4, as built):
+- Home's ACCOUNTS button opens the screen (the "Coming soon" page is gone). Top bar: icon-only Home button, "Accounts" title, and an "All records" button (list icon + words) at the far right, styled like the Cash check button.
+- Month calendar: header with the month and year, left/right arrow buttons (56px), a "Today" clickable word; opens on the current month. Week starts on Sunday with short names (Sun–Sat) and the note "Amounts in RM" under the header.
+- Day boxes: fill #FFF9EC, 1px brown border at 35% opacity, radius 12px, at least 84px high, fully tappable; income "+62.20" (sen shown only when not zero) in brown bold and spending "-30" in maroon at --fs-small under the day number. Today's box: fill #BBCDDF with a 2px solid brown border. No horizontal scrolling at 1180px or 820px; usable on a phone (boxes shrink, "Today" word hidden there).
+- Tapping a day opens a READ-ONLY popup: the date as title (e.g. "Fri, 4 Dec 2026"), Income / Spending / Profit-or-Loss lines with RM amounts, then a Sales list (deals with Ah Ma items, newest first, thin dividers, time + Ah Ma items + Ah Ma amount + "(Paid to: ...)") and an Orders list (time + items + total). Voided rows keep a VOID tag and a line through them. Voiding itself stays in Selling and Ordering.
+- Dashboard under the calendar (2-column light cards #FFF9EC, 2px brown border): Profit/Loss (maroon only for a loss), Income, Spending, Customers (non-voided deals with Ah Ma items), Best seller (highest Ah Ma quantity this month, or "-"), and Change vs last month (% when last month's profit was positive, otherwise the RM difference; "No data for <month>" when last month is empty). Percentages rounded to one decimal; never divides by zero.
+- "All records" screen (top-right button): icon-only Back arrow returns to Accounts. Filters in one block — From/To dates, Type (All/Sales/Orders toggles), Item name text search, Paid to (All/Ah Ma/Aunty) — plus a "Clear filters" word; filters apply instantly. Totals bar (Income/Spending/Profit or Loss, voided excluded) and the matching records newest first, 50 rows first with a "Show more" button. Empty state: "No records match these filters."
+- With no records at all, the calendar still shows, the dashboard shows zeros, and a message appears under the calendar: "No records yet. Your sales and orders will appear here."
+- All calculations live in pure functions in src/logic/accounts.ts (day/month income, spending, profit, customers, best seller, change vs last month, the records list and filters) covered by Vitest tests. Records are counted by their OWN stored date field, never a recomputed timestamp.
 
 SETTINGS (small gear icon on Home): export a backup file (JSON) and import it; export CSV; "Load sample data" (all sample records marked SAMPLE and removable separately); "Delete all data" which requires typing DELETE; short instructions for adding the app to the iPad home screen.
 
 ## 6a. CHANGE LOG
+
+### 2026-12-04 — Phase 4 (Accounts)
+- New ACCOUNTS screen (src/screens/Accounts.tsx) and "All records" screen (src/screens/AllRecords.tsx); the Accounts "Coming soon" page is gone.
+- Money maths in new pure functions in src/logic/accounts.ts with 29 Vitest tests (npm test, 48 total): day/month income (Ah Ma's lines on non-voided deals), spending (non-voided orders' totalCost), profit, customers, best seller, change vs last month (% only when last month's profit was positive), the all-records list and filters.
+- Definitions kept: income = Ah Ma's lines only (Aunty's items never count, even when Aunty received the cash); spending = order totalCost; voided excluded everywhere but still visible with a VOID tag; every record is counted by its own stored date field.
+- Day popup is read-only; voiding stays in Selling and Ordering.
+- Small addition to src/logic/dates.ts: formatDayTitle ("Fri, 4 Dec 2026" popup titles).
 
 ### 2026-12-03 — Hardening pass (money, dates, storage)
 - Dates now use the device's local clock, not a pinned Asia/Kuala_Lumpur time zone (a sale at 6 AM is counted on the day the iPad shows). No code uses toISOString() for dates.

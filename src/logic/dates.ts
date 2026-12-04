@@ -33,6 +33,21 @@ export function formatDateWords(dateStr: string): string {
   }).format(date);
 }
 
+/*
+  Show a YYYY-MM-DD date as a day-popup title like "Thu, 3 Dec 2026".
+  Used by Accounts for the day details popup.
+*/
+export function formatDayTitle(dateStr: string): string {
+  const date = new Date(`${dateStr}T00:00:00Z`);
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "UTC",
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(date);
+}
+
 /** Show any Date as a readable time like "7:05 AM" in the device's local time. */
 export function formatTime(date: Date): string {
   return new Intl.DateTimeFormat("en-MY", {

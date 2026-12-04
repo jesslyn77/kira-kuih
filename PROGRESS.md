@@ -47,7 +47,17 @@
   - Storage: keys now start with "kirakuih:" (kirakuih:data-v1 + kirakuih:version, currently 1, with loadVersion/migration ready). Old data under "kira-kuih-data-v1" is migrated automatically on first load (old key kept as backup). Corrupted data starts empty but the app REFUSES to save over it. A storage-full save failure shows a red banner.
   - UNDO in Selling and Ordering: double-tap guard added; the merge case no longer mutates React state objects. Restore still uses the saved line copies (chosen behaviour: if the item was edited/deleted since, the undone lines come back with their original names and prices).
   - No changes to how any screen looks or behaves, apart from the new error banner that only appears when saving fails.
-- npm test passes (19 tests); npm run build passes with no errors.
+- Phase 4 (ACCOUNTS) complete:
+  - New screen src/screens/Accounts.tsx (the "Coming soon" page for Accounts is gone) plus src/screens/AllRecords.tsx for the full list.
+  - Month calendar: current month by default, left/right arrows, "Today" word, Sunday-first weeks with short names, "Amounts in RM" note. Day boxes (cream fill, 1px brown border at 35% opacity, radius 12px, min 84px, fully tappable) show income "+62.20" in brown bold and spending "-30" in maroon at --fs-small, sen only when not zero; Today's box is #BBCDDF with a 2px brown border. No horizontal scrolling at 1180/820px; phone layout shrinks the boxes and hides the "Today" word.
+  - Tapping a day opens a READ-ONLY popup: date title ("Fri, 4 Dec 2026"), Income / Spending / Profit-or-Loss lines, a Sales list (deals with Ah Ma items, newest first, thin dividers, Ah Ma items + amount + "(Paid to: ...)") and an Orders list (time + items + total). Voided rows show VOID + a line through and are excluded from the three lines. Voiding itself stays in Selling and Ordering.
+  - Dashboard for the shown month: 2-column light cards — Profit/Loss (maroon for a loss), Income, Spending, Customers (non-voided deals with Ah Ma items), Best seller (highest Ah Ma quantity this month or "-"), Change vs last month (% with one decimal when last month's profit was positive; RM difference otherwise; "No data for <month>" when last month is empty; never divides by zero).
+  - "All records" screen from the top-right button: Back arrow to Accounts, filters (From/To dates, All/Sales/Orders toggles, item-name search, All/Ah Ma/Aunty paid-to) that apply instantly, a "Clear filters" word, an Income/Spending/Profit totals bar (voided excluded), records newest first 50 at a time with "Show more", and the empty state "No records match these filters."
+  - With no records at all: calendar still shows, dashboard zeros, message "No records yet. Your sales and orders will appear here." under the calendar.
+  - All maths in new pure functions in src/logic/accounts.ts with 29 new Vitest tests (48 total): known month, voided deal, Aunty-only deal, empty month, loss month, change rules, filters. Records are counted by their own stored date field, never a recomputed timestamp.
+  - Small addition: formatDayTitle in src/logic/dates.ts for the popup titles.
+  - Smoke-tested in the browser at 1180px, 820px and 400px: the worked example (+62.20 / -30 on the day box, month Profit RM 32.20), voiding the deal (income drops to 0, Loss -RM 30.00), an Aunty-only deal never appearing anywhere, month navigation, filters and the empty state.
+- npm test passes (48 tests); npm run build passes with no errors.
 - Connected to GitHub: https://github.com/jesslyn77/kira-kuih.git (branch: main).
 
 ## LIVE ADDRESS
@@ -55,11 +65,10 @@
 - Deployment: automatic on every push to main, via GitHub Actions. Pages Source is set to "GitHub Actions" in the repository settings; the deployment run succeeded.
 
 ## Not done yet
-- Phase 4: ACCOUNTS screen (currently shows "Coming soon").
 - Phase 5: SETTINGS (export/import/CSV/sample data/delete all), sample data, polish.
 
 ## Next step
-- Phase 4: ACCOUNTS.
+- Phase 5: SETTINGS.
 
 ## How to run
 - In the project folder run: `npm run dev`
