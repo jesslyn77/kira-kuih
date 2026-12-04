@@ -1005,8 +1005,9 @@ button {
   min-height: 48px;
 }
 
-/* Nudge the whole calendar block slightly down the page. */
-.calendar {
+/* Space between the month/year header and the weekday row, so the days
+   grid (and everything under it) sits a little lower on the page. */
+.calendar-weekdays {
   margin-top: 12px;
 }
 
