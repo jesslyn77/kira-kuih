@@ -180,7 +180,8 @@ export function Accounts({ goHome }: { goHome: () => void }) {
             <button className="btn-icon calendar-arrow" onClick={goNextMonth} aria-label="Next month">
               <ChevronRight size={26} />
             </button>
-            <button className="tap-word calendar-today" onClick={goToday}>
+            {/* "Today": same field-style button as "All records". */}
+            <button className="cash-check-btn calendar-today" onClick={goToday}>
               Today
             </button>
           </div>

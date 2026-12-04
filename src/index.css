@@ -998,6 +998,18 @@ button {
   gap: 8px;
 }
 
+/* Arrows are 48px tall, the same height as the "All records" button. */
+.calendar-arrow {
+  width: 48px;
+  height: 48px;
+  min-height: 48px;
+}
+
+/* Nudge the whole calendar block slightly down the page. */
+.calendar {
+  margin-top: 12px;
+}
+
 /* Weekday names row (Sun to Sat), same grid as the days. */
 .calendar-weekdays {
   display: grid;
@@ -1079,6 +1091,7 @@ button {
   }
   .calendar-today {
     display: none; /* the arrows are enough on a narrow screen */
+    margin-left: 0;
   }
   .calendar-picker-word {
     min-height: 48px;
