@@ -55,7 +55,7 @@
   */
   --fs-brand: clamp(
     36px,
-    min(calc((100vw - 48px) / 7.2), 18vh, calc((100vh - 244px) / 2.88)),
+    min(calc((min(100vw, 1180px) - 48px) / 7.2), 18vh, calc((100vh - 244px) / 2.88)),
     180px
   );
   --fs-page-title: 36px;

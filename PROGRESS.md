@@ -91,6 +91,9 @@
   - Verified by pixel measurement at all four sizes: 0 handle pixels visible in the button gaps, words level with the kuih middle within ~2px, buttons + gear + sample-data line all on screen.
   - Only Home.tsx, index.css, index.html, PROJECT_BRIEF.md and PROGRESS.md changed. No other screen, no app icons, no kuih picture file, no calculation.
 - npm test passes (80 tests); npm run build passes with no errors.
+- "Kuih" h clipping fix (2026-12-05):
+  - On windows wider than 1180px the final "h" of "Kuih" was sliced at the right edge. Cause: --fs-brand's width term used raw 100vw, so past the page container's 1180px cap the font kept growing to its 180px max and the title row became wider than the page; the Home container's overflow-x: clip then cut it at the page edge.
+  - Fix: the width term now uses the capped page width — min(100vw, 1180px) — so the font stops growing where the page stops. Verified in the browser at 1800px (full "Kuih" visible), 1180x820, 820x1180 and 390x844 (all unchanged); npm test (80) and npm run build still pass. Only index.css and the two docs changed.
 - Connected to GitHub: https://github.com/jesslyn77/kira-kuih.git (branch: main).
 
 ## LIVE ADDRESS
