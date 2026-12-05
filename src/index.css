@@ -38,17 +38,26 @@
   --radius-small: 14px;
   --shadow: 0 3px 8px var(--shadow-colour);
 
-  /* Type scale. Josefin Sans 700 for titles, rounded body font for content. */
+  /* Type scale. Josefin Sans 700 for titles, rounded body font for content.
+     --font-brand: the chunky rounded font for the Home words "Kira" and
+     "Kuih" ONLY (Bagel Fat One has just one weight, 400). */
   --font-title: 'Josefin Sans', ui-rounded, system-ui, sans-serif;
   --font-body: 'Nunito', ui-rounded, system-ui, sans-serif;
+  --font-brand: 'Bagel Fat One', 'Josefin Sans', ui-rounded, system-ui, sans-serif;
   /*
-    Home brand size ("Kira [kuih] Kuih"). Big screens: 132px (3x the old 44px).
-    It shrinks so the row ALWAYS fits on one line: (100vw - 48px) / 8 keeps
-    the words + picture inside the screen width, 15vh keeps the buttons and
-    the settings gear visible on an iPad landscape without scrolling,
-    and 40px is the smallest it ever gets.
+    Home brand size ("Kira [kuih] Kuih"). Big screens: 180px.
+    It shrinks so the row ALWAYS fits on one line: (100vw - 48px) / 7.2 keeps
+    the wide Bagel Fat One words + picture inside the screen width, 18vh
+    keeps the buttons and the settings gear visible on an iPad landscape
+    without scrolling, and (100vh - 244px) / 2.88 keeps the whole Home stack
+    (lens overhang + row + buttons + sample line) inside SHORT screens
+    (e.g. 722x504) without scrolling. 36px is the smallest it ever gets.
   */
-  --fs-brand: clamp(40px, min(calc((100vw - 48px) / 8), 15vh), 132px);
+  --fs-brand: clamp(
+    36px,
+    min(calc((100vw - 48px) / 7.2), 18vh, calc((100vh - 244px) / 2.88)),
+    180px
+  );
   --fs-page-title: 36px;
   --fs-section-title: 28px;
   --fs-key: 22px;
@@ -327,11 +336,33 @@ button {
 
 /* ---------- HOME screen ---------- */
 
-/* The brand row: "Kira" + kuih picture + "Kuih" on ONE line, centred. */
+/* The Home page clips sideways: the magnifier's absolute position may
+   stick a few pixels past the edge, and that must never cause scrolling.
+   The lens rises ~0.56em above the words, so top padding keeps it inside. */
+.page.home-page {
+  overflow-x: clip;
+  padding-top: calc(var(--fs-brand) * 0.62);
+}
+
+/*
+  The brand row: "Kira" + kuih picture + "Kuih" on ONE line, centred.
+  The bottom margin is tuned so the LENS of the magnifier tucks about
+  0.1em behind the top edge of the three mode buttons, and the
+  (shortened) handle then continues down-right behind the middle button.
+*/
 .home-title-row {
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: calc(var(--fs-brand) * 0.43);
   padding: 0 8px;
+}
+
+/*
+  The three mode buttons and the settings gear sit ABOVE the magnifier's
+  handle (z-index 3 + solid fills), so the handle hides behind them.
+*/
+.home-buttons {
+  position: relative;
+  z-index: 3;
 }
 
 .home-title {
@@ -339,19 +370,78 @@ button {
   /* ONE line always; the clamp() in --fs-brand does the shrinking. */
   white-space: nowrap;
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.15em;
-  margin: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2em;
+  /*
+    Slight left nudge so the magnifier's shortened handle always stays
+    behind the middle mode button on every screen width (the row still
+    looks centred: the shift is about 1% of the screen width).
+  */
+  margin: 0 0.11em 0 -0.11em;
+  font-family: var(--font-brand);
+  font-weight: 400; /* Bagel Fat One only has one weight */
+  font-synthesis: none; /* the browser must not fake a bold */
+  letter-spacing: 0;
+  line-height: 1;
+  color: var(--brown);
+}
+
+/* The two words "Kira" and "Kuih" — chunky font, level with the kuih middle. */
+.home-title-word {
+  position: relative;
+  z-index: 2; /* above the magnifier ring, so overlap stays readable */
+  display: inline-block;
+  /*
+    Bagel Fat One draws its caps low in the em box (tall ascenders and
+    descenders around them), so with a plain flex centre the "K" capitals
+    sit below the picture's middle. This small optical lift puts the
+    middle of the "K" capitals level with the middle of the kuih picture
+    (verified with a temporary guide line through the picture centre).
+  */
+  transform: translateY(-0.067em);
 }
 
 /*
-  The kuih picture: ~1.6em tall (scales with the words). An img in a
-  baseline-aligned flex row puts its BOTTOM edge on the text baseline,
-  so the end of the shadow rests on the baseline like the letters do.
+  Wrapper around the kuih picture: position: relative anchors the
+  absolutely-positioned magnifier; line-height: 0 kills the inline gap
+  under the picture so the wrapper box is exactly the picture's height.
+*/
+.brand-logo {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+
+/*
+  The kuih picture: ~1.6em tall (scales with the words), on layer 0 —
+  the magnifier (z-index 1) draws over it.
 */
 .home-title-img {
+  position: relative;
+  z-index: 0;
   height: 1.6em;
   width: auto;
+}
+
+/*
+  The decorative magnifying glass over the kuih: a single inline SVG,
+  hidden from screen readers (aria-hidden in Home.tsx), never tappable.
+  Placed so the LENS sits centred on the kuih: the SVG box is ~201% of
+  the picture's width and offset with translate(-34.4%, -34.4%), which
+  puts the lens (62,62 in the 180x180 viewBox) over the picture centre.
+  The handle then runs down-right behind the mode buttons.
+*/
+.brand-magnifier {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 201%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-34.4%, -34.4%);
+  z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgba(29, 18, 14, 0.25));
 }
 
 .home-buttons {
