@@ -152,6 +152,25 @@ SETTINGS (Phase 5, as built):
 
 ## 6a. CHANGE LOG
 
+### 2026-12-05 — Simulated demo day backup (demo-data/, no app changes)
+- New `scripts/generate-demo-day.ts` (`npm run demo:data`) writes
+  `demo-data/kira-kuih-demo-2026-12-06-backup.json`: a SIMULATED pasar day
+  (Sunday 6 December 2026; history starts 5 December) in EXACTLY the format
+  of the app's own Download backup. Reuses the app's types and money
+  formatter; timestamps built as Malaysia time (UTC+8) with explicit date
+  keys; fixed seed so the file is identical every run. The file is NOT in
+  public/ and is never bundled into the website.
+- The records look like normal records on purpose (no isSample flag, ids
+  start "demo-", not "sample-") so the demo screenshots look real; the
+  repository documents them as SIMULATED in demo-data/PRICES.md,
+  demo-data/DEMO-SUMMARY.md and README "Demo data (simulated)".
+- The built-in sample-data feature (Load/Remove, SAMPLE tags) is untouched.
+- 13 new Vitest tests (93 total) prove the file passes the real restore
+  validator, loads through the normal storage path, and every planned
+  number (sold totals, deal mix, paid-to counts, earned/cash/profit,
+  Malaysia-time deal windows) is exact.
+- NO change to any screen, calculation, storage key or behaviour.
+
 ### 2026-12-05 — Home brand row redesign (Bagel Fat One + magnifying glass)
 - The two Home words "Kira" and "Kuih" now use the Google font Bagel Fat One (chunky rounded "bubble" lettering, style-matched to a poster the user provided) through ONE new CSS variable --font-brand (weight 400, font-synthesis none). All other titles still use Josefin Sans. Loaded with <link> + preconnect in index.html.
 - The words are vertically centred on the kuih picture (middle of the "K" capitals level with the middle of the picture box; small optical lift translateY(-0.067em)); the old same-baseline layout is gone.

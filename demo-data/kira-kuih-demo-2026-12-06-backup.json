@@ -1,0 +1,3662 @@
+{
+  "app": "kira-kuih",
+  "backupVersion": 1,
+  "exportedAt": 1796527800000,
+  "dataVersion": 1,
+  "data": {
+    "items": [
+      {
+        "id": "demo-item-ahma-01",
+        "owner": "ahma",
+        "name": "Kuih Talam",
+        "price": 120,
+        "cost": 70,
+        "sortOrder": 1
+      },
+      {
+        "id": "demo-item-ahma-02",
+        "owner": "ahma",
+        "name": "Ondeh Ondeh",
+        "price": 60,
+        "cost": 35,
+        "sortOrder": 2
+      },
+      {
+        "id": "demo-item-ahma-03",
+        "owner": "ahma",
+        "name": "Kuih Salat",
+        "price": 120,
+        "cost": 70,
+        "sortOrder": 3
+      },
+      {
+        "id": "demo-item-ahma-04",
+        "owner": "ahma",
+        "name": "Ang Koo Kuih",
+        "price": 180,
+        "cost": 110,
+        "sortOrder": 4
+      },
+      {
+        "id": "demo-item-ahma-05",
+        "owner": "ahma",
+        "name": "Pulut Inti",
+        "price": 100,
+        "cost": 55,
+        "sortOrder": 5
+      },
+      {
+        "id": "demo-item-ahma-06",
+        "owner": "ahma",
+        "name": "Kuih Bingka",
+        "price": 150,
+        "cost": 90,
+        "sortOrder": 6
+      },
+      {
+        "id": "demo-item-ahma-07",
+        "owner": "ahma",
+        "name": "Rempah Udang",
+        "price": 120,
+        "cost": 70,
+        "sortOrder": 7
+      },
+      {
+        "id": "demo-item-ahma-08",
+        "owner": "ahma",
+        "name": "Kuih Bahulu",
+        "price": 70,
+        "cost": 40,
+        "sortOrder": 8
+      },
+      {
+        "id": "demo-item-ahma-09",
+        "owner": "ahma",
+        "name": "Karipap",
+        "price": 100,
+        "cost": 60,
+        "sortOrder": 9
+      },
+      {
+        "id": "demo-item-ahma-10",
+        "owner": "ahma",
+        "name": "Huat Kuih",
+        "price": 120,
+        "cost": 70,
+        "sortOrder": 10
+      },
+      {
+        "id": "demo-item-ahma-11",
+        "owner": "ahma",
+        "name": "Kuih Bakul",
+        "price": 350,
+        "cost": 220,
+        "sortOrder": 11
+      },
+      {
+        "id": "demo-item-ahma-12",
+        "owner": "ahma",
+        "name": "Kuih Kapit",
+        "price": 50,
+        "cost": 30,
+        "sortOrder": 12
+      },
+      {
+        "id": "demo-item-ahma-13",
+        "owner": "ahma",
+        "name": "Kuih Bulan",
+        "price": 350,
+        "cost": 220,
+        "sortOrder": 13
+      },
+      {
+        "id": "demo-item-aunty-01",
+        "owner": "aunty",
+        "name": "Mee hun",
+        "price": 500,
+        "cost": 0,
+        "sortOrder": 1
+      },
+      {
+        "id": "demo-item-aunty-02",
+        "owner": "aunty",
+        "name": "add prawn",
+        "price": 250,
+        "cost": 0,
+        "sortOrder": 2
+      },
+      {
+        "id": "demo-item-aunty-03",
+        "owner": "aunty",
+        "name": "add vege",
+        "price": 100,
+        "cost": 0,
+        "sortOrder": 3
+      },
+      {
+        "id": "demo-item-aunty-04",
+        "owner": "aunty",
+        "name": "add egg",
+        "price": 100,
+        "cost": 0,
+        "sortOrder": 4
+      },
+      {
+        "id": "demo-item-aunty-05",
+        "owner": "aunty",
+        "name": "add chicken",
+        "price": 200,
+        "cost": 0,
+        "sortOrder": 5
+      },
+      {
+        "id": "demo-item-aunty-06",
+        "owner": "aunty",
+        "name": "add fish ball",
+        "price": 150,
+        "cost": 0,
+        "sortOrder": 6
+      },
+      {
+        "id": "demo-item-aunty-07",
+        "owner": "aunty",
+        "name": "add fish cake",
+        "price": 150,
+        "cost": 0,
+        "sortOrder": 7
+      },
+      {
+        "id": "demo-item-aunty-08",
+        "owner": "aunty",
+        "name": "add sausage",
+        "price": 150,
+        "cost": 0,
+        "sortOrder": 8
+      }
+    ],
+    "deals": [
+      {
+        "id": "demo-deal-001",
+        "timestamp": 1796505241000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-03",
+            "itemName": "add vege",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 100,
+            "unitCost": 0
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-002",
+        "timestamp": 1796505557000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-08",
+            "itemName": "Kuih Bahulu",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 70,
+            "unitCost": 40
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-003",
+        "timestamp": 1796505808000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-06",
+            "itemName": "add fish ball",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 150,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-03",
+            "itemName": "add vege",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-02",
+            "itemName": "Ondeh Ondeh",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 60,
+            "unitCost": 35
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-004",
+        "timestamp": 1796506119000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 100,
+            "unitCost": 60
+          },
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 180,
+            "unitCost": 110
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-005",
+        "timestamp": 1796506367000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 180,
+            "unitCost": 110
+          },
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 60
+          },
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-006",
+        "timestamp": 1796506796000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-07",
+            "itemName": "Rempah Udang",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 120,
+            "unitCost": 70
+          },
+          {
+            "itemId": "demo-item-ahma-03",
+            "itemName": "Kuih Salat",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 120,
+            "unitCost": 70
+          },
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-007",
+        "timestamp": 1796507021000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-10",
+            "itemName": "Huat Kuih",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 120,
+            "unitCost": 70
+          },
+          {
+            "itemId": "demo-item-ahma-02",
+            "itemName": "Ondeh Ondeh",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 60,
+            "unitCost": 35
+          },
+          {
+            "itemId": "demo-item-ahma-05",
+            "itemName": "Pulut Inti",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 55
+          },
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 180,
+            "unitCost": 110
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-008",
+        "timestamp": 1796507314000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-07",
+            "itemName": "Rempah Udang",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 120,
+            "unitCost": 70
+          },
+          {
+            "itemId": "demo-item-ahma-06",
+            "itemName": "Kuih Bingka",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 150,
+            "unitCost": 90
+          },
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-009",
+        "timestamp": 1796507688000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-07",
+            "itemName": "add fish cake",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 150,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-02",
+            "itemName": "add prawn",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 250,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-03",
+            "itemName": "add vege",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-010",
+        "timestamp": 1796507957000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-11",
+            "itemName": "Kuih Bakul",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 350,
+            "unitCost": 220
+          },
+          {
+            "itemId": "demo-item-ahma-05",
+            "itemName": "Pulut Inti",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 55
+          },
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 100,
+            "unitCost": 60
+          },
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-011",
+        "timestamp": 1796508188000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 120,
+            "unitCost": 70
+          },
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 180,
+            "unitCost": 110
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-012",
+        "timestamp": 1796508645000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-02",
+            "itemName": "add prawn",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 250,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 60
+          },
+          {
+            "itemId": "demo-item-ahma-12",
+            "itemName": "Kuih Kapit",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 50,
+            "unitCost": 30
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-013",
+        "timestamp": 1796508954000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-04",
+            "itemName": "add egg",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 0
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-014",
+        "timestamp": 1796509128000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-015",
+        "timestamp": 1796509822000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 120,
+            "unitCost": 70
+          },
+          {
+            "itemId": "demo-item-ahma-02",
+            "itemName": "Ondeh Ondeh",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 60,
+            "unitCost": 35
+          },
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 60
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-016",
+        "timestamp": 1796509921000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 120,
+            "unitCost": 70
+          },
+          {
+            "itemId": "demo-item-ahma-05",
+            "itemName": "Pulut Inti",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 100,
+            "unitCost": 55
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-017",
+        "timestamp": 1796510062000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-03",
+            "itemName": "add vege",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 0
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-018",
+        "timestamp": 1796510184000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-05",
+            "itemName": "add chicken",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 200,
+            "unitCost": 0
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-019",
+        "timestamp": 1796510302000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-02",
+            "itemName": "add prawn",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 250,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-03",
+            "itemName": "add vege",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 100,
+            "unitCost": 0
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-020",
+        "timestamp": 1796510420000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-04",
+            "itemName": "add egg",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-08",
+            "itemName": "Kuih Bahulu",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 70,
+            "unitCost": 40
+          },
+          {
+            "itemId": "demo-item-ahma-03",
+            "itemName": "Kuih Salat",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-021",
+        "timestamp": 1796510530000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 180,
+            "unitCost": 110
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-022",
+        "timestamp": 1796510663000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-02",
+            "itemName": "add prawn",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 250,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-04",
+            "itemName": "add egg",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-023",
+        "timestamp": 1796510767000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-024",
+        "timestamp": 1796510925000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-05",
+            "itemName": "Pulut Inti",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 100,
+            "unitCost": 55
+          },
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 180,
+            "unitCost": 110
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-025",
+        "timestamp": 1796511017000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-07",
+            "itemName": "add fish cake",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 150,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-05",
+            "itemName": "add chicken",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 200,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 180,
+            "unitCost": 110
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-026",
+        "timestamp": 1796511138000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-06",
+            "itemName": "Kuih Bingka",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 150,
+            "unitCost": 90
+          },
+          {
+            "itemId": "demo-item-ahma-02",
+            "itemName": "Ondeh Ondeh",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 60,
+            "unitCost": 35
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-027",
+        "timestamp": 1796511296000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 60
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-028",
+        "timestamp": 1796511410000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-07",
+            "itemName": "Rempah Udang",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-029",
+        "timestamp": 1796511480000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-03",
+            "itemName": "Kuih Salat",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 120,
+            "unitCost": 70
+          },
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 180,
+            "unitCost": 110
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-030",
+        "timestamp": 1796511604000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-08",
+            "itemName": "Kuih Bahulu",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 70,
+            "unitCost": 40
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-031",
+        "timestamp": 1796511769000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-05",
+            "itemName": "add chicken",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 200,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-03",
+            "itemName": "add vege",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-06",
+            "itemName": "Kuih Bingka",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 150,
+            "unitCost": 90
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-032",
+        "timestamp": 1796511877000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-04",
+            "itemName": "add egg",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-08",
+            "itemName": "add sausage",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 150,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-12",
+            "itemName": "Kuih Kapit",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 50,
+            "unitCost": 30
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-033",
+        "timestamp": 1796511991000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 120,
+            "unitCost": 70
+          },
+          {
+            "itemId": "demo-item-ahma-02",
+            "itemName": "Ondeh Ondeh",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 60,
+            "unitCost": 35
+          },
+          {
+            "itemId": "demo-item-ahma-05",
+            "itemName": "Pulut Inti",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 55
+          },
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 180,
+            "unitCost": 110
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-034",
+        "timestamp": 1796512093000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-06",
+            "itemName": "add fish ball",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 150,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-02",
+            "itemName": "Ondeh Ondeh",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 60,
+            "unitCost": 35
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-035",
+        "timestamp": 1796512249000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-02",
+            "itemName": "add prawn",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 250,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-03",
+            "itemName": "add vege",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-03",
+            "itemName": "Kuih Salat",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-036",
+        "timestamp": 1796512323000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-03",
+            "itemName": "Kuih Salat",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 120,
+            "unitCost": 70
+          },
+          {
+            "itemId": "demo-item-ahma-02",
+            "itemName": "Ondeh Ondeh",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 60,
+            "unitCost": 35
+          },
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 180,
+            "unitCost": 110
+          },
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 60
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-037",
+        "timestamp": 1796512448000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-07",
+            "itemName": "add fish cake",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 150,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-06",
+            "itemName": "Kuih Bingka",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 150,
+            "unitCost": 90
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-038",
+        "timestamp": 1796512567000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-04",
+            "itemName": "add egg",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-03",
+            "itemName": "add vege",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 100,
+            "unitCost": 0
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-039",
+        "timestamp": 1796512684000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-02",
+            "itemName": "add prawn",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 250,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-04",
+            "itemName": "add egg",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 0
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-040",
+        "timestamp": 1796512857000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-02",
+            "itemName": "Ondeh Ondeh",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 60,
+            "unitCost": 35
+          },
+          {
+            "itemId": "demo-item-ahma-03",
+            "itemName": "Kuih Salat",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 120,
+            "unitCost": 70
+          },
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-041",
+        "timestamp": 1796512935000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-08",
+            "itemName": "Kuih Bahulu",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 70,
+            "unitCost": 40
+          },
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 180,
+            "unitCost": 110
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-042",
+        "timestamp": 1796513075000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 100,
+            "unitCost": 60
+          },
+          {
+            "itemId": "demo-item-ahma-05",
+            "itemName": "Pulut Inti",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 100,
+            "unitCost": 55
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-043",
+        "timestamp": 1796513160000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": true,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-04",
+            "itemName": "add egg",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 180,
+            "unitCost": 110
+          },
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-044",
+        "timestamp": 1796513169000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-06",
+            "itemName": "Kuih Bingka",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 150,
+            "unitCost": 90
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-045",
+        "timestamp": 1796513332000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-06",
+            "itemName": "add fish ball",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 150,
+            "unitCost": 0
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-046",
+        "timestamp": 1796513438000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-12",
+            "itemName": "Kuih Kapit",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 50,
+            "unitCost": 30
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-047",
+        "timestamp": 1796513532000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-10",
+            "itemName": "Huat Kuih",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-048",
+        "timestamp": 1796513657000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-12",
+            "itemName": "Kuih Kapit",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 50,
+            "unitCost": 30
+          },
+          {
+            "itemId": "demo-item-ahma-05",
+            "itemName": "Pulut Inti",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 55
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-049",
+        "timestamp": 1796513810000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 180,
+            "unitCost": 110
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-050",
+        "timestamp": 1796513926000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-06",
+            "itemName": "Kuih Bingka",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 150,
+            "unitCost": 90
+          },
+          {
+            "itemId": "demo-item-ahma-03",
+            "itemName": "Kuih Salat",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 120,
+            "unitCost": 70
+          },
+          {
+            "itemId": "demo-item-ahma-05",
+            "itemName": "Pulut Inti",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 100,
+            "unitCost": 55
+          },
+          {
+            "itemId": "demo-item-ahma-07",
+            "itemName": "Rempah Udang",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-051",
+        "timestamp": 1796514021000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-08",
+            "itemName": "Kuih Bahulu",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 70,
+            "unitCost": 40
+          },
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 100,
+            "unitCost": 60
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-052",
+        "timestamp": 1796514141000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-05",
+            "itemName": "add chicken",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 200,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-08",
+            "itemName": "add sausage",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 150,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 180,
+            "unitCost": 110
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-053",
+        "timestamp": 1796514275000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-03",
+            "itemName": "add vege",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-12",
+            "itemName": "Kuih Kapit",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 50,
+            "unitCost": 30
+          },
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 100,
+            "unitCost": 60
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-054",
+        "timestamp": 1796514397000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-07",
+            "itemName": "add fish cake",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 150,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-06",
+            "itemName": "add fish ball",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 150,
+            "unitCost": 0
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-055",
+        "timestamp": 1796514512000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 100,
+            "unitCost": 60
+          },
+          {
+            "itemId": "demo-item-ahma-05",
+            "itemName": "Pulut Inti",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 100,
+            "unitCost": 55
+          },
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-056",
+        "timestamp": 1796514658000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 180,
+            "unitCost": 110
+          },
+          {
+            "itemId": "demo-item-ahma-08",
+            "itemName": "Kuih Bahulu",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 70,
+            "unitCost": 40
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-057",
+        "timestamp": 1796514731000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 180,
+            "unitCost": 110
+          },
+          {
+            "itemId": "demo-item-ahma-02",
+            "itemName": "Ondeh Ondeh",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 60,
+            "unitCost": 35
+          },
+          {
+            "itemId": "demo-item-ahma-08",
+            "itemName": "Kuih Bahulu",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 70,
+            "unitCost": 40
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-058",
+        "timestamp": 1796514885000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-02",
+            "itemName": "add prawn",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 250,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-04",
+            "itemName": "add egg",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 0
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-059",
+        "timestamp": 1796515014000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-07",
+            "itemName": "add fish cake",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 150,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-04",
+            "itemName": "add egg",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-13",
+            "itemName": "Kuih Bulan",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 350,
+            "unitCost": 220
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-060",
+        "timestamp": 1796515120000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 180,
+            "unitCost": 110
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-061",
+        "timestamp": 1796515233000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-06",
+            "itemName": "Kuih Bingka",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 150,
+            "unitCost": 90
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-062",
+        "timestamp": 1796515324000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-05",
+            "itemName": "add chicken",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 200,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 180,
+            "unitCost": 110
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-063",
+        "timestamp": 1796515468000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-07",
+            "itemName": "Rempah Udang",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 120,
+            "unitCost": 70
+          },
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-064",
+        "timestamp": 1796515612000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-02",
+            "itemName": "add prawn",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 250,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-08",
+            "itemName": "add sausage",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 150,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-03",
+            "itemName": "add vege",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-02",
+            "itemName": "Ondeh Ondeh",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 60,
+            "unitCost": 35
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-065",
+        "timestamp": 1796515692000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-08",
+            "itemName": "Kuih Bahulu",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 70,
+            "unitCost": 40
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-066",
+        "timestamp": 1796515857000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-06",
+            "itemName": "Kuih Bingka",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 150,
+            "unitCost": 90
+          },
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 60
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-067",
+        "timestamp": 1796515957000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-08",
+            "itemName": "add sausage",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 150,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-03",
+            "itemName": "add vege",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-02",
+            "itemName": "Ondeh Ondeh",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 60,
+            "unitCost": 35
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-068",
+        "timestamp": 1796516093000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-11",
+            "itemName": "Kuih Bakul",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 350,
+            "unitCost": 220
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-069",
+        "timestamp": 1796516184000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-02",
+            "itemName": "add prawn",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 250,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-04",
+            "itemName": "add egg",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-08",
+            "itemName": "Kuih Bahulu",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 70,
+            "unitCost": 40
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-070",
+        "timestamp": 1796516283000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-03",
+            "itemName": "add vege",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 0
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-071",
+        "timestamp": 1796516438000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-02",
+            "itemName": "add prawn",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 250,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 100,
+            "unitCost": 60
+          },
+          {
+            "itemId": "demo-item-ahma-08",
+            "itemName": "Kuih Bahulu",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 70,
+            "unitCost": 40
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-072",
+        "timestamp": 1796516568000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 120,
+            "unitCost": 70
+          },
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 100,
+            "unitCost": 60
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-073",
+        "timestamp": 1796516696000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-08",
+            "itemName": "Kuih Bahulu",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 70,
+            "unitCost": 40
+          },
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 100,
+            "unitCost": 60
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-074",
+        "timestamp": 1796517036000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-07",
+            "itemName": "add fish cake",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 150,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-02",
+            "itemName": "add prawn",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 250,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-075",
+        "timestamp": 1796517229000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-076",
+        "timestamp": 1796517477000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-08",
+            "itemName": "Kuih Bahulu",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 70,
+            "unitCost": 40
+          },
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 180,
+            "unitCost": 110
+          },
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-077",
+        "timestamp": 1796517549000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-08",
+            "itemName": "Kuih Bahulu",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 70,
+            "unitCost": 40
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-078",
+        "timestamp": 1796517814000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-08",
+            "itemName": "add sausage",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 150,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-03",
+            "itemName": "add vege",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 180,
+            "unitCost": 110
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-079",
+        "timestamp": 1796517963000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-06",
+            "itemName": "add fish ball",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 150,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-08",
+            "itemName": "add sausage",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 150,
+            "unitCost": 0
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-080",
+        "timestamp": 1796518156000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-05",
+            "itemName": "add chicken",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 200,
+            "unitCost": 0
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-081",
+        "timestamp": 1796518373000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-04",
+            "itemName": "add egg",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-02",
+            "itemName": "Ondeh Ondeh",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 60,
+            "unitCost": 35
+          },
+          {
+            "itemId": "demo-item-ahma-03",
+            "itemName": "Kuih Salat",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-082",
+        "timestamp": 1796518482000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-04",
+            "itemName": "add egg",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-03",
+            "itemName": "add vege",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 60
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-083",
+        "timestamp": 1796518717000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-06",
+            "itemName": "add fish ball",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 150,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-13",
+            "itemName": "Kuih Bulan",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 350,
+            "unitCost": 220
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-084",
+        "timestamp": 1796518816000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-02",
+            "itemName": "Ondeh Ondeh",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 60,
+            "unitCost": 35
+          },
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 180,
+            "unitCost": 110
+          },
+          {
+            "itemId": "demo-item-ahma-08",
+            "itemName": "Kuih Bahulu",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 70,
+            "unitCost": 40
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-085",
+        "timestamp": 1796519079000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 180,
+            "unitCost": 110
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-086",
+        "timestamp": 1796519235000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-087",
+        "timestamp": 1796519442000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-02",
+            "itemName": "add prawn",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 250,
+            "unitCost": 0
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-088",
+        "timestamp": 1796519602000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-06",
+            "itemName": "add fish ball",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 150,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-10",
+            "itemName": "Huat Kuih",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 120,
+            "unitCost": 70
+          },
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 180,
+            "unitCost": 110
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-089",
+        "timestamp": 1796519723000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-05",
+            "itemName": "add chicken",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 200,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-03",
+            "itemName": "add vege",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-08",
+            "itemName": "Kuih Bahulu",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 70,
+            "unitCost": 40
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-090",
+        "timestamp": 1796519894000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-10",
+            "itemName": "Huat Kuih",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 120,
+            "unitCost": 70
+          },
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 100,
+            "unitCost": 60
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-091",
+        "timestamp": 1796520139000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-07",
+            "itemName": "Rempah Udang",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 120,
+            "unitCost": 70
+          },
+          {
+            "itemId": "demo-item-ahma-10",
+            "itemName": "Huat Kuih",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 120,
+            "unitCost": 70
+          },
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 100,
+            "unitCost": 60
+          },
+          {
+            "itemId": "demo-item-ahma-08",
+            "itemName": "Kuih Bahulu",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 70,
+            "unitCost": 40
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-092",
+        "timestamp": 1796520351000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-07",
+            "itemName": "add fish cake",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 150,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-04",
+            "itemName": "add egg",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 0
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-093",
+        "timestamp": 1796520440000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-06",
+            "itemName": "add fish ball",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 150,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-03",
+            "itemName": "add vege",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 60
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-094",
+        "timestamp": 1796520673000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-08",
+            "itemName": "Kuih Bahulu",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 70,
+            "unitCost": 40
+          },
+          {
+            "itemId": "demo-item-ahma-07",
+            "itemName": "Rempah Udang",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-095",
+        "timestamp": 1796520865000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 100,
+            "unitCost": 60
+          },
+          {
+            "itemId": "demo-item-ahma-05",
+            "itemName": "Pulut Inti",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 100,
+            "unitCost": 55
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-096",
+        "timestamp": 1796521043000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-02",
+            "itemName": "add prawn",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 250,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-06",
+            "itemName": "add fish ball",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 150,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 100,
+            "unitCost": 60
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-097",
+        "timestamp": 1796521157000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-08",
+            "itemName": "Kuih Bahulu",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 70,
+            "unitCost": 40
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-098",
+        "timestamp": 1796521260000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": true,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 100,
+            "unitCost": 60
+          },
+          {
+            "itemId": "demo-item-ahma-08",
+            "itemName": "Kuih Bahulu",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 70,
+            "unitCost": 40
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-099",
+        "timestamp": 1796522532000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-05",
+            "itemName": "add chicken",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 200,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-03",
+            "itemName": "Kuih Salat",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 120,
+            "unitCost": 70
+          },
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 100,
+            "unitCost": 60
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-100",
+        "timestamp": 1796522713000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-10",
+            "itemName": "Huat Kuih",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 120,
+            "unitCost": 70
+          },
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-101",
+        "timestamp": 1796523184000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-08",
+            "itemName": "Kuih Bahulu",
+            "owner": "ahma",
+            "qty": 4,
+            "unitPrice": 70,
+            "unitCost": 40
+          },
+          {
+            "itemId": "demo-item-ahma-03",
+            "itemName": "Kuih Salat",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-102",
+        "timestamp": 1796523539000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-06",
+            "itemName": "add fish ball",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 150,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-08",
+            "itemName": "Kuih Bahulu",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 70,
+            "unitCost": 40
+          },
+          {
+            "itemId": "demo-item-ahma-11",
+            "itemName": "Kuih Bakul",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 350,
+            "unitCost": 220
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-103",
+        "timestamp": 1796523608000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-04",
+            "itemName": "add egg",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-12",
+            "itemName": "Kuih Kapit",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 50,
+            "unitCost": 30
+          },
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-104",
+        "timestamp": 1796524028000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-04",
+            "itemName": "add egg",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-02",
+            "itemName": "Ondeh Ondeh",
+            "owner": "ahma",
+            "qty": 3,
+            "unitPrice": 60,
+            "unitCost": 35
+          },
+          {
+            "itemId": "demo-item-ahma-12",
+            "itemName": "Kuih Kapit",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 50,
+            "unitCost": 30
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-105",
+        "timestamp": 1796524302000,
+        "date": "2026-12-06",
+        "paidTo": "ahma",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-06",
+            "itemName": "Kuih Bingka",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 150,
+            "unitCost": 90
+          },
+          {
+            "itemId": "demo-item-ahma-05",
+            "itemName": "Pulut Inti",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 100,
+            "unitCost": 55
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-106",
+        "timestamp": 1796524670000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-03",
+            "itemName": "add vege",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 100,
+            "unitCost": 0
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-107",
+        "timestamp": 1796524832000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-02",
+            "itemName": "add prawn",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 250,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-05",
+            "itemName": "add chicken",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 200,
+            "unitCost": 0
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-108",
+        "timestamp": 1796525335000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-08",
+            "itemName": "add sausage",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 150,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-03",
+            "itemName": "add vege",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 120,
+            "unitCost": 70
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-109",
+        "timestamp": 1796525530000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-04",
+            "itemName": "add egg",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 100,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-02",
+            "itemName": "Ondeh Ondeh",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 60,
+            "unitCost": 35
+          }
+        ]
+      },
+      {
+        "id": "demo-deal-110",
+        "timestamp": 1796525800000,
+        "date": "2026-12-06",
+        "paidTo": "aunty",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-aunty-01",
+            "itemName": "Mee hun",
+            "owner": "aunty",
+            "qty": 1,
+            "unitPrice": 500,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-aunty-02",
+            "itemName": "add prawn",
+            "owner": "aunty",
+            "qty": 2,
+            "unitPrice": 250,
+            "unitCost": 0
+          },
+          {
+            "itemId": "demo-item-ahma-07",
+            "itemName": "Rempah Udang",
+            "owner": "ahma",
+            "qty": 2,
+            "unitPrice": 120,
+            "unitCost": 70
+          },
+          {
+            "itemId": "demo-item-ahma-05",
+            "itemName": "Pulut Inti",
+            "owner": "ahma",
+            "qty": 1,
+            "unitPrice": 100,
+            "unitCost": 55
+          }
+        ]
+      }
+    ],
+    "orders": [
+      {
+        "id": "demo-order-001",
+        "timestamp": 1796463612000,
+        "date": "2026-12-05",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "qty": 60,
+            "unitCost": 110
+          },
+          {
+            "itemId": "demo-item-ahma-08",
+            "itemName": "Kuih Bahulu",
+            "qty": 50,
+            "unitCost": 40
+          },
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "qty": 60,
+            "unitCost": 70
+          },
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "qty": 60,
+            "unitCost": 60
+          }
+        ],
+        "totalCost": 16400
+      },
+      {
+        "id": "demo-order-002",
+        "timestamp": 1796502940000,
+        "date": "2026-12-06",
+        "voided": false,
+        "lines": [
+          {
+            "itemId": "demo-item-ahma-04",
+            "itemName": "Ang Koo Kuih",
+            "qty": 20,
+            "unitCost": 110
+          },
+          {
+            "itemId": "demo-item-ahma-08",
+            "itemName": "Kuih Bahulu",
+            "qty": 20,
+            "unitCost": 40
+          },
+          {
+            "itemId": "demo-item-ahma-01",
+            "itemName": "Kuih Talam",
+            "qty": 10,
+            "unitCost": 70
+          },
+          {
+            "itemId": "demo-item-ahma-09",
+            "itemName": "Karipap",
+            "qty": 15,
+            "unitCost": 60
+          }
+        ],
+        "totalCost": 4600
+      }
+    ]
+  }
+}
