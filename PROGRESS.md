@@ -94,12 +94,6 @@
 - "Kuih" h clipping fix (2026-12-05):
   - On windows wider than 1180px the final "h" of "Kuih" was sliced at the right edge. Cause: --fs-brand's width term used raw 100vw, so past the page container's 1180px cap the font kept growing to its 180px max and the title row became wider than the page; the Home container's overflow-x: clip then cut it at the page edge.
   - Fix: the width term now uses the capped page width — min(100vw, 1180px) — so the font stops growing where the page stops. Verified in the browser at 1800px (full "Kuih" visible), 1180x820, 820x1180 and 390x844 (all unchanged); npm test (80) and npm run build still pass. Only index.css and the two docs changed.
-- Simulated demo day backup (2026-12-05) complete:
-  - `npm run demo:data` runs scripts/generate-demo-day.ts, which writes demo-data/kira-kuih-demo-2026-12-06-backup.json — a SIMULATED pasar day (Sunday 6 December 2026, history starts 5 December) in exactly the app's backup format.
-  - The data is SIMULATED: on the iPad it is loaded via Settings > Restore from backup and the records look like normal records (no isSample flag, ids start "demo-"), so the SAMPLE feature is untouched. The repo documents this honestly in demo-data/PRICES.md (price sources + estimates), demo-data/DEMO-SUMMARY.md (every number) and README "Demo data (simulated)".
-  - Content: 21 items, 110 deals (108 valid + 2 voided), 2 orders; exact sold totals (Ah Ma 363 pieces / RM 422.30, Aunty RM 516.00); deal mix 50/18/40 with fixed paid-to counts; Malaysia-time deal bands 5:08-11:08 AM with >= 20 s gaps; fixed seed so the file is identical every run; not in public/, never bundled.
-  - Verified by 13 new Vitest tests (93 total): real validator, storage round-trip, counts, sold totals, deal totals, dates, Malaysia-time windows, sold <= ordered, app calculations (profit RM 212.30, 90 customers, best seller Ang Koo Kuih), cash diff RM 133.80 (within RM 40-150).
-  - No change to any screen, calculation or storage; npm test and npm run build pass.
 - Connected to GitHub: https://github.com/jesslyn77/kira-kuih.git (branch: main).
 
 ## LIVE ADDRESS
