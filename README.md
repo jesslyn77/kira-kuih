@@ -81,10 +81,6 @@ npm run build  # build the production site into dist/
 
 React, Vite and TypeScript. Built during **ILMUcode: Jom Bina Hackathon, 1–8 Dec 2026**, using ILMUcode with ILMU GLM 5.3 and GLM 5.3 Flash.
 
-## Real-world use
-
-<!-- PLACEHOLDER: add a real photo of Ah Ma using the app at the pasar, or a short quote from her, after you have one. Do not write this section until then. -->
-
 ## Known limitations and next steps
 
 - Data lives on one device (browser localStorage) — there is no cloud sync yet, and clearing the browser's website data erases records (backups protect against this).
