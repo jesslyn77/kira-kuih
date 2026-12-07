@@ -89,4 +89,4 @@ React, Vite and TypeScript. Built during **ILMUcode: Jom Bina Hackathon, 1–8 D
 
 ## Author
 
-[Your name]
+Jesslyn Ng
