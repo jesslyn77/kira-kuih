@@ -26,11 +26,43 @@ Two neighbouring stalls often have customers who buy from both and pay one combi
 
 ## Screenshots
 
-<!-- Add screenshots to docs/screenshots/ and link them here, for example:
-![Home screen](docs/screenshots/home.png)
-![Selling screen](docs/screenshots/selling.png)
-![Accounts screen](docs/screenshots/accounts.png)
--->
+Real screenshots from use at the pasar.
+
+![Home](docs/screenshots/01-home.png)
+_Home_
+
+![Selling](docs/screenshots/02-selling.png)
+_Selling: both stalls on one screen, with today's deals_
+
+![Cash check](docs/screenshots/03-cash-check.png)
+_Cash check: who received which money_
+
+![Ordering](docs/screenshots/04-ordering.png)
+_Ordering: recording kuih orders_
+
+![Accounts](docs/screenshots/05-accounts.png)
+_Accounts: calendar and monthly dashboard_
+
+![One day in detail](docs/screenshots/06-day-details.png)
+_One day in detail_
+
+![All records with filters](docs/screenshots/07-all-records.png)
+_All records with filters_
+
+![Today's deals](docs/screenshots/08-todays-deals.png)
+_Today's deals list on the Selling screen_
+
+![Earned today popup](docs/screenshots/09-earned-today-popup.png)
+_Today's deals for one person, with void_
+
+![Orders on a date](docs/screenshots/10-ordering-orders-list.png)
+_Ordering: the day's orders and what was spent_
+
+![Orders popup](docs/screenshots/11-order-popup.png)
+_The orders popup for one date, with void_
+
+![Accounts dashboard](docs/screenshots/12-accounts-dashboard.png)
+_Monthly dashboard: profit, income, spending, customers, best seller_
 
 ## Live link
 
